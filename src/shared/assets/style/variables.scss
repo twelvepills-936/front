@@ -1,0 +1,23 @@
+.light {
+  --theme-bg: #f0eee3;
+  --theme-bg-secondary: #fcfcf6;
+  --theme-text: #000;
+  --theme-text-blue: #00a9ff;
+  --theme-text-yellow: #ecbc00;
+  --theme-btn-yellow: #fcca09;
+}
+.dark {
+  --theme-bg: #050505;
+  --theme-bg-secondary: #1d1d1d;
+  --theme-text: #fff;
+  --theme-text-blue: #00a9ff;
+  --theme-text-yellow: #fcf650;
+  --theme-btn-yellow: #fcf650;
+}
+
+$theme-bg: --theme-bg;
+$theme-bg-secondary: --theme-bg-secondary;
+$theme-text: --theme-text;
+$theme-text-blue: --theme-text-blue;
+$theme-text-yellow: --theme-text-yellow;
+$theme-btn-yellow: --theme-btn-yellow;
