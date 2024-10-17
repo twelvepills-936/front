@@ -1,0 +1,34 @@
+import { FCWithChildren } from '@/types/app'
+import s from './Button.module.scss'
+
+type ButtonProps = {
+  className?: string
+  onClick?: () => void
+  isDisabled?: boolean
+  isLoading?: boolean
+  type?: 'submit' | 'button'
+  form?: string
+}
+
+export const Button: FCWithChildren<ButtonProps> = (props) => {
+  const {
+    className,
+    onClick,
+    isDisabled,
+    children,
+    type = 'button',
+    form,
+  } = props
+
+  return (
+    <button
+      className={`${s.button} ${className}`}
+      disabled={isDisabled}
+      form={form}
+      onClick={onClick}
+      type={type}
+    >
+      {children}
+    </button>
+  )
+}

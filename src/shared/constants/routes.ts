@@ -1,3 +1,4 @@
 export const AppRoutes = {
-  Home: "/",
-} as const;
+  Home: '/',
+  Referral: '/referral',
+} as const
