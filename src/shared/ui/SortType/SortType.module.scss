@@ -1,0 +1,48 @@
+.sortTypeWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.sortTypeHeader {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.sortText {
+  color: #007aff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.arrowIcon {
+  color: #007aff;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.option {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: gray;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+}
+
+.active {
+  color: green;
+}
