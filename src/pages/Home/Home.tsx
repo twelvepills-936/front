@@ -2,6 +2,7 @@ import { FC } from 'react'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '@/shared/constants/routes'
+
 import s from './Home.module.scss'
 
 export const Home: FC = () => {
