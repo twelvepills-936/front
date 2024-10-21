@@ -1,0 +1,83 @@
+.referralItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background-color: #f7f8fa;
+  margin-bottom: 10px;
+  width: 100%;
+
+  &.received {
+    border: 1px solid #e2f9e2;
+  }
+
+  &.failed {
+    border: 1px solid #fde2e2;
+  }
+
+  &.waiting {
+    border: 1px solid #f2f2f2;
+  }
+}
+
+.info_block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .info {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .username {
+    font-size: 17px;
+    font-weight: 600;
+    text-align: start;
+    width: 100%;
+  }
+
+  .date {
+    font-size: 14px;
+    font-weight: 600;
+    color: #888888;
+    text-align: start;
+    width: 100%;
+  }
+}
+
+.amountStatus {
+  font-size: 17px;
+  font-weight: 500;
+
+  .received {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    color: #28a745;
+  }
+
+  .failed {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    color: #dc3545;
+  }
+
+  .waiting {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    color: #888888;
+  }
+}
