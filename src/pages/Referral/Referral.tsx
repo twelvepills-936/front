@@ -1,8 +1,13 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
+import RefLinkIcon from '@/shared/assets/icons/ref_link_btn.svg'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
+import { SortType } from '@/shared/ui/SortType/SortType'
+import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
+
+const types = ['Sort', 'type1', 'type2', 'type3']
 
 const STATS_MOCK = [
   { count: '5 users', desc: 'Invited by you' },
@@ -10,7 +15,39 @@ const STATS_MOCK = [
   { count: '248 USDT', desc: 'Ready to get' },
 ]
 
+const REFERRALS_MOCK: Array<{
+  img: string
+  name: string
+  amount: number
+  date: string
+  status: 'Received' | 'Failed' | 'Waiting'
+}> = [
+  {
+    img: '/src/shared/assets/images/test-avatar.png',
+    name: '@amal_agishev',
+    amount: 124,
+    date: '01.10.2024',
+    status: 'Received',
+  },
+  {
+    img: '/src/shared/assets/images/test-avatar.png',
+    name: '@amal_agishev',
+    amount: 124,
+    date: '01.10.2024',
+    status: 'Failed',
+  },
+  {
+    img: '/src/shared/assets/images/test-avatar.png',
+    name: '@amal_agishev',
+    amount: 124,
+    date: '01.10.2024',
+    status: 'Waiting',
+  },
+]
+
 export const Referral: FC = () => {
+  const [activeType, setActiveType] = useState(types[0])
+
   return (
     <div className={s.wrapper}>
       <div className={s.top_block}>
@@ -31,20 +68,29 @@ export const Referral: FC = () => {
         <div className={s.referrals_block}>
           <div className={s.title_block}>
             <span className={s.title}>Referrals</span>
-            <span>switch btn</span>
+            <SortType
+              activeOption={activeType}
+              onChange={setActiveType}
+              options={types}
+            />
           </div>
-          <span
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              paddingTop: '100px',
-            }}
-          >
-            СПИСОК
-          </span>
+          <div className={s.ref_items_wrapper}>
+            {REFERRALS_MOCK.map(({ name, amount, date, status, img }, key) => (
+              <ReferralItem
+                key={key}
+                amount={amount}
+                date={date}
+                img={img}
+                status={status}
+                username={name}
+              />
+            ))}
+          </div>
         </div>
-        <Button className={s.btn}>Referral link</Button>
+        <Button className={s.link_btn}>
+          <RefLinkIcon />
+          Referral link
+        </Button>
       </Container>
     </div>
   )

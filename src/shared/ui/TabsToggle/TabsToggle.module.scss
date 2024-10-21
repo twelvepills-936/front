@@ -1,0 +1,39 @@
+.toggleWrapper {
+  cursor: pointer;
+  width: 100%;
+}
+
+.toggleItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2px 3px;
+  color: blue;
+  border-radius: 10px;
+  background: grey;
+  transition: 0.2s;
+}
+
+.activeToggleBtn {
+  background: greenyellow;
+  border-radius: 6.93px;
+  border: none;
+  width: 178px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: red;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+
+  &.active {
+    background: yellow;
+    cursor: auto;
+  }
+}

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { AppRoutes } from '@/shared/constants/routes'
+
 import s from './Home.module.scss'
 
 export const Home: FC = () => {
