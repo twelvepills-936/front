@@ -1,23 +1,19 @@
-.light {
-  --theme-bg: #f0eee3;
-  --theme-bg-secondary: #fcfcf6;
-  --theme-text: #000;
-  --theme-text-blue: #00a9ff;
-  --theme-text-yellow: #ecbc00;
-  --theme-btn-yellow: #fcca09;
-}
-.dark {
-  --theme-bg: #050505;
-  --theme-bg-secondary: #1d1d1d;
-  --theme-text: #fff;
-  --theme-text-blue: #00a9ff;
-  --theme-text-yellow: #fcf650;
-  --theme-btn-yellow: #fcf650;
+:root {
+  --bg-color: var(--tg-theme-bg-color);
+  --bg-secondary-color: var(--tg-theme-secondary-bg-color);
+  --text-color: var(var(--tg-theme-text-color));
+  --black-color: #000;
+  --white-color: #fff;
+  --hint-color: var(--tg-theme-hint-color);
+  --link-color: var(--tg-theme-link-color);
+  --button-color: var(--tg-theme-button-color);
 }
 
-$theme-bg: --theme-bg;
-$theme-bg-secondary: --theme-bg-secondary;
-$theme-text: --theme-text;
-$theme-text-blue: --theme-text-blue;
-$theme-text-yellow: --theme-text-yellow;
-$theme-btn-yellow: --theme-btn-yellow;
+$BG_COLOR: var(--bg-color);
+$BG-SECONDARY_COLOR: var(--bg-secondary-color);
+$TEXT_COLOR: var(--text-color);
+$BLACK_COLOR: var(--black-color);
+$WHITE_COLOR: var(--white-color);
+$HINT_COLOR: var(--hint-color);
+$LINK_COLOR: var(--link-color);
+$BUTTON_COLOR: var(--button-color);
