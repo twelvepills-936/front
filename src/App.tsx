@@ -1,7 +1,10 @@
 import { useLaunchParams } from '@telegram-apps/sdk-react'
 import { AppRoot } from '@telegram-apps/telegram-ui'
 import '@scss/variables.scss'
+import { I18nextProvider } from 'react-i18next'
 import { RoutesConfig } from '@/pages/RoutesConfig'
+import i18n from '../i18n'
+import { COMMON_NAMESPACE } from './shared/constants/namespaces'
 
 export function App() {
   const lp = useLaunchParams()
@@ -10,6 +13,10 @@ export function App() {
 
   return (
     <AppRoot platform={['macos', 'ios'].includes(lp.platform) ? 'ios' : 'base'}>
+      <I18nextProvider
+        defaultNS={COMMON_NAMESPACE}
+        i18n={i18n}
+      ></I18nextProvider>
       <RoutesConfig />
       <button
         // onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
