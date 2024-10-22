@@ -1,27 +1,81 @@
 import { FC } from 'react'
-import { initData, useSignal } from '@telegram-apps/sdk-react'
-import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import EmojesIcon from '@/shared/assets/icons/emojes-icon.svg'
+import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
+import RightArrow from '@/shared/assets/icons/right-arrow.svg'
+import SettingsIcon from '@/shared/assets/icons/settings.svg'
+import UpArrow from '@/shared/assets/icons/up-arrow.svg'
+import TestImg from '@/shared/assets/images/test-avatar.png'
 import { AppRoutes } from '@/shared/constants/routes'
-
+import { Container } from '@/shared/ui/Container/Container'
 import s from './Home.module.scss'
 
 export const Home: FC = () => {
-  const initDataRaw = useSignal(initData.raw)
-
-  const initDataState = useSignal(initData.state)
-
   const navigte = useNavigate()
-
-  const { t } = useTranslation([HOME_NAMESPACE])
-
-  console.log(initDataRaw, initDataState)
 
   return (
     <div className={s.wrapper}>
-      {t('homeTitle', { ns: HOME_NAMESPACE })} {initDataState?.user?.firstName}!
-      <span onClick={() => navigte(AppRoutes.Referral)}>Referral</span>
+      <Container>
+        <div className={s.activity_block}>
+          <div className={s.profile_block}>
+            <div className={s.info}>
+              <img alt="avatar" height={48} src={TestImg} width={48} />
+              <div className={s.left_block}>
+                <span className={s.name}>
+                  Nikita Alimpiev
+                  <span className={s.right_arrow}>
+                    <RightArrow />
+                  </span>
+                </span>
+                <span className={s.channel_count}>3 channels</span>
+              </div>
+            </div>
+            <div
+              className={s.settings_icon}
+              onClick={() => navigte('settings')}
+            >
+              <SettingsIcon />
+            </div>
+          </div>
+          <div className={s.activity_items}>
+            <div className={s.left_items}>
+              <div
+                className={s.invite_block}
+                onClick={() => navigte(AppRoutes.Referral)}
+              >
+                <div className={s.emoje_box}>
+                  <EmojesIcon />
+                  <span className={s.count_friends}>+11</span>
+                </div>
+                <span>invite friends</span>
+                <div className={s.up_arrow}>
+                  <UpArrow />
+                </div>
+              </div>
+              <div className={s.money}>
+                <span className={s.usdt_count}>104 USDT</span>
+                <span>earn money</span>
+                <div className={s.up_arrow}>
+                  <UpArrow />
+                </div>
+              </div>
+            </div>
+            <div className={s.submit_project}>
+              <span className={s.submit_text_title}>Submit project</span>
+              <span className={s.submit_text_sub_title}>Fill the form</span>
+              <div className={s.pluse_icon}>
+                <PluseIcon />
+              </div>
+            </div>
+          </div>
+        </div>
+      </Container>
+      <span
+        onClick={() => navigte(AppRoutes.Referral)}
+        style={{ position: 'absolute', top: 0, left: 0 }}
+      >
+        Referral
+      </span>
     </div>
   )
 }
