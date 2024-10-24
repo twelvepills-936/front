@@ -1,4 +1,5 @@
 import { FC } from 'react'
+import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import EmojesIcon from '@/shared/assets/icons/emojes-icon.svg'
 import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
@@ -13,16 +14,24 @@ import s from './Home.module.scss'
 export const Home: FC = () => {
   const navigte = useNavigate()
 
+  const initDataState = useSignal(initData.state)
+
   return (
     <div className={s.wrapper}>
       <Container>
         <div className={s.activity_block}>
           <div className={s.profile_block}>
             <div className={s.info}>
-              <img alt="avatar" height={48} src={TestImg} width={48} />
+              <img
+                alt="avatar"
+                height={48}
+                src={initDataState?.user?.photoUrl || TestImg}
+                width={48}
+              />
               <div className={s.left_block}>
                 <span className={s.name}>
-                  Nikita Alimpiev
+                  <span> {initDataState?.user?.firstName}</span>
+                  <span>{initDataState?.user?.lastName}</span>
                   <span className={s.right_arrow}>
                     <RightArrow />
                   </span>
@@ -70,12 +79,6 @@ export const Home: FC = () => {
           </div>
         </div>
       </Container>
-      <span
-        onClick={() => navigte(AppRoutes.Referral)}
-        style={{ position: 'absolute', top: 0, left: 0 }}
-      >
-        Referral
-      </span>
     </div>
   )
 }

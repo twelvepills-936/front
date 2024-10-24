@@ -7,13 +7,15 @@
   --hint-color: var(--tg-theme-hint-color);
   --link-color: var(--tg-theme-link-color);
   --button-color: var(--tg-theme-button-color);
+  --button-text-color: var(--tg-theme-button-text-color);
 }
 
 $BG_COLOR: var(--bg-color);
-$BG-SECONDARY_COLOR: var(--bg-secondary-color);
+$BG_SECONDARY_COLOR: var(--bg-secondary-color);
 $TEXT_COLOR: var(--text-color);
 $BLACK_COLOR: var(--black-color);
 $WHITE_COLOR: var(--white-color);
 $HINT_COLOR: var(--hint-color);
 $LINK_COLOR: var(--link-color);
 $BUTTON_COLOR: var(--button-color);
+$BUTTON_TEXT_COLOR: var(--button-text-color);

@@ -1,6 +1,7 @@
 import { FC, useState } from 'react'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import RefLinkIcon from '@/shared/assets/icons/ref_link_btn.svg'
+import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
 import { SortType } from '@/shared/ui/SortType/SortType'
@@ -50,6 +51,7 @@ export const Referral: FC = () => {
 
   return (
     <div className={s.wrapper}>
+      <BackButton />
       <div className={s.top_block}>
         <FaceBaseIcon />
         <h1>Referral program</h1>
