@@ -1,0 +1,33 @@
+.toggleSwitch {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.switch {
+  width: 40px;
+  height: 24px;
+  background-color: #e0e0e0;
+  border-radius: 50px;
+  padding: 2px;
+  position: relative;
+  transition: background-color 0.3s ease;
+
+  .circle {
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.3s ease;
+  }
+
+  &.active {
+    background-color: #4caf50;
+
+    .circle {
+      left: calc(100% - 22px);
+    }
+  }
+}
