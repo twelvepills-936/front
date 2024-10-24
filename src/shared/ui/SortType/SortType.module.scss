@@ -1,3 +1,5 @@
+@import '@scss/variables';
+
 .sortTypeWrapper {
   position: relative;
   display: inline-block;
@@ -11,13 +13,14 @@
 }
 
 .sortText {
-  color: #007aff;
+  color: $BUTTON_COLOR;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 400;
+  font-family: SfPro;
 }
 
 .arrowIcon {
-  color: #007aff;
+  color: $BUTTON_COLOR;
 }
 
 .dropdown {
@@ -44,5 +47,5 @@
 }
 
 .active {
-  color: green;
+  color: #34c759;
 }

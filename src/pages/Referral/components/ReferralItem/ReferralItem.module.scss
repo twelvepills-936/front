@@ -1,10 +1,12 @@
+@import '@scss/variables';
+
 .referralItem {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px 16px;
   border-radius: 10px;
-  background-color: #f7f8fa;
+  background-color: $BG-SECONDARY_COLOR;
   margin-bottom: 10px;
   width: 100%;
 
@@ -42,14 +44,16 @@
 
   .username {
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 400;
     text-align: start;
+    font-family: SfPro;
     width: 100%;
   }
 
   .date {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 300;
+    font-family: SfPro;
     color: #888888;
     text-align: start;
     width: 100%;
@@ -58,7 +62,8 @@
 
 .amountStatus {
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 400;
+  font-family: SfPro;
 
   .received {
     display: flex;

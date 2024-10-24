@@ -1,4 +1,5 @@
 import { FC, useState } from 'react'
+import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
 import ToggleSwitch from '@/shared/ui/ToggleSwith/ToggleSwith'
 import s from './Settings.module.scss'
@@ -27,8 +28,11 @@ export const Settings: FC = () => {
 
   return (
     <div className={s.wrapper}>
+      <BackButton />
       <Container>
-        <span className={s.title}>Settings</span>
+        <div className={s.title_box}>
+          <span className={s.title}>Settings</span>
+        </div>
         <div className={s.language_block}>
           <span className={s.sub_title}>Language</span>
           <div className={s.language_selector}>
