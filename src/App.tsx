@@ -4,6 +4,7 @@ import '@scss/variables.scss'
 import { I18nextProvider } from 'react-i18next'
 import { RoutesConfig } from '@/pages/RoutesConfig'
 import i18n from '../i18n'
+import { ModalQueueProvider } from './providers/ModalsQueueProvider/ModalsQueueProvider'
 import { COMMON_NAMESPACE } from './shared/constants/namespaces'
 
 export function App() {
@@ -13,17 +14,19 @@ export function App() {
 
   return (
     <AppRoot platform={['macos', 'ios'].includes(lp.platform) ? 'ios' : 'base'}>
-      <I18nextProvider
-        defaultNS={COMMON_NAMESPACE}
-        i18n={i18n}
-      ></I18nextProvider>
-      <RoutesConfig />
-      <button
-        // onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-        style={{ position: 'absolute', top: 0, right: 0 }}
-      >
-        switch
-      </button>
+      <ModalQueueProvider>
+        <I18nextProvider
+          defaultNS={COMMON_NAMESPACE}
+          i18n={i18n}
+        ></I18nextProvider>
+        <RoutesConfig />
+        <button
+          // onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+          style={{ position: 'absolute', top: 0, right: 0 }}
+        >
+          switch
+        </button>
+      </ModalQueueProvider>
     </AppRoot>
   )
 }
