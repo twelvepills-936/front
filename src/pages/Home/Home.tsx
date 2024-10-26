@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
+import { Swiper, SwiperSlide } from 'swiper/react'
 import EmojesIcon from '@/shared/assets/icons/emojes-icon.svg'
 import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
@@ -9,7 +10,9 @@ import UpArrow from '@/shared/assets/icons/up-arrow.svg'
 import TestImg from '@/shared/assets/images/test-avatar.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
+import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import s from './Home.module.scss'
+import { STORIES_MOCK } from './mock'
 
 export const Home: FC = () => {
   const navigte = useNavigate()
@@ -18,6 +21,14 @@ export const Home: FC = () => {
 
   return (
     <div className={s.wrapper}>
+      <Swiper slidesPerView={'auto'} className={s.stories_wrapper}>
+        {STORIES_MOCK.map((item) => (
+          <SwiperSlide key={item.id} style={{ width: '33%' }}>
+            <StoriesUI storiesData={item} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+
       <Container>
         <div className={s.activity_block}>
           <div className={s.profile_block}>
@@ -61,7 +72,10 @@ export const Home: FC = () => {
                   <UpArrow />
                 </div>
               </div>
-              <div className={s.money}>
+              <div
+                className={s.money}
+                onClick={() => navigte(AppRoutes.Wallet)}
+              >
                 <span className={s.usdt_count}>104 USDT</span>
                 <span>earn money</span>
                 <div className={s.up_arrow}>

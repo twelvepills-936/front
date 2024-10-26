@@ -8,6 +8,8 @@
   --link-color: var(--tg-theme-link-color);
   --button-color: var(--tg-theme-button-color);
   --button-text-color: var(--tg-theme-button-text-color);
+  --text-green: #34c759;
+  --text-red: #ff3b30;
 }
 
 $BG_COLOR: var(--bg-color);
@@ -19,3 +21,5 @@ $HINT_COLOR: var(--hint-color);
 $LINK_COLOR: var(--link-color);
 $BUTTON_COLOR: var(--button-color);
 $BUTTON_TEXT_COLOR: var(--button-text-color);
+$TEXT-GREEN: var(--text-green);
+$TEXT-RED: var(--text-red);
