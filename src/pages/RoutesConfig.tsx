@@ -4,6 +4,7 @@ import { AppRoutes } from '@/shared/constants/routes'
 import { Home } from './Home/Home'
 import { Referral } from './Referral/Referral'
 import { Settings } from './Settings/Settings'
+import { Wallet } from './Wallet/Wallet'
 
 const baseNavigate = <Navigate to={AppRoutes.Home} />
 
@@ -20,6 +21,10 @@ const routes = createBrowserRouter([
   {
     path: AppRoutes.Settings,
     element: <Settings />,
+  },
+  {
+    path: AppRoutes.Wallet,
+    element: <Wallet />,
   },
   {
     path: '*',

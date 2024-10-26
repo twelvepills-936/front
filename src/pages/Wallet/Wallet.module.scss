@@ -1,0 +1,88 @@
+@import '@scss/variables';
+
+.wrapper {
+  font-family: SfPro;
+  color: $TEXT_COLOR;
+  height: 100vh;
+  overflow: auto;
+}
+
+.header {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background-color: $BG_SECONDARY_COLOR;
+
+  &_avatar {
+    height: 80px;
+    width: 80px;
+  }
+  &_balance {
+    font-size: 28px;
+  }
+  &_info {
+    font-size: 20px;
+    font-weight: normal;
+  }
+}
+
+.connect_wrapper {
+  padding: 0px 16px;
+  background-color: $BG_SECONDARY_COLOR;
+}
+
+.connect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2d2d2dcc;
+  padding: 9px 13px;
+  border-radius: 16px;
+  color: $WHITE_COLOR;
+
+  &_info {
+    display: flex;
+    gap: 12px;
+
+    &_wallet {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      &_title {
+        font-size: 14px;
+      }
+
+      &_subtitle {
+        font-size: 14px;
+        font-weight: lighter;
+      }
+    }
+  }
+
+  &_btn {
+    font-size: 17px;
+    font-weight: 200;
+    cursor: pointer;
+    color: $LINK_COLOR;
+  }
+}
+
+.transaction {
+  display: flex;
+  flex-direction: column;
+  padding-top: 28px;
+  background-color: $BG_SECONDARY_COLOR;
+
+  &_title {
+    font-size: 24px;
+    padding: 0px 0px 16px 16px;
+  }
+  &_items {
+    background-color: $BG_COLOR;
+    width: 100%;
+    padding: 0 16px;
+  }
+}

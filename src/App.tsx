@@ -20,12 +20,12 @@ export function App() {
           i18n={i18n}
         ></I18nextProvider>
         <RoutesConfig />
-        <button
-          // onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-          style={{ position: 'absolute', top: 0, right: 0 }}
-        >
-          switch
-        </button>
+         {/* <button
+        // onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        style={{ position: 'absolute', top: 0, right: 0 }}
+      >
+        switch
+      </button> */}
       </ModalQueueProvider>
     </AppRoot>
   )

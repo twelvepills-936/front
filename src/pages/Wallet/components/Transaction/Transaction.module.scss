@@ -1,0 +1,51 @@
+@import '@scss/variables';
+
+.transaction_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 0.1px solid $HINT_COLOR;
+  &_info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &_name {
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    &_date {
+      font-size: 14px;
+      color: $HINT_COLOR;
+    }
+  }
+  &_status {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: end;
+
+    &.recieved {
+      color: $TEXT-GREEN;
+    }
+
+    &.waiting {
+      color: $HINT_COLOR;
+    }
+
+    &.failed {
+      color: $TEXT-RED;
+    }
+
+    &_money {
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    &_info {
+      font-size: 14px;
+    }
+  }
+}
