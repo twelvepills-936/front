@@ -1,4 +1,6 @@
 import { FC, useState } from 'react'
+import { REF_MODAL, RefModal } from '@/features/Modals/RefModal/RefModal'
+import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import RefLinkIcon from '@/shared/assets/icons/ref_link_btn.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
@@ -48,6 +50,7 @@ const REFERRALS_MOCK: Array<{
 
 export const Referral: FC = () => {
   const [activeType, setActiveType] = useState(types[0])
+  const { openModal } = useModalQueue()
 
   return (
     <div className={s.wrapper}>
@@ -89,11 +92,12 @@ export const Referral: FC = () => {
             ))}
           </div>
         </div>
-        <Button className={s.link_btn}>
+        <Button className={s.link_btn} onClick={() => openModal(REF_MODAL)}>
           <RefLinkIcon />
           Referral link
         </Button>
       </Container>
+      <RefModal />
     </div>
   )
 }
