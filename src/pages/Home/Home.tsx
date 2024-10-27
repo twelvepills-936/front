@@ -90,7 +90,10 @@ export const Home: FC = () => {
                 </div>
               </div>
             </div>
-            <div className={s.submit_project}>
+            <div
+              className={s.submit_project}
+              onClick={() => navigte(AppRoutes.SubmitProject)}
+            >
               <span className={s.submit_text_title}>Submit project</span>
               <span className={s.submit_text_sub_title}>Fill the form</span>
               <div className={s.pluse_icon}>

@@ -4,4 +4,5 @@ export const AppRoutes = {
   Settings: '/settings',
   Wallet: '/wallet',
   Profile: '/profile',
+  SubmitProject: '/submitec-project',
 } as const

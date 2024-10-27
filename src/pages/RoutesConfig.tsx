@@ -5,6 +5,7 @@ import { Home } from './Home/Home'
 import { Profile } from './Profile/Profile'
 import { Referral } from './Referral/Referral'
 import { Settings } from './Settings/Settings'
+import { SubmitProject } from './SubmitProject/SubmitProject'
 import { Wallet } from './Wallet/Wallet'
 
 const baseNavigate = <Navigate to={AppRoutes.Home} />
@@ -30,6 +31,10 @@ const routes = createBrowserRouter([
   {
     path: AppRoutes.Profile,
     element: <Profile />,
+ },
+   {
+    path: AppRoutes.SubmitProject,
+    element: <SubmitProject />,
   },
   {
     path: '*',

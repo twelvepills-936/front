@@ -1,0 +1,89 @@
+@import '@scss/variables';
+
+.modal {
+  height: 298px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding-top: 12px;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+  font-family: SfPro;
+  letter-spacing: -0.26px;
+  color: $TEXT_COLOR; //todo: не регает переменную
+}
+
+.sub_title {
+  font-family: SfPro;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 22px;
+  color: $TEXT_COLOR; //todo: не регает переменную
+  padding-top: 4px;
+}
+
+.link_block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.link {
+  background-color: #fff;
+  color: $HINT_COLOR;
+  padding: 11px;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+
+.copy_btn {
+  height: 44px;
+  background-color: $BUTTON_COLOR;
+  color: $BUTTON_TEXT_COLOR;
+  border-radius: 12px;
+}
+
+.count_invited {
+  font-size: 13px;
+  font-weight: 400;
+  font-family: SfPro;
+  color: $HINT_COLOR;
+  padding-top: 17px;
+}
+
+.button {
+  position: fixed;
+  bottom: 42px;
+  left: 16px;
+  background-color: $BUTTON_COLOR;
+  font-size: 17px;
+  font-weight: 590;
+  font-family: SfPro;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 50px;
+  width: calc(100% - 32px);
+
+  svg {
+    path {
+      color: $BUTTON_COLOR;
+    }
+  }
+}
