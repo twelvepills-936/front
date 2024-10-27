@@ -21,7 +21,7 @@ export const Home: FC = () => {
 
   return (
     <div className={s.wrapper}>
-      <Swiper slidesPerView={'auto'} className={s.stories_wrapper}>
+      <Swiper className={s.stories_wrapper} slidesPerView={'auto'}>
         {STORIES_MOCK.map((item) => (
           <SwiperSlide key={item.id} style={{ width: '33%' }}>
             <StoriesUI storiesData={item} />
@@ -83,7 +83,10 @@ export const Home: FC = () => {
                 </div>
               </div>
             </div>
-            <div className={s.submit_project}>
+            <div
+              className={s.submit_project}
+              onClick={() => navigte(AppRoutes.SubmitProject)}
+            >
               <span className={s.submit_text_title}>Submit project</span>
               <span className={s.submit_text_sub_title}>Fill the form</span>
               <div className={s.pluse_icon}>

@@ -19,7 +19,7 @@
   width: calc(100vw - var(--margin) * 2);
   margin: 0px var(--margin);
   box-sizing: border-box;
-  background: $BG_COLOR;
+  background: $BG_COLOR; //todo: не регает переменную
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
   border-radius: 16px;
