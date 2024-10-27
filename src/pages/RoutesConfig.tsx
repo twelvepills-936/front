@@ -2,6 +2,7 @@ import { FC } from 'react'
 import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Home } from './Home/Home'
+import { Profile } from './Profile/Profile'
 import { Referral } from './Referral/Referral'
 import { Settings } from './Settings/Settings'
 import { Wallet } from './Wallet/Wallet'
@@ -25,6 +26,10 @@ const routes = createBrowserRouter([
   {
     path: AppRoutes.Wallet,
     element: <Wallet />,
+  },
+  {
+    path: AppRoutes.Profile,
+    element: <Profile />,
   },
   {
     path: '*',

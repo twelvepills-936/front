@@ -1,0 +1,26 @@
+@import '@scss/variables';
+
+.wrapper {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow-y: scroll;
+  background-color: $BG_SECONDARY_COLOR;
+  color: $TEXT_COLOR;
+  padding: 0 16px 40px 16px;
+}
+
+.header {
+  font-family: SfPro;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0.3799999952316284px;
+  padding: 24px 0 16px 0;
+  color: $TEXT_COLOR;
+}
+
+.channel_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

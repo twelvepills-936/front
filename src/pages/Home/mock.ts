@@ -27,4 +27,16 @@ export const STORIES_MOCK = [
     bg: '#00E7F7',
     icon: LoveEmot,
   },
+  {
+    id: '4',
+    text: 'Is it ads for advertisers?',
+    bg: '#00E7F7',
+    icon: LoveEmot,
+  },
+  {
+    id: '4',
+    text: 'Is it ads for advertisers?',
+    bg: '#00E7F7',
+    icon: LoveEmot,
+  },
 ]
