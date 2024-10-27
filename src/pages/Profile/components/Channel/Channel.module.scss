@@ -1,0 +1,52 @@
+@import '@scss/variables';
+
+.wrapper {
+  position: relative;
+  background-color: $BG_COLOR;
+  color: $TEXT_COLOR;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.info_wrapper {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  width: 100%;
+
+  &_card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.btn_wrapper {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: -1px;
+  position: relative;
+  z-index: 10;
+}
+
+.update {
+  text-align: center;
+  padding: 10px 0px;
+  font-family: SfPro;
+  width: 100%;
+  background-color: var(--Accent-Green, #34c759);
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.disconnect {
+  text-align: center;
+  padding: 10px 0;
+  font-family: SfPro;
+  font-size: 17px;
+  width: 100%;
+  background: var(--Accent-Red, #ff3b30);
+  cursor: pointer;
+}

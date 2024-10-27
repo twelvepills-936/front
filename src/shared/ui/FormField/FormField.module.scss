@@ -1,0 +1,54 @@
+@import '@scss/variables';
+
+.wrapper_card {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-bottom: 1px solid $HINT-COLOR;
+  overflow: hidden;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 0px;
+  align-items: center;
+
+  .info_left {
+    flex-direction: column;
+    font-family: SfPro;
+    font-size: 17px;
+    font-weight: 100;
+  }
+
+  .info_right {
+    text-align: end;
+    color: $LINK_COLOR;
+    padding-right: 16px;
+  }
+}
+
+.name_block {
+  display: flex;
+  height: 0px;
+  align-items: center;
+
+  .name-block-info {
+    flex-direction: column;
+  }
+}
+
+.info_label {
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 100;
+}
+
+.blue_info {
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 100;
+}

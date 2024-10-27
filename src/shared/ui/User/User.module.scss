@@ -1,0 +1,52 @@
+@import '@scss/variables';
+
+.user {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: 11px;
+
+  &_info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+
+    & img {
+      width: 40px;
+      height: 40px;
+      border-radius: 100px;
+      margin-top: -10px;
+    }
+
+    &_wrap {
+      display: flex;
+      justify-content: space-between;
+      flex-direction: column;
+      gap: 1px;
+      width: 100%;
+      padding-bottom: 10px;
+      border-bottom: 1px solid $HINT-COLOR;
+
+      &_name {
+        font-family: SfPro;
+        font-weight: 100;
+        font-size: 17px;
+        line-height: 22px;
+        letter-spacing: -0.4300000071525574px;
+        text-align: left;
+        color: $TEXT_COLOR;
+      }
+      &_channel {
+        font-family: SfPro;
+        font-size: 13px;
+        font-weight: 100;
+        line-height: 18px;
+        letter-spacing: -0.07800000160932541px;
+        text-align: left;
+        color: $HINT_COLOR;
+      }
+    }
+  }
+}

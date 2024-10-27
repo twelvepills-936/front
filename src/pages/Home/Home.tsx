@@ -12,6 +12,7 @@ import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import s from './Home.module.scss'
+import 'swiper/css'
 import { STORIES_MOCK } from './mock'
 
 export const Home: FC = () => {
@@ -21,14 +22,17 @@ export const Home: FC = () => {
 
   return (
     <div className={s.wrapper}>
-      <Swiper className={s.stories_wrapper} slidesPerView={'auto'}>
+      <Swiper
+        className={s.stories_wrapper}
+        slidesPerView={3.6}
+        style={{ paddingLeft: 16, paddingTop: 26 }}
+      >
         {STORIES_MOCK.map((item) => (
           <SwiperSlide key={item.id} style={{ width: '33%' }}>
             <StoriesUI storiesData={item} />
           </SwiperSlide>
         ))}
       </Swiper>
-
       <Container>
         <div className={s.activity_block}>
           <div className={s.profile_block}>
@@ -39,7 +43,10 @@ export const Home: FC = () => {
                 src={initDataState?.user?.photoUrl || TestImg}
                 width={48}
               />
-              <div className={s.left_block}>
+              <div
+                className={s.left_block}
+                onClick={() => navigte(AppRoutes.Profile)}
+              >
                 <span className={s.name}>
                   <span> {initDataState?.user?.firstName}</span>
                   <span>{initDataState?.user?.lastName}</span>
