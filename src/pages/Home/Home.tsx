@@ -1,4 +1,4 @@
-import { FC, useState } from 'react'
+import { FC } from 'react'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -10,15 +10,13 @@ import UpArrow from '@/shared/assets/icons/up-arrow.svg'
 import TestImg from '@/shared/assets/images/test-avatar.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
+import { SortType } from '@/shared/ui/SortType/SortType'
 import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import s from './Home.module.scss'
 import 'swiper/css'
 import { STORIES_MOCK } from './mock'
-import { SortType } from '@/shared/ui/SortType/SortType'
 
 export const Home: FC = () => {
-  // const [activeType, setActiveType] = useState([0])
-
   const navigte = useNavigate()
 
   const initDataState = useSignal(initData.state)
