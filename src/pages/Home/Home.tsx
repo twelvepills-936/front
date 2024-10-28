@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -14,8 +14,11 @@ import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import s from './Home.module.scss'
 import 'swiper/css'
 import { STORIES_MOCK } from './mock'
+import { SortType } from '@/shared/ui/SortType/SortType'
 
 export const Home: FC = () => {
+  // const [activeType, setActiveType] = useState([0])
+
   const navigte = useNavigate()
 
   const initDataState = useSignal(initData.state)
@@ -99,6 +102,40 @@ export const Home: FC = () => {
               <div className={s.pluse_icon}>
                 <PluseIcon />
               </div>
+            </div>
+          </div>
+          <div className={s.filters}>
+            <div className={s.filter_status}>
+              <p>Explore</p>
+              <p>Submitted</p>
+            </div>
+            <div className={s.filter_all}>
+              <p>All</p>
+              <p>Saved</p>
+            </div>
+            <div className={s.filter_selects}>
+              <div className={s.filter_select}>
+                <SortType
+                  activeOption={'Theme'}
+                  onChange={() => {}}
+                  options={['Theme']}
+                />
+                <SortType
+                  activeOption={'Location'}
+                  onChange={() => {}}
+                  options={['Location']}
+                />
+                <SortType
+                  activeOption={'Platform'}
+                  onChange={() => {}}
+                  options={['Platform']}
+                />
+              </div>
+              <SortType
+                activeOption={'Sort'}
+                onChange={() => {}}
+                options={['Sort']}
+              />
             </div>
           </div>
         </div>

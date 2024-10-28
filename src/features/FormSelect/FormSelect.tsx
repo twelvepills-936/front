@@ -15,8 +15,8 @@ type SelectProps = {
   onChange: (value: string) => void
   className?: string
   editorProps?: Omit<SelectProps, 'name' | 'onChange' | 'value' | 'placeholder'>
-  name: string
-  label: string
+  name?: string
+  label?: string
 }
 
 export const FormSelect: FC<SelectProps> = (props) => {
