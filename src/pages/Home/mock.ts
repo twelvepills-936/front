@@ -9,25 +9,26 @@ export const STORIES_MOCK = [
   {
     id: '1',
     text: 'Top-5 base features',
-    bg: '#04CE9B',
+    bg: 'linear-gradient(135deg, #04CE9B 0%, #64E408 100%)',
+
     icon: LoveEmot,
   },
   {
     id: '2',
     text: 'Earn 10% on Referrals',
-    bg: '#CE9FFC',
+    bg: 'linear-gradient(135deg, #CE9FFC 0%, #7367F0 100%)',
     icon: MadEmot,
   },
   {
     id: '3',
     text: 'Match with Influerences',
-    bg: '#FF6A28',
+    bg: 'linear-gradient(135deg, #FF6A28 0%, #FE2F57 100%)',
     icon: StarEmot,
   },
   {
     id: '4',
     text: 'Is it ads for advertisers?',
-    bg: '#00E7F7',
+    bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
     icon: LoveEmot,
   },
   {
@@ -39,7 +40,7 @@ export const STORIES_MOCK = [
   {
     id: '4',
     text: 'Is it ads for advertisers?',
-    bg: '#00E7F7',
+    bg: 'linear-gradient(to right, #ff7e5f, #feb47b])',
     icon: LoveEmot,
   },
 ]
