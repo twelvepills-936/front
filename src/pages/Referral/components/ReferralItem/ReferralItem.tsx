@@ -1,9 +1,10 @@
 import { FC, useCallback } from 'react'
+import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import s from './ReferralItem.module.scss'
 
 type ReferralItemProps = {
   username: string
-  img: string
+  img?: string
   amount: number
   date: string
   status: 'Received' | 'Failed' | 'Waiting'
@@ -11,7 +12,7 @@ type ReferralItemProps = {
 }
 
 export const ReferralItem: FC<ReferralItemProps> = (props) => {
-  const { username, amount, date, status, className, img } = props
+  const { username, amount, date, status, className } = props
 
   const renderStatus = useCallback(() => {
     switch (status) {
@@ -44,7 +45,10 @@ export const ReferralItem: FC<ReferralItemProps> = (props) => {
   return (
     <div className={`${s.referralItem} ${className}`}>
       <div className={s.info_block}>
-        <img alt={`${username} avatar`} className={s.avatar} src={img} />
+        <div className={s.avatar}>
+          <FaceBaseIcon />
+        </div>
+
         <div className={s.info}>
           <span className={s.username}>{username}</span>
           <span className={s.date}>{date}</span>

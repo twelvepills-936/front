@@ -1,6 +1,6 @@
+import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import Alert from '@images/alert.png'
-import Avatat from '@images/Avatar.png'
 import { Transaction } from './components/Transaction/Transaction'
 import { TRANSATIONS_MOCK } from './mock'
 import s from './Wallet.module.scss'
@@ -10,7 +10,7 @@ export const Wallet = () => {
     <div className={s.wrapper}>
       <BackButton />
       <div className={s.header}>
-        <img alt="Avatar" className={s.header_avatar} src={Avatat} />
+        <FaceBaseIcon />
         <p className={s.header_balance}>105 USDT</p>
         <p className={s.header_info}>FaceBase wallet</p>
       </div>
