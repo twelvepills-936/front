@@ -14,7 +14,12 @@ export const StoriesUI: FC<StoriesProps> = (props) => {
 
   return (
     <div key={id} className={s.emotion_wrapper}>
-      <div className={s.emotion_wrap} style={{ backgroundColor: bg }}>
+      <div
+        className={s.emotion_wrap}
+        style={{
+          background: bg,
+        }}
+      >
         <p className={s.emotion_text}>{text}</p>
         <Arrow />
         <img alt="Emotion" src={icon} />
