@@ -3,11 +3,11 @@ import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import EmojesIcon from '@/shared/assets/icons/emojes-icon.svg'
+import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
 import SettingsIcon from '@/shared/assets/icons/settings.svg'
 import UpArrow from '@/shared/assets/icons/up-arrow.svg'
-import TestImg from '@/shared/assets/images/test-avatar.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
@@ -39,12 +39,19 @@ export const Home: FC = () => {
         <div className={s.activity_block}>
           <div className={s.profile_block}>
             <div className={s.info}>
-              <img
-                alt="avatar"
-                height={48}
-                src={initDataState?.user?.photoUrl || TestImg}
-                width={48}
-              />
+              {initDataState?.user?.photoUrl ? (
+                <img
+                  alt="avatar"
+                  height={48}
+                  src={initDataState?.user?.photoUrl}
+                  width={48}
+                />
+              ) : (
+                <div className={s.default_avatar}>
+                  <FaceBaseIcon />
+                </div>
+              )}
+
               <div
                 className={s.left_block}
                 onClick={() => navigte(AppRoutes.Profile)}
@@ -140,35 +147,37 @@ export const Home: FC = () => {
         </div>
       </Container>
       <Container>
-        {PROJECT_MOCK.map(
-          (
-            {
-              name,
-              isSaved,
-              price,
-              promoted,
-              icon,
-              date,
-              description,
-              verified,
-              views,
-            },
-            idx
-          ) => (
-            <ProjectCard
-              key={idx}
-              date={date}
-              description={description}
-              icon={icon}
-              isSaved={isSaved}
-              name={name}
-              price={price}
-              promoted={promoted}
-              verified={verified}
-              views={views}
-            />
-          )
-        )}
+        <div style={{ paddingTop: 20 }}>
+          {PROJECT_MOCK.map(
+            (
+              {
+                name,
+                isSaved,
+                price,
+                promoted,
+                icon,
+                date,
+                description,
+                verified,
+                views,
+              },
+              idx
+            ) => (
+              <ProjectCard
+                key={idx}
+                date={date}
+                description={description}
+                icon={icon}
+                isSaved={isSaved}
+                name={name}
+                price={price}
+                promoted={promoted}
+                verified={verified}
+                views={views}
+              />
+            )
+          )}
+        </div>
       </Container>
     </div>
   )

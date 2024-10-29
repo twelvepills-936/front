@@ -1,4 +1,6 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
+import { popup, useLaunchParams } from '@telegram-apps/sdk-react'
+import { t } from 'i18next'
 import { useNavigate } from 'react-router-dom'
 import CalendarIcon from '@/shared/assets/icons/calendar.svg'
 import EnergyIcon from '@/shared/assets/icons/energy.svg'
@@ -9,6 +11,7 @@ import TgMiniIcon from '@/shared/assets/icons/tg-mini.svg'
 import UsersIcon from '@/shared/assets/icons/users.svg'
 import VerifiedIcon from '@/shared/assets/icons/verified.svg'
 import { AppRoutes } from '@/shared/constants/routes'
+import { useClipboard } from '@/shared/hooks/useClipboard'
 import s from './ProjectCard.module.scss'
 
 type ProjectCardProps = {
@@ -25,7 +28,7 @@ type ProjectCardProps = {
 
 export const ProjectCard: FC<ProjectCardProps> = (props) => {
   const {
-    isSaved,
+    // isSaved,
     promoted,
     verified,
     icon,
@@ -36,14 +39,46 @@ export const ProjectCard: FC<ProjectCardProps> = (props) => {
     views,
   } = props
 
+  const [saveed, setSaved] = useState(true)
+
   const navigate = useNavigate()
+  const launchParams = useLaunchParams()
+  const clipboard = useClipboard()
+
+  const handleSave = () => {
+    setSaved((prev) => !prev)
+  }
+
+  const handleCopyReferralLinkClick = () => {
+    const referralLink = 'referralLink'
+
+    const isMobile =
+      launchParams?.platform === 'ios' || launchParams?.platform === 'android'
+
+    if (isMobile && navigator?.share) {
+      navigator.share({
+        title: 'FaceBase Referral!',
+        text: t('referralLink', { ns: referralLink }),
+        url: referralLink,
+      })
+
+      return
+    }
+
+    clipboard(referralLink, () =>
+      popup.open({
+        title: 'Referral link copied!',
+        message: t('successCopy', { ns: referralLink }),
+      })
+    )
+  }
 
   return (
-    <div
-      className={s.wrapper}
-      onClick={() => navigate(AppRoutes.SubmitProject)}
-    >
-      <div className={s.header}>
+    <div className={s.wrapper}>
+      <div
+        className={s.header}
+        onClick={() => navigate(AppRoutes.SubmitProject)}
+      >
         <div className={s.left_block}>
           <div className={s.achievements}>
             {promoted && (
@@ -63,7 +98,12 @@ export const ProjectCard: FC<ProjectCardProps> = (props) => {
           <img alt="icon" height={48} src={icon} width={48} />
         </div>
       </div>
-      <div className={s.description}>{description}</div>
+      <div
+        className={s.description}
+        onClick={() => navigate(AppRoutes.SubmitProject)}
+      >
+        {description}
+      </div>
       <div className={s.line} />
       <div className={s.info_block}>
         <div className={s.info_item}>
@@ -81,7 +121,10 @@ export const ProjectCard: FC<ProjectCardProps> = (props) => {
       <div className={s.footer_block}>
         <span className={s.price}>{price} USDT</span>
         <div className={s.saved}>
-          {isSaved ? <Saved /> : <NotSaved />} <Share />
+          <div onClick={handleSave}>{saveed ? <Saved /> : <NotSaved />}</div>
+          <div onClick={handleCopyReferralLinkClick}>
+            <Share />
+          </div>
         </div>
       </div>
     </div>
