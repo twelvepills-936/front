@@ -11,7 +11,7 @@ type SortTypeProps = {
 
 export const SortType: FC<SortTypeProps> = ({
   options,
-  activeOption = 'Sort',
+  activeOption,
   onChange,
   className,
 }) => {
