@@ -10,11 +10,12 @@ import UpArrow from '@/shared/assets/icons/up-arrow.svg'
 import TestImg from '@/shared/assets/images/test-avatar.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
+import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import s from './Home.module.scss'
 import 'swiper/css'
-import { STORIES_MOCK } from './mock'
+import { PROJECT_MOCK, STORIES_MOCK } from './mock'
 
 export const Home: FC = () => {
   const navigte = useNavigate()
@@ -137,6 +138,37 @@ export const Home: FC = () => {
             </div>
           </div>
         </div>
+      </Container>
+      <Container>
+        {PROJECT_MOCK.map(
+          (
+            {
+              name,
+              isSaved,
+              price,
+              promoted,
+              icon,
+              date,
+              description,
+              verified,
+              views,
+            },
+            idx
+          ) => (
+            <ProjectCard
+              key={idx}
+              date={date}
+              description={description}
+              icon={icon}
+              isSaved={isSaved}
+              name={name}
+              price={price}
+              promoted={promoted}
+              verified={verified}
+              views={views}
+            />
+          )
+        )}
       </Container>
     </div>
   )
