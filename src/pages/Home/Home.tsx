@@ -11,6 +11,7 @@ import TestImg from '@/shared/assets/images/test-avatar.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
+import { SortType } from '@/shared/ui/SortType/SortType'
 import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import s from './Home.module.scss'
 import 'swiper/css'
@@ -100,6 +101,40 @@ export const Home: FC = () => {
               <div className={s.pluse_icon}>
                 <PluseIcon />
               </div>
+            </div>
+          </div>
+          <div className={s.filters}>
+            <div className={s.filter_status}>
+              <p>Explore</p>
+              <p>Submitted</p>
+            </div>
+            <div className={s.filter_all}>
+              <p>All</p>
+              <p>Saved</p>
+            </div>
+            <div className={s.filter_selects}>
+              <div className={s.filter_select}>
+                <SortType
+                  activeOption={'Theme'}
+                  onChange={() => {}}
+                  options={['Theme']}
+                />
+                <SortType
+                  activeOption={'Location'}
+                  onChange={() => {}}
+                  options={['Location']}
+                />
+                <SortType
+                  activeOption={'Platform'}
+                  onChange={() => {}}
+                  options={['Platform']}
+                />
+              </div>
+              <SortType
+                activeOption={'Sort'}
+                onChange={() => {}}
+                options={['Sort']}
+              />
             </div>
           </div>
         </div>

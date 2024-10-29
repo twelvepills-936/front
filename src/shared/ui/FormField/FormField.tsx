@@ -2,8 +2,8 @@ import { FC, ReactElement } from 'react'
 import s from './FormField.module.scss'
 
 type FormFieldProps = {
-  name: string
-  label: string
+  name?: string
+  label?: string
   action: ReactElement
   className?: string
 }
