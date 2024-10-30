@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -18,9 +18,21 @@ import 'swiper/css'
 import { PROJECT_MOCK, STORIES_MOCK } from './mock'
 
 export const Home: FC = () => {
+  const [activeStatusTab, setActiveStatusTab] = useState<string>('Explore')
+
+  const [activeAllTab, setActiveAllTab] = useState<string>('All')
+
   const navigte = useNavigate()
 
   const initDataState = useSignal(initData.state)
+
+  const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
+    setActiveStatusTab(tab)
+  }
+
+  const handleAllTabClick = (tab: 'All' | 'Saved') => {
+    setActiveAllTab(tab)
+  }
 
   return (
     <div className={s.wrapper}>
@@ -112,13 +124,39 @@ export const Home: FC = () => {
           </div>
           <div className={s.filters}>
             <div className={s.filter_status}>
-              <p>Explore</p>
-              <p>Submitted</p>
+              <p
+                className={
+                  activeStatusTab === 'Explore' ? s.active : s.inactive
+                }
+                onClick={() => handleStatusTabClick('Explore')}
+              >
+                Explore
+              </p>
+              <p
+                className={
+                  activeStatusTab === 'Submitted' ? s.active : s.inactive
+                }
+                onClick={() => handleStatusTabClick('Submitted')}
+              >
+                Submitted
+              </p>
             </div>
+
             <div className={s.filter_all}>
-              <p>All</p>
-              <p>Saved</p>
+              <p
+                className={activeAllTab === 'All' ? s.active : s.inactive}
+                onClick={() => handleAllTabClick('All')}
+              >
+                All
+              </p>
+              <p
+                className={activeAllTab === 'Saved' ? s.active : s.inactive}
+                onClick={() => handleAllTabClick('Saved')}
+              >
+                Saved
+              </p>
             </div>
+
             <div className={s.filter_selects}>
               <div className={s.filter_select}>
                 <SortType

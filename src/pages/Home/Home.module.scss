@@ -7,6 +7,7 @@
   overflow-y: scroll;
   background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
+  font-family: SfPro;
 }
 
 .activity_block {
@@ -211,16 +212,31 @@
 .filter_status {
   font-family: SfPro;
   font-size: 28px;
-  color: $TEXT_COLOR;
   display: flex;
   gap: 10px;
   cursor: pointer;
+
+  &.active {
+    color: $TEXT_COLOR;
+  }
+
+  &.inactive {
+    color: $HINT_COLOR;
+  }
+}
+
+.active {
+  color: $TEXT_COLOR;
+}
+
+.inactive {
+  color: $HINT_COLOR;
 }
 
 .filter_all {
   font-family: SfPro;
   font-size: 24px;
-  color: $TEXT_COLOR;
+
   display: flex;
   gap: 10px;
   cursor: pointer;
