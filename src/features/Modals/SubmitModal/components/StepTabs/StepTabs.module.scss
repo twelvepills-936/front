@@ -1,0 +1,50 @@
+@import '@scss/variables';
+
+.tabsWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background-color: #f2f2f7;
+  border-radius: 8px;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 400;
+  font-family: SfPro;
+  color: #8e8e93;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+
+  &:first-child {
+    border-radius: 8px 0 0 8px;
+  }
+
+  &:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+
+  &.active {
+    background-color: #34c759;
+    color: #fff;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+
+  &.error {
+    background-color: #ff3b30;
+    color: #fff;
+  }
+
+  &.success {
+    background-color: #34c759;
+    color: #fff;
+  }
+}

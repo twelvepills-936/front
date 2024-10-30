@@ -1,7 +1,13 @@
 @import '@scss/variables';
 
 .modal {
-  height: 298px;
+  min-height: 298px;
+  max-height: 427px;
+  height: 100%;
+}
+
+.mini {
+  height: 340px;
 }
 
 .wrapper {
@@ -20,52 +26,166 @@
 
 .title {
   font-size: 24px;
-  font-weight: 700;
-  line-height: 28px;
+  font-weight: 500;
   font-family: SfPro;
-  letter-spacing: -0.26px;
-  color: $TEXT_COLOR; //todo: не регает переменную
+  line-height: 28px;
+  color: $TEXT_COLOR;
+  padding-top: 16px;
 }
 
 .sub_title {
+  font-size: 17px;
+  font-weight: 400;
+  font-family: SfPro;
+  line-height: 22px;
+  color: $TEXT_COLOR;
+  padding-bottom: 16px;
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: $BG_SECONDARY_COLOR;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.reward_left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reward_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.reward_right {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #34c759;
+}
+
+.reward_name {
   font-family: SfPro;
   font-size: 17px;
   font-weight: 400;
-  line-height: 22px;
-  color: $TEXT_COLOR; //todo: не регает переменную
-  padding-top: 4px;
+  color: $TEXT_COLOR;
 }
 
-.link_block {
+.reward_date {
+  font-family: SfPro;
+  font-size: 14px;
+  font-weight: 300;
+  color: $HINT_COLOR;
+}
+
+.price {
+  font-family: SfPro;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.status {
+  text-align: end;
+  font-family: SfPro;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.errors {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+}
+
+.error {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-top: 12px;
-}
-
-.link {
-  background-color: #fff;
-  color: $HINT_COLOR;
-  padding: 11px;
-  white-space: nowrap;
-  border-radius: 10px;
-}
-
-.copy_btn {
-  height: 44px;
-  background-color: $BUTTON_COLOR;
-  color: $BUTTON_TEXT_COLOR;
-  border-radius: 12px;
-}
-
-.count_invited {
-  font-size: 13px;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 8px;
+  height: 42px;
+  background-color: $BG_SECONDARY_COLOR;
+  font-size: 17px;
   font-weight: 400;
   font-family: SfPro;
-  color: $HINT_COLOR;
-  padding-top: 17px;
 }
 
+.projects {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.btn_block {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+
+.all_channels_btn {
+  width: 116px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 300;
+  font-family: SfPro;
+  background-color: #dae6f8;
+  color: #007aff;
+}
+
+.send_btn {
+  width: 135px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  background-color: $BUTTON_COLOR;
+  font-size: 17px;
+  font-weight: 390;
+  font-family: SfPro;
+}
+
+.cancel_btn {
+  width: 77px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 390;
+  font-family: SfPro;
+  background-color: #ff3b30;
+  margin-top: 16px;
+}
+
+.try_btn {
+  width: 94px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 390;
+  font-family: SfPro;
+  background-color: $BUTTON_COLOR;
+  margin-top: 16px;
+}
 .button {
   position: fixed;
   bottom: 42px;
