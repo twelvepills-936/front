@@ -24,7 +24,7 @@
   line-height: 28px;
   font-family: SfPro;
   letter-spacing: -0.26px;
-  color: $TEXT_COLOR; //todo: не регает переменную
+  color: var(--tg-theme-text-color); //todo: не регает переменную
 }
 
 .sub_title {
@@ -32,7 +32,7 @@
   font-size: 17px;
   font-weight: 400;
   line-height: 22px;
-  color: $TEXT_COLOR; //todo: не регает переменную
+  color: var(--tg-theme-text-color); //todo: не регает переменную
   padding-top: 4px;
 }
 

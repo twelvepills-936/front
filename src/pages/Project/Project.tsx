@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useCallback, useMemo } from 'react'
 import {
   SUBMIT_MODAL,
   SubmitModal,
@@ -16,7 +16,8 @@ import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
-import s from './SubmitProject.module.scss'
+import MainButton from '@/shared/ui/MainButton/MainButton'
+import s from './Project.module.scss'
 
 type SubmitProjectProps = {
   isSaved?: boolean
@@ -38,7 +39,21 @@ export const SubmitProject: FC<SubmitProjectProps> = (props) => {
     description = 'Bonus reward challenge in which an affiliate has 30 days to create a post about using a cloneable to get started on their website building',
   } = props
 
-  const { openModal } = useModalQueue()
+  const { openModal, modalsQueue, closeModal } = useModalQueue()
+
+  const isModalOpened = useMemo(() => {
+    return modalsQueue.some(({ name }) => name === SUBMIT_MODAL)
+  }, [modalsQueue])
+
+  const handleMainButtonClick = useCallback(() => {
+    if (isModalOpened) {
+      closeModal(SUBMIT_MODAL)
+
+      return
+    }
+
+    openModal(SUBMIT_MODAL)
+  }, [closeModal, isModalOpened, openModal])
 
   return (
     <div className={s.wrapper}>
@@ -108,6 +123,10 @@ export const SubmitProject: FC<SubmitProjectProps> = (props) => {
             Proposal
           </Button>
         </div>
+        <MainButton
+          onClick={handleMainButtonClick}
+          text={isModalOpened ? 'Close' : 'Proposal'}
+        />
       </div>
       <SubmitModal />
     </div>

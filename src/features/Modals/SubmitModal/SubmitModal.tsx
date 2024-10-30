@@ -150,6 +150,7 @@ export const SubmitModal: FC<SubmitModalProps> = (props) => {
         />
         <div className={s.content}>
           {renderStepContent()}
+
           <Button
             className={s.button}
             onClick={() => {

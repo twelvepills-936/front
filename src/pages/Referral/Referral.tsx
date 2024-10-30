@@ -1,11 +1,11 @@
-import { FC, useState } from 'react'
+import { FC, useCallback, useMemo, useState } from 'react'
 import { REF_MODAL, RefModal } from '@/features/Modals/RefModal/RefModal'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
-import RefLinkIcon from '@/shared/assets/icons/ref_link_btn.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
+import MainButton from '@/shared/ui/MainButton/MainButton'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
@@ -50,7 +50,22 @@ const REFERRALS_MOCK: Array<{
 
 export const Referral: FC = () => {
   const [activeType, setActiveType] = useState(types[0])
-  const { openModal } = useModalQueue()
+
+  const { openModal, modalsQueue, closeModal } = useModalQueue()
+
+  const isModalOpened = useMemo(() => {
+    return modalsQueue.some(({ name }) => name === REF_MODAL)
+  }, [modalsQueue])
+
+  const handleMainButtonClick = useCallback(() => {
+    if (isModalOpened) {
+      closeModal(REF_MODAL)
+
+      return
+    }
+
+    openModal(REF_MODAL)
+  }, [closeModal, isModalOpened, openModal])
 
   return (
     <div className={s.wrapper}>
@@ -92,10 +107,10 @@ export const Referral: FC = () => {
             ))}
           </div>
         </div>
-        <Button className={s.link_btn} onClick={() => openModal(REF_MODAL)}>
-          <RefLinkIcon />
-          Referral link
-        </Button>
+        <MainButton
+          onClick={handleMainButtonClick}
+          text={isModalOpened ? 'Close' : 'Referral link'}
+        />
       </Container>
       <RefModal />
     </div>
