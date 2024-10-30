@@ -1,0 +1,66 @@
+@import '@scss/variables';
+
+.card {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: $BG_SECONDARY_COLOR;
+  border-radius: 12px;
+  transition: background-color 0.3s;
+  cursor: pointer;
+  width: 100%;
+
+  &.selected {
+    background-color: $BG_SECONDARY_COLOR;
+  }
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+.info {
+  flex: 1;
+}
+
+.projectName {
+  font-size: 17px;
+  font-weight: 400;
+  font-family: SfPro;
+  color: $TEXT_COLOR;
+  padding-bottom: 3px;
+}
+
+.projectType {
+  font-size: 13px;
+  font-weight: 400;
+  color: $HINT_COLOR;
+  margin: 0;
+  font-family: SfPro;
+}
+
+.statusIcon {
+  width: 24px;
+  height: 24px;
+  border: 2px solid $BG_COLOR;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+
+  &.selectedIcon {
+    background-color: #007aff;
+    border-color: #007aff;
+  }
+
+  .checkMark {
+    color: #fff;
+    font-size: 14px;
+  }
+}
