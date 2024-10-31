@@ -55,11 +55,15 @@ export const Home: FC = () => {
                 <img
                   alt="avatar"
                   height={48}
+                  onClick={() => navigte(AppRoutes.Profile)}
                   src={initDataState?.user?.photoUrl}
                   width={48}
                 />
               ) : (
-                <div className={s.default_avatar}>
+                <div
+                  className={s.default_avatar}
+                  onClick={() => navigte(AppRoutes.Profile)}
+                >
                   <FaceBaseIcon />
                 </div>
               )}

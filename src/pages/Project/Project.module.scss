@@ -133,8 +133,7 @@
   flex-direction: column;
   background-color: $BG_SECONDARY_COLOR;
   width: 100%;
-  padding-bottom: 30px;
-  margin-top: 8px;
+  padding-bottom: 10px;
 }
 
 .rule {
@@ -172,30 +171,4 @@
   position: absolute;
   bottom: 0;
   left: 20px;
-}
-
-.btn_wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 10px;
-}
-
-.btn {
-  background-color: $BUTTON_COLOR;
-  font-size: 17px;
-  font-weight: 590;
-  font-family: SfPro;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 50px;
-  width: calc(100% - 32px);
-
-  svg {
-    path {
-      color: $BUTTON_COLOR;
-    }
-  }
 }

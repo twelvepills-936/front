@@ -1,4 +1,5 @@
 import BackButton from '@/shared/ui/BackButton/BackButton'
+import MainButton from '@/shared/ui/MainButton/MainButton'
 import { Channel } from './components/Channel/Channel'
 import s from './Profile.module.scss'
 
@@ -12,6 +13,7 @@ export const Profile = () => {
         <Channel />
         <Channel />
       </div>
+      <MainButton onClick={() => {}} text={'Connect'} />
     </div>
   )
 }

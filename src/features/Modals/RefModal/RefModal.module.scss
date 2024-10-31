@@ -1,7 +1,7 @@
 @import '@scss/variables';
 
 .modal {
-  height: 298px;
+  height: 198px;
 }
 
 .wrapper {
@@ -67,24 +67,15 @@
   padding-top: 17px;
 }
 
-.button {
-  position: fixed;
-  bottom: 42px;
-  left: 16px;
-  background-color: $BUTTON_COLOR;
-  font-size: 17px;
-  font-weight: 590;
-  font-family: SfPro;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 50px;
-  width: calc(100% - 32px);
-
+.close_btn {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  cursor: pointer;
   svg {
+    color: $BUTTON_COLOR;
     path {
-      color: $BUTTON_COLOR;
+      color: $BUTTON_TEXT_COLOR;
     }
   }
 }

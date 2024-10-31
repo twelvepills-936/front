@@ -3,7 +3,7 @@ import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Home } from './Home/Home'
 import { Profile } from './Profile/Profile'
-import { SubmitProject } from './SubmitProject/SubmitProject'
+import { Project } from './Project/Project'
 import { Referral } from './Referral/Referral'
 import { Settings } from './Settings/Settings'
 import { Wallet } from './Wallet/Wallet'
@@ -34,7 +34,7 @@ const routes = createBrowserRouter([
   },
   {
     path: AppRoutes.SubmitProject,
-    element: <SubmitProject />,
+    element: <Project />,
   },
   {
     path: '*',
