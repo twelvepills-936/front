@@ -17,7 +17,7 @@ import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
 import MainButton from '@/shared/ui/MainButton/MainButton'
-import s from './Project.module.scss'
+import s from './SubmitProject.module.scss'
 
 type SubmitProjectProps = {
   isSaved?: boolean
