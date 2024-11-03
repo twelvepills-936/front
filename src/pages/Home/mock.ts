@@ -31,18 +31,6 @@ export const STORIES_MOCK = [
     bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
     icon: LoveEmot,
   },
-  {
-    id: '4',
-    text: 'Is it ads for advertisers?',
-    bg: '#00E7F7',
-    icon: LoveEmot,
-  },
-  {
-    id: '4',
-    text: 'Is it ads for advertisers?',
-    bg: 'linear-gradient(to right, #ff7e5f, #feb47b])',
-    icon: LoveEmot,
-  },
 ]
 
 export const PROJECT_MOCK = [
