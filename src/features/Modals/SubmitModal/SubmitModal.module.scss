@@ -1,13 +1,15 @@
 @import '@scss/variables';
 
 .modal {
-  min-height: 298px;
-  max-height: 427px;
-  height: 100%;
+  height: 340px;
 }
 
 .mini {
-  height: 340px;
+  height: 260px;
+}
+
+.two_step {
+  height: 280px;
 }
 
 .wrapper {
@@ -29,7 +31,7 @@
   font-weight: 500;
   font-family: SfPro;
   line-height: 28px;
-  color: $TEXT_COLOR;
+  color: var(--tg-theme-text-color);
   padding-top: 16px;
 }
 
@@ -38,7 +40,7 @@
   font-weight: 400;
   font-family: SfPro;
   line-height: 22px;
-  color: $TEXT_COLOR;
+  color: var(--tg-theme-text-color);
   padding-bottom: 16px;
 }
 
@@ -46,7 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: $BG_SECONDARY_COLOR;
+  background-color: var(--tg-theme-secondary-bg-color);
   padding: 10px 16px;
   border-radius: 8px;
 }
@@ -73,7 +75,7 @@
   font-family: SfPro;
   font-size: 17px;
   font-weight: 400;
-  color: $TEXT_COLOR;
+  color: var(--tg-theme-text-color);
 }
 
 .reward_date {
@@ -111,9 +113,11 @@
   border-radius: 8px;
   height: 42px;
   background-color: $BG_SECONDARY_COLOR;
-  font-size: 17px;
+  color: var(--tg-theme-text-color);
+  font-size: 15px;
   font-weight: 400;
   font-family: SfPro;
+  padding: 10px 16px;
 }
 
 .projects {

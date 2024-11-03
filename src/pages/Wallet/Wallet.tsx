@@ -1,5 +1,6 @@
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
+import MainButton from '@/shared/ui/MainButton/MainButton'
 import Alert from '@images/alert.png'
 import { Transaction } from './components/Transaction/Transaction'
 import { TRANSATIONS_MOCK } from './mock'
@@ -36,6 +37,7 @@ export const Wallet = () => {
           ))}
         </div>
       </div>
+      <MainButton onClick={() => {}} text={'Withdraw'} />
     </div>
   )
 }

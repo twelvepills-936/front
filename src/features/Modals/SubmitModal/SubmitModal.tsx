@@ -1,8 +1,8 @@
 import { FC, useEffect, useState } from 'react'
 import classNames from 'classnames'
-import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
+// import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import Cancel from '@/shared/assets/icons/cancel.svg'
-import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
+// import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import Ton from '@/shared/assets/icons/ton.svg'
 import TestAvatar from '@/shared/assets/images/test-avatar.png'
 import { Button } from '@/shared/ui/Button/Button'
@@ -17,12 +17,12 @@ interface SubmitModalProps {
   onClick?: () => void
 }
 
-export const SubmitModal: FC<SubmitModalProps> = (props) => {
-  const { onClick } = props
+export const SubmitModal: FC<SubmitModalProps> = () => {
+  // const { onClick } = props
 
   const [step, setStep] = useState(1)
 
-  const { closeModal } = useModalQueue()
+  // const { closeModal } = useModalQueue()
 
   const handleNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
   const handlePreviousStep = () =>
@@ -138,7 +138,11 @@ export const SubmitModal: FC<SubmitModalProps> = (props) => {
   return (
     <Modal
       hapticOnClose={false}
-      modalClass={classNames(s.modal, { [s.mini]: step === 4 })}
+      modalClass={classNames(
+        s.modal,
+        { [s.mini]: step === 4 },
+        { [s.two_step]: step === 2 }
+      )}
       name={SUBMIT_MODAL}
       withHapticFeedback
     >
@@ -151,7 +155,7 @@ export const SubmitModal: FC<SubmitModalProps> = (props) => {
         <div className={s.content}>
           {renderStepContent()}
 
-          <Button
+          {/* <Button
             className={s.button}
             onClick={() => {
               onClick?.()
@@ -160,7 +164,7 @@ export const SubmitModal: FC<SubmitModalProps> = (props) => {
           >
             <RefLinkIcon />
             Proposal
-          </Button>
+          </Button> */}
         </div>
       </div>
     </Modal>

@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
-import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
+import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import s from './RefModal.module.scss'
@@ -34,7 +34,7 @@ export const RefModal: FC<WithdrawModalProps> = (props) => {
             <Button className={s.copy_btn}>Copy link</Button>
           </div>
           <span className={s.count_invited}>2 users invited</span>
-          <Button
+          {/* <Button
             className={s.button}
             onClick={() => {
               onClick?.()
@@ -43,7 +43,16 @@ export const RefModal: FC<WithdrawModalProps> = (props) => {
           >
             <RefLinkIcon />
             Referral link
-          </Button>
+          </Button> */}
+        </div>
+        <div
+          className={s.close_btn}
+          onClick={() => {
+            onClick?.()
+            closeModal(REF_MODAL)
+          }}
+        >
+          <CloseIcon />
         </div>
       </div>
     </Modal>
