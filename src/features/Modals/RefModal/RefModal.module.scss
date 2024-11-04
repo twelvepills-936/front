@@ -48,7 +48,7 @@
 
 .link {
   background-color: var(--tg-theme-secondary-bg-color);
-  color: $HINT_COLOR;
+  color: var(--tg-theme-hint-color);
   padding: 11px;
   white-space: nowrap;
   border-radius: 10px;
