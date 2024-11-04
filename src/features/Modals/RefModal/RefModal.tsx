@@ -30,7 +30,7 @@ export const RefModal: FC<WithdrawModalProps> = (props) => {
             To earn 5% for each task completion
           </span>
           <div className={s.link_block}>
-            <span className={s.link}>t.me/facebasebot?Kx0372...</span>
+            <span className={s.link}>t.me/facebasebot?Kx0...</span>
             <Button className={s.copy_btn}>Copy link</Button>
           </div>
           <span className={s.count_invited}>2 users invited</span>
