@@ -1,3 +1,9 @@
+import { useCallback, useMemo } from 'react'
+import {
+  WITHDRAW_MODAL,
+  WithdrawModal,
+} from '@/features/Modals/WithdrawModal/WithdrawModal'
+import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import MainButton from '@/shared/ui/MainButton/MainButton'
@@ -7,6 +13,22 @@ import { TRANSATIONS_MOCK } from './mock'
 import s from './Wallet.module.scss'
 
 export const Wallet = () => {
+  const { openModal, modalsQueue, closeModal } = useModalQueue()
+
+  const isModalOpened = useMemo(() => {
+    return modalsQueue.some(({ name }) => name === WITHDRAW_MODAL)
+  }, [modalsQueue])
+
+  const handleMainButtonClick = useCallback(() => {
+    if (isModalOpened) {
+      closeModal(WITHDRAW_MODAL)
+
+      return
+    }
+
+    openModal(WITHDRAW_MODAL)
+  }, [closeModal, isModalOpened, openModal])
+
   return (
     <div className={s.wrapper}>
       <BackButton />
@@ -37,7 +59,11 @@ export const Wallet = () => {
           ))}
         </div>
       </div>
-      <MainButton onClick={() => {}} text={'Withdraw'} />
+      <MainButton
+        onClick={handleMainButtonClick}
+        text={isModalOpened ? 'Close' : 'Withdraw'}
+      />
+      <WithdrawModal />
     </div>
   )
 }

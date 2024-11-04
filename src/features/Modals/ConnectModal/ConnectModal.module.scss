@@ -1,0 +1,96 @@
+@import '@scss/variables';
+
+.modal {
+  height: 474px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding-top: 12px;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  font-family: SfPro;
+  letter-spacing: -0.26px;
+  color: var(--tg-theme-text-color);
+  padding-bottom: 12px;
+}
+
+.sub_title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  font-family: SfPro;
+  letter-spacing: -0.26px;
+  color: var(--tg-theme-text-color);
+  padding-top: 24px;
+  padding-bottom: 12px;
+}
+
+.types {
+  width: 100%;
+  background-color: var(--tg-theme-secondary-bg-color);
+  border-radius: 12px;
+
+  .card {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+
+    .type_item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+
+      .title_item {
+        font-family: SfPro;
+        color: var(--tg-theme-text-color);
+        font-size: 17px;
+        font-weight: 400;
+      }
+
+      .login {
+        font-family: SfPro;
+        color: var(--tg-theme-hint-color);
+        font-size: 17px;
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+.close_btn {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  cursor: pointer;
+  svg {
+    color: $BUTTON_COLOR;
+    path {
+      color: $BUTTON_TEXT_COLOR;
+    }
+  }
+}
+
+.line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--bg-color);
+}
+
+.add_btn {
+  margin-top: 24px;
+}
