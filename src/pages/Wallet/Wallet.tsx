@@ -6,7 +6,7 @@ import {
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
-import MainButton from '@/shared/ui/MainButton/MainButton'
+import { Button } from '@/shared/ui/Button/Button'
 import Alert from '@images/alert.png'
 import { Transaction } from './components/Transaction/Transaction'
 import { TRANSATIONS_MOCK } from './mock'
@@ -34,8 +34,8 @@ export const Wallet = () => {
       <BackButton />
       <div className={s.header}>
         <FaceBaseIcon />
-        <p className={s.header_balance}>105 USDT</p>
         <p className={s.header_info}>FaceBase wallet</p>
+        <span>Receive your rewards on USDT TON address</span>
       </div>
       <div className={s.connect_wrapper}>
         <div className={s.connect}>
@@ -50,6 +50,9 @@ export const Wallet = () => {
           </div>
           <div className={s.connect_btn}>Connect</div>
         </div>
+        <Button className={s.receive_btn} onClick={handleMainButtonClick}>
+          Receive 248 USDT
+        </Button>
       </div>
       <div className={s.transaction}>
         <p className={s.transaction_title}>Transaction</p>
@@ -59,10 +62,6 @@ export const Wallet = () => {
           ))}
         </div>
       </div>
-      <MainButton
-        onClick={handleMainButtonClick}
-        text={isModalOpened ? 'Close' : 'Withdraw'}
-      />
       <WithdrawModal />
     </div>
   )

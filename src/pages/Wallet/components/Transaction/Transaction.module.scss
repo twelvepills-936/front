@@ -13,12 +13,13 @@
 
     &_name {
       font-size: 17px;
-      font-weight: 400;
+      font-weight: 300;
     }
 
     &_date {
       font-size: 14px;
       color: $HINT_COLOR;
+      font-weight: 300;
     }
   }
   &_status {
@@ -41,11 +42,12 @@
 
     &_money {
       font-size: 17px;
-      font-weight: 400;
+      font-weight: 300;
     }
 
     &_info {
       font-size: 14px;
+      font-weight: 300;
     }
   }
 }
