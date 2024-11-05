@@ -1,0 +1,59 @@
+@import '@scss/variables';
+
+.modal {
+  height: 168px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding-top: 12px;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+  font-family: SfPro;
+  letter-spacing: -0.26px;
+  color: var(--tg-theme-text-color); //todo: не регает переменную
+}
+
+.sub_title {
+  font-family: SfPro;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--tg-theme-text-color); //todo: не регает переменную
+  padding-top: 4px;
+}
+
+.adress {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tg-theme-hint-color);
+  font-family: SfPro;
+  white-space: nowrap;
+  padding: 4px 0 12px 0;
+}
+
+.close_btn {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  cursor: pointer;
+  svg {
+    color: $BUTTON_COLOR;
+    path {
+      color: $BUTTON_TEXT_COLOR;
+    }
+  }
+}

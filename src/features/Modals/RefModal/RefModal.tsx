@@ -34,16 +34,6 @@ export const RefModal: FC<WithdrawModalProps> = (props) => {
             <Button className={s.copy_btn}>Copy link</Button>
           </div>
           <span className={s.count_invited}>2 users invited</span>
-          {/* <Button
-            className={s.button}
-            onClick={() => {
-              onClick?.()
-              closeModal(REF_MODAL)
-            }}
-          >
-            <RefLinkIcon />
-            Referral link
-          </Button> */}
         </div>
         <div
           className={s.close_btn}

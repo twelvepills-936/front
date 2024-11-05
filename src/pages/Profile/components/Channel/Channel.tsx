@@ -9,38 +9,38 @@ export const Channel = () => {
         <User />
         <div className={s.card}>
           <FormSelect
-            placeholder="Personal blog"
             label="Type"
             name="asfasf"
             onChange={() => {}}
             options={[]}
+            placeholder="Personal blog"
           />
         </div>
         <div className={s.card}>
           <FormSelect
-            placeholder="Travel, Business"
             label="Intereset"
             name="type"
             onChange={() => {}}
             options={[]}
+            placeholder="Travel, Business"
           />
         </div>
         <div className={s.card}>
           <FormSelect
-            placeholder="Dubai"
             label="Location"
             name="type"
             onChange={() => {}}
             options={[]}
+            placeholder="Dubai"
           />
         </div>
         <div className={s.card}>
           <FormSelect
-            placeholder="Russian"
             label="Language"
             name="type"
             onChange={() => {}}
             options={[]}
+            placeholder="Russian"
           />
         </div>
       </div>
