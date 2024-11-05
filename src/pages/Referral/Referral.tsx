@@ -1,4 +1,6 @@
-import { FC, useState } from 'react'
+import { FC, useCallback, useMemo, useState } from 'react'
+import { REF_MODAL, RefModal } from '@/features/Modals/RefModal/RefModal'
+import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
@@ -55,6 +57,22 @@ const REFERRALS_MOCK: Array<{
 export const Referral: FC = () => {
   const [activeType, setActiveType] = useState(types[0])
 
+  const { openModal, modalsQueue, closeModal } = useModalQueue()
+
+  const isModalOpened = useMemo(() => {
+    return modalsQueue.some(({ name }) => name === REF_MODAL)
+  }, [modalsQueue])
+
+  const handleMainButtonClick = useCallback(() => {
+    if (isModalOpened) {
+      closeModal(REF_MODAL)
+
+      return
+    }
+
+    openModal(REF_MODAL)
+  }, [closeModal, isModalOpened, openModal])
+
   return (
     <div className={s.wrapper}>
       <BackButton />
@@ -72,7 +90,9 @@ export const Referral: FC = () => {
             </div>
           ))}
         </div>
-        <Button className={s.copy_btn}>Copy link</Button>
+        <Button className={s.copy_btn} onClick={handleMainButtonClick}>
+          Copy link
+        </Button>
         <div className={s.referrals_block}>
           <div className={s.title_block}>
             <span className={s.title}>Referrals</span>
@@ -96,6 +116,7 @@ export const Referral: FC = () => {
           </div>
         </div>
       </Container>
+      <RefModal />
     </div>
   )
 }
