@@ -54,7 +54,8 @@
   padding-top: 12px;
   color: $TEXT_COLOR;
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 300;
+  line-height: 20px;
   font-family: SfPro;
   cursor: pointer;
 }
@@ -81,6 +82,8 @@
   font-size: 11px;
   font-family: SfPro;
   color: $HINT_COLOR;
+  background-color: $BG_SECONDARY_COLOR;
+  border-radius: 8px;
 
   span {
     display: flex;

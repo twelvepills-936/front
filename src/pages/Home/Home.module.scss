@@ -53,7 +53,7 @@
   align-items: center;
   gap: 3px;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 24px;
 }
 
@@ -95,7 +95,7 @@
 .invite_block {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 14px;
   font-family: SfPro;
   font-size: 17px;
   font-weight: 400;
@@ -111,26 +111,6 @@
   border-radius: 20px;
   position: relative;
   cursor: pointer;
-
-  .emoje_box {
-    position: relative;
-
-    .count_friends {
-      position: absolute;
-      background-color: #fff;
-      border-radius: 50%;
-      width: 24px;
-      height: 24px;
-      color: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      right: 46px;
-      top: 0px;
-      font-size: 11px;
-      font-family: SfPro;
-    }
-  }
 }
 
 .up_arrow {
@@ -173,6 +153,7 @@
   flex-direction: column;
   justify-content: flex-end;
   padding: 12px;
+  gap: 14px;
   width: 100%;
   height: 160px;
   color: $WHITE_COLOR;
@@ -213,6 +194,7 @@
 .filter_status {
   font-family: SfPro;
   font-size: 28px;
+  font-weight: 600;
   display: flex;
   gap: 10px;
   cursor: pointer;
@@ -237,6 +219,7 @@
 .filter_all {
   font-family: SfPro;
   font-size: 24px;
+  font-weight: 600;
 
   display: flex;
   gap: 10px;
@@ -247,6 +230,7 @@
   display: flex;
   width: 100%;
   justify-content: space-between;
+  padding-top: 5px;
 }
 .filter_select {
   display: flex;

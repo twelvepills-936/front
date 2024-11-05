@@ -2,7 +2,6 @@ import { FC, useState } from 'react'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import EmojesIcon from '@/shared/assets/icons/emojes-icon.svg'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
@@ -38,7 +37,7 @@ export const Home: FC = () => {
     <div className={s.wrapper}>
       <Swiper
         className={s.stories_wrapper}
-        slidesPerView={3.6}
+        slidesPerView={3.7}
         style={{ paddingLeft: 16, paddingTop: 26 }}
       >
         {STORIES_MOCK.map((item) => (
@@ -95,10 +94,7 @@ export const Home: FC = () => {
                 className={s.invite_block}
                 onClick={() => navigte(AppRoutes.Referral)}
               >
-                <div className={s.emoje_box}>
-                  <EmojesIcon />
-                  <span className={s.count_friends}>+11</span>
-                </div>
+                <span>12 referrals</span>
                 <span>invite friends</span>
                 <div className={s.up_arrow}>
                   <UpArrow />
@@ -166,17 +162,59 @@ export const Home: FC = () => {
                 <SortType
                   activeOption={'Theme'}
                   onChange={() => {}}
-                  options={['Theme']}
+                  options={[
+                    'Автомобили',
+                    'Бизнес и маркетинг',
+                    'Дизайн',
+                    'Духовные практики',
+                    'Животные',
+                    'Здоровье и медицина',
+                    'Игры',
+                    'Кафе и рестораны',
+                    'Красота и мода',
+                    'Кулинария',
+                    'Мотивация и саморазвитие',
+                    'Наука и технологии',
+                    'Недвижимость',
+                    'Образование',
+                    'Путешествия',
+                    'Психология',
+                    'Работа и вакансии',
+                    'Рукоделие',
+                    'Скидки и акции',
+                    'Семья и дети',
+                    'Спорт',
+                    'Строительство и ремонт',
+                    'Иностранные языки',
+                    'Творчество',
+                    'Фитнес',
+                    'Финансы и инвестиции',
+                    'Юриспруденция',
+                    'IT',
+                    '18+',
+                  ]}
                 />
-                <SortType
+                {/* <SortType
                   activeOption={'Location'}
                   onChange={() => {}}
                   options={['Location']}
-                />
+                /> */}
                 <SortType
                   activeOption={'Platform'}
                   onChange={() => {}}
-                  options={['Platform']}
+                  options={[
+                    'Telegram',
+                    'Instagram',
+                    'Facebook',
+                    'TikTok',
+                    'Twitch',
+                    'ВКонтакте',
+                    'Rutube',
+                    'X',
+                    'YouTube',
+                    'Dzen',
+                    'LinkedIn',
+                  ]}
                 />
               </div>
               <SortType
@@ -200,7 +238,7 @@ export const Home: FC = () => {
                 icon,
                 date,
                 description,
-                verified,
+
                 views,
               },
               idx
@@ -214,7 +252,6 @@ export const Home: FC = () => {
                 name={name}
                 price={price}
                 promoted={promoted}
-                verified={verified}
                 views={views}
               />
             )
