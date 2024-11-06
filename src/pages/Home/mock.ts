@@ -60,7 +60,7 @@ export const PROJECT_MOCK = [
   },
   {
     isSaved: false,
-    promoted: false,
+    promoted: true,
     verified: false,
     icon: Okx,
     name: 'OKX P2P Update Release',

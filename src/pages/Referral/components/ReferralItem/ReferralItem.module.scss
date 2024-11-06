@@ -33,7 +33,7 @@
     align-items: center;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 5px;
+    gap: 8px;
   }
 
   .avatar {
@@ -46,7 +46,7 @@
 
   .username {
     font-size: 17px;
-    font-weight: 400;
+    font-weight: 300;
     text-align: start;
     font-family: SfPro;
     width: 100%;
@@ -64,13 +64,14 @@
 
 .amountStatus {
   font-size: 17px;
-  font-weight: 400;
+  font-weight: 300;
   font-family: SfPro;
 
   .received {
     display: flex;
     align-items: flex-end;
     flex-direction: column;
+    gap: 5px;
     color: #28a745;
   }
 
@@ -78,6 +79,7 @@
     display: flex;
     align-items: flex-end;
     flex-direction: column;
+    gap: 5px;
     color: #dc3545;
   }
 
@@ -85,6 +87,7 @@
     display: flex;
     align-items: flex-end;
     flex-direction: column;
+    gap: 5px;
     color: #888888;
   }
 }

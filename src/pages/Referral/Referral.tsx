@@ -5,7 +5,6 @@ import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
-import MainButton from '@/shared/ui/MainButton/MainButton'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
@@ -46,6 +45,13 @@ const REFERRALS_MOCK: Array<{
     date: '01.10.2024',
     status: 'Waiting',
   },
+  {
+    img: '/src/shared/assets/images/test-avatar.png',
+    name: '@amal_agishev',
+    amount: 124,
+    date: '01.10.2024',
+    status: 'Received',
+  },
 ]
 
 export const Referral: FC = () => {
@@ -73,6 +79,7 @@ export const Referral: FC = () => {
       <div className={s.top_block}>
         <FaceBaseIcon />
         <h1>Referral program</h1>
+        <span>Invite friends to earn 5% for each task completion</span>
       </div>
       <Container>
         <div className={s.stats_block}>
@@ -83,8 +90,9 @@ export const Referral: FC = () => {
             </div>
           ))}
         </div>
-        <Button className={s.collect_btn}>Collect 248 USDT</Button>
-        <span className={s.min_value}>Minimum value – 200 USDT</span>
+        <Button className={s.copy_btn} onClick={handleMainButtonClick}>
+          Copy link
+        </Button>
         <div className={s.referrals_block}>
           <div className={s.title_block}>
             <span className={s.title}>Referrals</span>
@@ -107,10 +115,6 @@ export const Referral: FC = () => {
             ))}
           </div>
         </div>
-        <MainButton
-          onClick={handleMainButtonClick}
-          text={isModalOpened ? 'Close' : 'Referral link'}
-        />
       </Container>
       <RefModal />
     </div>

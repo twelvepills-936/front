@@ -7,7 +7,7 @@ import EnergyIcon from '@/shared/assets/icons/energy.svg'
 import NotSaved from '@/shared/assets/icons/not-saved.svg'
 import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
-import TgMiniIcon from '@/shared/assets/icons/tg-mini.svg'
+// import TgMiniIcon from '@/shared/assets/icons/tg-mini.svg'
 import UsersIcon from '@/shared/assets/icons/users.svg'
 import VerifiedIcon from '@/shared/assets/icons/verified.svg'
 import { AppRoutes } from '@/shared/constants/routes'
@@ -114,9 +114,9 @@ export const ProjectCard: FC<ProjectCardProps> = (props) => {
         <div className={s.info_item}>
           <CalendarIcon /> {date}
         </div>
-        <div className={s.info_item}>
+        {/* <div className={s.info_item}>
           <TgMiniIcon /> Telegram
-        </div>
+        </div> */}
       </div>
       <div className={s.footer_block}>
         <span className={s.price}>{price} USDT</span>
