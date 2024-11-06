@@ -24,8 +24,12 @@
     font-size: 28px;
   }
   &_info {
-    font-size: 20px;
+    font-size: 28px;
     font-weight: normal;
+    font-weight: 700;
+  }
+  span {
+    font-weight: 300;
   }
 }
 
@@ -85,4 +89,10 @@
     width: 100%;
     padding: 0 16px;
   }
+}
+
+.receive_btn {
+  margin-top: 12px;
+  background-color: $BUTTON_COLOR;
+  color: $BUTTON_TEXT_COLOR;
 }

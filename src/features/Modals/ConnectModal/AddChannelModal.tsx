@@ -4,15 +4,15 @@ import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import { SortType } from '@/shared/ui/SortType/SortType'
-import s from './ConnectModal.module.scss'
+import s from './AddChannelModal.module.scss'
 
-export const CONNECT_MODAL = 'CONNECT_MODAL'
+export const ADD_CHANNEL_MODAL = 'ADD_CHANNEL_MODAL'
 
-interface ConnectModalProps {
+interface AddChannelModalProps {
   onClick?: () => void
 }
 
-export const ConnectModal: FC<ConnectModalProps> = (props) => {
+export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const { onClick } = props
 
   const { closeModal } = useModalQueue()
@@ -21,15 +21,20 @@ export const ConnectModal: FC<ConnectModalProps> = (props) => {
     <Modal
       hapticOnClose={false}
       modalClass={s.modal}
-      name={CONNECT_MODAL}
+      name={ADD_CHANNEL_MODAL}
       withHapticFeedback
     >
       <div className={s.wrapper}>
         <div className={s.content}>
-          <p className={s.title}>Channel information</p>
+          <p className={s.title}>About</p>
         </div>
         <div className={s.types}>
           <div className={s.card}>
+            <div className={s.type_item}>
+              <span className={s.title_item}>Channel</span>
+              <span className={s.login}>Name</span>
+            </div>
+
             <div className={s.type_item}>
               <span className={s.title_item}>Platform</span>
               <SortType
@@ -45,7 +50,7 @@ export const ConnectModal: FC<ConnectModalProps> = (props) => {
             </div>
           </div>
         </div>
-        <p className={s.sub_title}>Additional information</p>
+        <p className={s.sub_title}>Settings</p>
         <div className={s.types}>
           <div className={s.card}>
             <div className={s.type_item}>
@@ -74,15 +79,6 @@ export const ConnectModal: FC<ConnectModalProps> = (props) => {
                 options={['Dubai']}
               />
             </div>
-            <div className={s.line} />
-            <div className={s.type_item}>
-              <span className={s.title_item}>Language</span>
-              <SortType
-                activeOption={'Russian'}
-                onChange={() => {}}
-                options={['Russian']}
-              />
-            </div>
           </div>
         </div>
         <Button className={s.add_btn}>Add channel</Button>
@@ -90,7 +86,7 @@ export const ConnectModal: FC<ConnectModalProps> = (props) => {
           className={s.close_btn}
           onClick={() => {
             onClick?.()
-            closeModal(CONNECT_MODAL)
+            closeModal(ADD_CHANNEL_MODAL)
           }}
         >
           <CloseIcon />

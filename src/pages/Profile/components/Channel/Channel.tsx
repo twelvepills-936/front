@@ -2,6 +2,29 @@ import { FormSelect } from '@/features/FormSelect/FormSelect'
 import { User } from '@/shared/ui/User/User'
 import s from './Channel.module.scss'
 
+const optionsType = [
+  {
+    label: 'Corporate blog',
+    value: 'Corporate blog',
+  },
+  {
+    label: 'Community',
+    value: 'Community',
+  },
+  {
+    label: 'Thematic blog',
+    value: 'Thematic blog',
+  },
+  {
+    label: 'Personal blog',
+    value: 'Personal blog',
+  },
+  {
+    label: 'Local blog',
+    value: 'Local blog',
+  },
+]
+
 export const Channel = () => {
   return (
     <div className={s.wrapper}>
@@ -10,16 +33,16 @@ export const Channel = () => {
         <div className={s.card}>
           <FormSelect
             label="Type"
-            name="asfasf"
+            name="type_project"
             onChange={() => {}}
-            options={[]}
+            options={optionsType}
             placeholder="Personal blog"
           />
         </div>
         <div className={s.card}>
           <FormSelect
             label="Intereset"
-            name="type"
+            name="Intereset"
             onChange={() => {}}
             options={[]}
             placeholder="Travel, Business"
@@ -28,19 +51,10 @@ export const Channel = () => {
         <div className={s.card}>
           <FormSelect
             label="Location"
-            name="type"
+            name="location"
             onChange={() => {}}
             options={[]}
             placeholder="Dubai"
-          />
-        </div>
-        <div className={s.card}>
-          <FormSelect
-            label="Language"
-            name="type"
-            onChange={() => {}}
-            options={[]}
-            placeholder="Russian"
           />
         </div>
       </div>
