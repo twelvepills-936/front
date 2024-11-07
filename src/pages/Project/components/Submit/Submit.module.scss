@@ -1,9 +1,5 @@
 @import '@scss/variables';
 
-.modal {
-  height: 340px;
-}
-
 .mini {
   height: 260px;
 }
@@ -16,14 +12,18 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 20px 16px;
 }
 
 .content {
   display: flex;
   justify-content: center;
   flex-direction: column;
-  padding-top: 12px;
+  margin-top: 12px;
+  border-radius: 12px;
+  padding: 12px;
   overflow: hidden;
+  background-color: $BG_SECONDARY_COLOR;
 }
 
 .title {
@@ -102,7 +102,21 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  align-items: start;
   gap: 4px;
+
+  &_line {
+    width: 100%;
+    background-color: $HINT_COLOR;
+    height: 0.5px;
+  }
+}
+
+.line {
+  width: 78%;
+  background-color: $HINT_COLOR;
+  height: 0.5px;
+  margin-left: 50px;
 }
 
 .error {
@@ -117,7 +131,7 @@
   font-size: 15px;
   font-weight: 400;
   font-family: SfPro;
-  padding: 10px 16px;
+  padding: 10px 0px;
 }
 
 .projects {
@@ -132,7 +146,7 @@
   display: flex;
   align-items: center;
   width: 100%;
-  justify-content: space-between;
+  justify-content: center;
   padding-top: 16px;
 }
 
@@ -151,13 +165,13 @@
 }
 
 .send_btn {
-  width: 135px;
-  height: 32px;
+  width: 100%;
+  padding: 14px 0px;
   display: flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  background-color: $BUTTON_COLOR;
+  background-color: $TEXT-GREEN;
   color: $BUTTON_TEXT_COLOR;
   font-size: 17px;
   font-weight: 390;
@@ -165,17 +179,17 @@
 }
 
 .cancel_btn {
+  padding: 5px 12px;
   width: 77px;
-  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
   font-size: 17px;
   font-weight: 390;
   font-family: SfPro;
   background-color: #ff3b30;
   margin-top: 16px;
+  cursor: pointer;
 }
 
 .try_btn {
@@ -190,7 +204,6 @@
   font-family: SfPro;
   color: $BUTTON_TEXT_COLOR;
   background-color: $BUTTON_COLOR;
-  margin-top: 16px;
 }
 .button {
   position: fixed;

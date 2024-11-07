@@ -6,18 +6,18 @@ import Cancel from '@/shared/assets/icons/cancel.svg'
 import Ton from '@/shared/assets/icons/ton.svg'
 import TestAvatar from '@/shared/assets/images/test-avatar.png'
 import { Button } from '@/shared/ui/Button/Button'
-import Modal from '@/shared/ui/Modal'
+import { Loader } from '@/shared/ui/Loader/Loader'
 import { ProjectSelect } from '@/shared/ui/ProjectSelect/ProjectSelect'
-import { StepTabs } from './components/StepTabs/StepTabs'
-import s from './SubmitModal.module.scss'
+import s from './Submit.module.scss'
+import { StepTabs } from '../StepTabs/StepTabs'
 
 export const SUBMIT_MODAL = 'SUBMIT_MODAL'
 
-interface SubmitModalProps {
+interface SubmitProps {
   onClick?: () => void
 }
 
-export const SubmitModal: FC<SubmitModalProps> = () => {
+export const Submit: FC<SubmitProps> = () => {
   // const { onClick } = props
 
   const [step, setStep] = useState(1)
@@ -54,6 +54,7 @@ export const SubmitModal: FC<SubmitModalProps> = () => {
                 selected={true}
                 variant={true}
               />
+              <div className={s.line} />
               <ProjectSelect
                 avatar={TestAvatar}
                 onClick={() => console.log('Card clicked')}
@@ -64,9 +65,8 @@ export const SubmitModal: FC<SubmitModalProps> = () => {
               />
             </div>
             <div className={s.btn_block}>
-              <Button className={s.all_channels_btn}>All channels</Button>
               <Button className={s.send_btn} onClick={handleNextStep}>
-                Send proposal
+                Send response
               </Button>
             </div>
           </div>
@@ -74,21 +74,17 @@ export const SubmitModal: FC<SubmitModalProps> = () => {
       case 2:
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>Waiting ...</h2>
+            <h2 className={s.title}>Waiting result of response...</h2>
             <p className={s.sub_title}>
-              We’re checking the result of your submission
+              We’ll check you channel and create erid
             </p>
-            <ProjectSelect
-              avatar={TestAvatar}
-              onClick={() => console.log('Card clicked')}
-              projectName="Nikita Webflow"
-              projectType="Personal blog"
-              selected={false}
-              variant={false}
-            />
-            <Button className={s.cancel_btn} onClick={handlePreviousStep}>
-              Cancel
-            </Button>
+
+            <Loader />
+            <div className={s.btn_block}>
+              <Button className={s.cancel_btn} onClick={handlePreviousStep}>
+                Cancel
+              </Button>
+            </div>
           </div>
         )
       case 3:
@@ -100,14 +96,16 @@ export const SubmitModal: FC<SubmitModalProps> = () => {
               <span className={s.error}>
                 <Cancel /> Post doesn’t include a screenshare
               </span>
+              <div className={s.errors_line}></div>
               <span className={s.error}>
                 <Cancel /> Post doesn’t include a screenshare
               </span>
             </div>
-
-            <Button className={s.try_btn} onClick={handleNextStep}>
-              Try again
-            </Button>
+            <div className={s.btn_block}>
+              <Button className={s.try_btn} onClick={handleNextStep}>
+                Try again
+              </Button>
+            </div>
           </div>
         )
       case 4:
@@ -136,15 +134,12 @@ export const SubmitModal: FC<SubmitModalProps> = () => {
   }
 
   return (
-    <Modal
-      hapticOnClose={false}
-      modalClass={classNames(
+    <div
+      className={classNames(
         s.modal,
         { [s.mini]: step === 4 },
         { [s.two_step]: step === 2 }
       )}
-      name={SUBMIT_MODAL}
-      withHapticFeedback
     >
       <div className={s.wrapper}>
         <StepTabs
@@ -167,6 +162,6 @@ export const SubmitModal: FC<SubmitModalProps> = () => {
           </Button> */}
         </div>
       </div>
-    </Modal>
+    </div>
   )
 }
