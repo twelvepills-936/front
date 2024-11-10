@@ -50,11 +50,6 @@ export const Project: FC<SubmitProjectProps> = (props) => {
                   <EnergyIcon /> Promoted
                 </div>
               )}
-              {/* {verified && (
-                <div className={s.achievement}>
-                  <VerifiedIcon /> Verified
-                </div>
-              )} */}
             </div>
             <span className={s.title}>{name}</span>
           </div>
