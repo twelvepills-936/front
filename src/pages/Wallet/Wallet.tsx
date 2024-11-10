@@ -51,7 +51,7 @@ export const Wallet = () => {
           <div className={s.connect_btn}>Connect</div>
         </div>
         <Button className={s.receive_btn} onClick={handleMainButtonClick}>
-          Receive 248 USDT
+          Withdraw 248 USDT
         </Button>
       </div>
       <div className={s.transaction}>
