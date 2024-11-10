@@ -94,8 +94,8 @@ export const Home: FC = () => {
                 className={s.invite_block}
                 onClick={() => navigte(AppRoutes.Referral)}
               >
-                <span>12 referrals</span>
-                <span>invite friends</span>
+                <span className={s.invite_block_text}>12 referrals</span>
+                <span>Invite friends</span>
                 <div className={s.up_arrow}>
                   <UpArrow />
                 </div>
@@ -105,7 +105,7 @@ export const Home: FC = () => {
                 onClick={() => navigte(AppRoutes.Wallet)}
               >
                 <span className={s.usdt_count}>104 USDT</span>
-                <span>earn money</span>
+                <span>Earn money</span>
                 <div className={s.up_arrow}>
                   <UpArrow />
                 </div>
