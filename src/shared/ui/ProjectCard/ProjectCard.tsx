@@ -81,11 +81,6 @@ export const ProjectCard: FC<ProjectCardProps> = (props) => {
       >
         <div className={s.left_block}>
           <div className={s.achievements}>
-            {promoted && (
-              <div className={s.achievement}>
-                <EnergyIcon /> Promoted
-              </div>
-            )}
             {verified && (
               <div className={s.achievement}>
                 <VerifiedIcon /> Verified
@@ -106,6 +101,11 @@ export const ProjectCard: FC<ProjectCardProps> = (props) => {
       </div>
       <div className={s.line} />
       <div className={s.info_block}>
+        {promoted && (
+          <div className={s.achievement}>
+            <EnergyIcon /> Promoted
+          </div>
+        )}
         <div className={s.info_item}>
           <span>
             <UsersIcon /> {views}

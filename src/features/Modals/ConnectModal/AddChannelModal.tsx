@@ -63,7 +63,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
             </div>
             <div className={s.line} />
             <div className={s.type_item}>
-              <span className={s.title_item}>Interests</span>
+              <span className={s.title_item}>Theme</span>
               <SortType
                 activeOption={'Travel, Business'}
                 onChange={() => {}}
