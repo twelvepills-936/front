@@ -189,6 +189,7 @@
   }
 
   &_contents {
+    width: 100%;
   }
 
   &_content {
@@ -235,7 +236,7 @@
       width: 100%;
       padding: 11px 16px;
       line-height: 22px;
-      border-top: 0.5px solid $HINT_COLOR;
+      border-bottom: 0.5px solid $HINT_COLOR;
     }
   }
 }
