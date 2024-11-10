@@ -4,7 +4,6 @@ import EnergyIcon from '@/shared/assets/icons/energy.svg'
 import NotSaved from '@/shared/assets/icons/not-saved.svg'
 import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
-import TgMiniIcon from '@/shared/assets/icons/tg-mini.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
@@ -88,7 +87,9 @@ export const Project: FC<SubmitProjectProps> = (props) => {
             </div>
             <div className={s.info_rule}>
               <Cancel />
-              <p className={s.info_rule_text}>Don’t smoke</p>
+              <p style={{ borderBottom: 'none' }} className={s.info_rule_text}>
+                Don’t smoke
+              </p>
             </div>
           </div>
           <div className={s.info_header}>REQUIREMENTS</div>
