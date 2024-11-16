@@ -47,7 +47,7 @@ export const PROJECT_MOCK = [
     views: 500,
   },
   {
-    isSaved: true,
+    isSaved: false,
     promoted: false,
     verified: true,
     icon: Binance,

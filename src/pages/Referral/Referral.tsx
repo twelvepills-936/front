@@ -1,7 +1,8 @@
-import { FC, useCallback, useMemo, useState } from 'react'
-import { REF_MODAL, RefModal } from '@/features/Modals/RefModal/RefModal'
-import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
+import { FC, useState } from 'react'
+import { initData, openPopup } from '@telegram-apps/sdk-react'
+import { RefModal } from '@/features/Modals/RefModal/RefModal'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
+import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
@@ -10,6 +11,8 @@ import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
 
 const types = ['Sort', 'type1', 'type2', 'type3']
+
+const BASE_APP_LINK = import.meta.env.VITE_TG_APP_LINK + '?startapp='
 
 const STATS_MOCK = [
   { count: '5 users', desc: 'Invited by you' },
@@ -57,21 +60,24 @@ const REFERRALS_MOCK: Array<{
 export const Referral: FC = () => {
   const [activeType, setActiveType] = useState(types[0])
 
-  const { openModal, modalsQueue, closeModal } = useModalQueue()
+  const clipboard = useClipboard()
 
-  const isModalOpened = useMemo(() => {
-    return modalsQueue.some(({ name }) => name === REF_MODAL)
-  }, [modalsQueue])
+  const encodedReferralString = btoa(String(initData.queryId))
 
-  const handleMainButtonClick = useCallback(() => {
-    if (isModalOpened) {
-      closeModal(REF_MODAL)
+  const referralLink = BASE_APP_LINK + encodedReferralString
 
+  const handleCopyClick = () => {
+    if (!referralLink) {
       return
     }
 
-    openModal(REF_MODAL)
-  }, [closeModal, isModalOpened, openModal])
+    clipboard(referralLink, () =>
+      openPopup({
+        title: 'Referral link copied!',
+        message: 'Referral link was copied to your clipboard.',
+      })
+    )
+  }
 
   return (
     <div className={s.wrapper}>
@@ -90,7 +96,7 @@ export const Referral: FC = () => {
             </div>
           ))}
         </div>
-        <Button className={s.copy_btn} onClick={handleMainButtonClick}>
+        <Button className={s.copy_btn} onClick={handleCopyClick}>
           Copy link
         </Button>
         <div className={s.referrals_block}>

@@ -50,15 +50,15 @@ export const FormSelect: FC<SelectProps> = (props) => {
             <option disabled value="">
               {placeholder}
             </option>
-
             {options.map((item) => (
-              <option key={item.value} value={item.value}>
+              <option key={item.value} className={s.option} value={item.value}>
                 {item.label}
               </option>
             ))}
           </select>
-          <UpDownArrow />
-          <div className={s.select_arrows_icon} />
+          <div className={s.select_arrows_icon}>
+            <UpDownArrow />
+          </div>
         </div>
       }
       label={label}

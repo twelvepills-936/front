@@ -12,15 +12,25 @@
 
 .header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   cursor: pointer;
+  width: 100%;
 }
 
 .left_block {
   display: flex;
+  width: 100%;
   align-items: flex-start;
-  flex-direction: column;
+}
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: SfPro;
+
+  color: $TEXT_COLOR;
+  display: flex;
+  align-items: flex-start;
 }
 
 .achievements {
@@ -40,14 +50,6 @@
   display: flex;
   align-items: center;
   gap: 4px;
-}
-
-.title {
-  font-size: 24px;
-  font-weight: 700;
-  font-family: SfPro;
-  padding-top: 8px;
-  color: $TEXT_COLOR;
 }
 
 .description {
