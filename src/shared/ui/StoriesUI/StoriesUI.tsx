@@ -12,8 +12,13 @@ export const StoriesUI: FC<StoriesProps> = (props) => {
 
   const { id, text, bg, icon } = storiesData
 
+  const handleOnClick = () => {
+    const url = 'https://basebot.webflow.io'
+    window.open(url, '_blank')
+  }
+
   return (
-    <div key={id} className={s.emotion_wrapper}>
+    <div onClick={handleOnClick} key={id} className={s.emotion_wrapper}>
       <div
         className={s.emotion_wrap}
         style={{

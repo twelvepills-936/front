@@ -240,3 +240,34 @@
   display: flex;
   gap: 10px;
 }
+
+.submitted {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+
+  &_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: $BG_COLOR;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 20px;
+  }
+
+  &_header {
+    color: $HINT_COLOR;
+    font-size: 12px;
+    font-weight: 300;
+    padding-bottom: 8px;
+  }
+
+  &_form {
+    height: 68px;
+    border: 1px dotted $HINT_COLOR;
+    border-radius: 12px;
+  }
+}

@@ -7,6 +7,7 @@ import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
 import SettingsIcon from '@/shared/assets/icons/settings.svg'
 import UpArrow from '@/shared/assets/icons/up-arrow.svg'
+import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
@@ -17,11 +18,13 @@ import 'swiper/css'
 import { PROJECT_MOCK, STORIES_MOCK } from './mock'
 
 export const Home: FC = () => {
-  const [activeStatusTab, setActiveStatusTab] = useState<string>('Explore')
-
-  const [activeAllTab, setActiveAllTab] = useState<string>('All')
-
   const navigte = useNavigate()
+
+  const [activeStatusTab, setActiveStatusTab] = useState<
+    'Explore' | 'Submitted'
+  >('Explore')
+
+  const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
 
   const initDataState = useSignal(initData.state)
 
@@ -32,6 +35,14 @@ export const Home: FC = () => {
   const handleAllTabClick = (tab: 'All' | 'Saved') => {
     setActiveAllTab(tab)
   }
+  const handleSubmitProject = () => {
+    const url = 'https://basebot.webflow.io/account/form'
+    window.open(url, '_blank')
+  }
+
+  const filteredProjects = PROJECT_MOCK.filter((project) =>
+    activeAllTab === 'All' ? true : project.isSaved
+  )
 
   return (
     <div className={s.wrapper}>
@@ -111,10 +122,7 @@ export const Home: FC = () => {
                 </div>
               </div>
             </div>
-            <div
-              className={s.submit_project}
-              onClick={() => navigte(AppRoutes.SubmitProject)}
-            >
+            <div className={s.submit_project} onClick={handleSubmitProject}>
               <span className={s.submit_text_title}>Submit project</span>
               <span className={s.submit_text_sub_title}>Fill the form</span>
               <div className={s.pluse_icon}>
@@ -142,122 +150,141 @@ export const Home: FC = () => {
               </p>
             </div>
 
-            <div className={s.filter_all}>
-              <p
-                className={activeAllTab === 'All' ? s.active : s.inactive}
-                onClick={() => handleAllTabClick('All')}
-              >
-                All
-              </p>
-              <p
-                className={activeAllTab === 'Saved' ? s.active : s.inactive}
-                onClick={() => handleAllTabClick('Saved')}
-              >
-                Saved
-              </p>
-            </div>
+            {activeStatusTab === 'Explore' && (
+              <>
+                <div className={s.filter_all}>
+                  <p
+                    className={activeAllTab === 'All' ? s.active : s.inactive}
+                    onClick={() => handleAllTabClick('All')}
+                  >
+                    All
+                  </p>
+                  <p
+                    className={activeAllTab === 'Saved' ? s.active : s.inactive}
+                    onClick={() => handleAllTabClick('Saved')}
+                  >
+                    Saved
+                  </p>
+                </div>
 
-            <div className={s.filter_selects}>
-              <div className={s.filter_select}>
-                <SortType
-                  activeOption={'Theme'}
-                  onChange={() => {}}
-                  options={[
-                    'Автомобили',
-                    'Бизнес и маркетинг',
-                    'Дизайн',
-                    'Духовные практики',
-                    'Животные',
-                    'Здоровье и медицина',
-                    'Игры',
-                    'Кафе и рестораны',
-                    'Красота и мода',
-                    'Кулинария',
-                    'Мотивация и саморазвитие',
-                    'Наука и технологии',
-                    'Недвижимость',
-                    'Образование',
-                    'Путешествия',
-                    'Психология',
-                    'Работа и вакансии',
-                    'Рукоделие',
-                    'Скидки и акции',
-                    'Семья и дети',
-                    'Спорт',
-                    'Строительство и ремонт',
-                    'Иностранные языки',
-                    'Творчество',
-                    'Фитнес',
-                    'Финансы и инвестиции',
-                    'Юриспруденция',
-                    'IT',
-                    '18+',
-                  ]}
-                />
-                {/* <SortType
-                  activeOption={'Location'}
-                  onChange={() => {}}
-                  options={['Location']}
-                /> */}
-                <SortType
-                  activeOption={'Platform'}
-                  onChange={() => {}}
-                  options={[
-                    'Telegram',
-                    'Instagram',
-                    'Facebook',
-                    'TikTok',
-                    'Twitch',
-                    'ВКонтакте',
-                    'Rutube',
-                    'X',
-                    'YouTube',
-                    'Dzen',
-                    'LinkedIn',
-                  ]}
-                />
-              </div>
-              <SortType
-                activeOption={'Sort'}
-                onChange={() => {}}
-                options={['Sort']}
-              />
-            </div>
+                <div className={s.filter_selects}>
+                  <div className={s.filter_select}>
+                    <SortType
+                      activeOption={'Theme'}
+                      onChange={() => {}}
+                      options={[
+                        'Автомобили',
+                        'Бизнес и маркетинг',
+                        'Дизайн',
+                        'Духовные практики',
+                        'Животные',
+                        'Здоровье и медицина',
+                        'Игры',
+                        'Кафе и рестораны',
+                        'Красота и мода',
+                        'Кулинария',
+                        'Мотивация и саморазвитие',
+                        'Наука и технологии',
+                        'Недвижимость',
+                        'Образование',
+                        'Путешествия',
+                        'Психология',
+                        'Работа и вакансии',
+                        'Рукоделие',
+                        'Скидки и акции',
+                        'Семья и дети',
+                        'Спорт',
+                        'Строительство и ремонт',
+                        'Иностранные языки',
+                        'Творчество',
+                        'Фитнес',
+                        'Финансы и инвестиции',
+                        'Юриспруденция',
+                        'IT',
+                        '18+',
+                      ]}
+                    />
+                    <SortType
+                      activeOption={'Platform'}
+                      onChange={() => {}}
+                      options={[
+                        'Telegram',
+                        'Instagram',
+                        'Facebook',
+                        'TikTok',
+                        'Twitch',
+                        'ВКонтакте',
+                        'Rutube',
+                        'X',
+                        'YouTube',
+                        'Dzen',
+                        'LinkedIn',
+                      ]}
+                    />
+                  </div>
+                  <SortType
+                    activeOption={'Sort'}
+                    onChange={() => {}}
+                    options={['Sort']}
+                  />
+                </div>
+              </>
+            )}
           </div>
         </div>
       </Container>
       <Container>
-        <div style={{ paddingTop: 20 }}>
-          {PROJECT_MOCK.map(
-            (
-              {
-                name,
-                isSaved,
-                price,
-                promoted,
-                icon,
-                date,
-                description,
-
-                views,
-              },
-              idx
-            ) => (
-              <ProjectCard
-                key={idx}
-                date={date}
-                description={description}
-                icon={icon}
-                isSaved={isSaved}
-                name={name}
-                price={price}
-                promoted={promoted}
-                views={views}
-              />
-            )
-          )}
-        </div>
+        {activeStatusTab === 'Explore' && (
+          <div style={{ paddingTop: 20 }}>
+            {filteredProjects.map(
+              (
+                {
+                  name,
+                  isSaved,
+                  price,
+                  promoted,
+                  icon,
+                  date,
+                  description,
+                  views,
+                },
+                idx
+              ) => (
+                <ProjectCard
+                  key={idx}
+                  date={date}
+                  description={description}
+                  icon={icon}
+                  isSaved={isSaved}
+                  name={name}
+                  price={price}
+                  promoted={promoted}
+                  views={views}
+                />
+              )
+            )}
+          </div>
+        )}
       </Container>
+      {activeStatusTab === 'Submitted' && (
+        <div className={s.submitted}>
+          <div>
+            <p className={s.submitted_header}>WAITING</p>
+            <div className={s.submitted_wrapper}>
+              <img alt="icon" height={48} src={TestIcon} />
+              <p>Webflow Challenge</p>
+            </div>
+          </div>
+          <div>
+            <p className={s.submitted_header}>APPROVED</p>
+            <div className={s.submitted_form}></div>
+          </div>
+          <div>
+            <p className={s.submitted_header}>DECLINED</p>
+            <div className={s.submitted_form}></div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
