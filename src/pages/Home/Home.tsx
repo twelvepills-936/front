@@ -13,6 +13,7 @@ import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
+import CloseIcon from '@images/icons/close.svg'
 import s from './Home.module.scss'
 import 'swiper/css'
 import { PROJECT_MOCK, STORIES_MOCK } from './mock'
@@ -25,6 +26,14 @@ export const Home: FC = () => {
   >('Explore')
 
   const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
+
+  const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
+
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
+
+  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null)
+
+  const [selectedSort, setSelectedSort] = useState<string | null>(null)
 
   const initDataState = useSignal(initData.state)
 
@@ -43,6 +52,11 @@ export const Home: FC = () => {
   const filteredProjects = PROJECT_MOCK.filter((project) =>
     activeAllTab === 'All' ? true : project.isSaved
   )
+
+  const resetTheme = () => setSelectedTheme(null)
+  const resetLocation = () => setSelectedLocation(null)
+  const resetPlatform = () => setSelectedPlatform(null)
+  const resetSort = () => setSelectedSort(null)
 
   return (
     <div className={s.wrapper}>
@@ -170,8 +184,8 @@ export const Home: FC = () => {
                 <div className={s.filter_selects}>
                   <div className={s.filter_select}>
                     <SortType
-                      activeOption={'Theme'}
-                      onChange={() => {}}
+                      activeOption={selectedTheme || 'Theme'}
+                      onChange={(value) => setSelectedTheme(value)}
                       options={[
                         'Автомобили',
                         'Бизнес и маркетинг',
@@ -205,8 +219,13 @@ export const Home: FC = () => {
                       ]}
                     />
                     <SortType
-                      activeOption={'Platform'}
-                      onChange={() => {}}
+                      activeOption={selectedLocation || 'Location'}
+                      onChange={(value) => setSelectedLocation(value)}
+                      options={['Dubai', 'Moscow', 'Sankt-Peterburg']}
+                    />
+                    <SortType
+                      activeOption={selectedPlatform || 'Platform'}
+                      onChange={(value) => setSelectedPlatform(value)}
                       options={[
                         'Telegram',
                         'Instagram',
@@ -223,10 +242,36 @@ export const Home: FC = () => {
                     />
                   </div>
                   <SortType
-                    activeOption={'Sort'}
-                    onChange={() => {}}
+                    activeOption={selectedSort || 'Sort'}
+                    onChange={(value) => setSelectedSort(value)}
                     options={['Sort']}
                   />
+                </div>
+                <div className={s.selected_values}>
+                  {selectedTheme && (
+                    <div className={s.selected_item} onClick={resetTheme}>
+                      <span>{selectedTheme}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
+                  {selectedLocation && (
+                    <div className={s.selected_item} onClick={resetLocation}>
+                      <span>{selectedLocation}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
+                  {selectedPlatform && (
+                    <div className={s.selected_item} onClick={resetPlatform}>
+                      <span>{selectedPlatform}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
+                  {selectedSort && (
+                    <div className={s.selected_item} onClick={resetSort}>
+                      <span>{selectedSort}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
                 </div>
               </>
             )}
