@@ -43,8 +43,10 @@ export const Submit: FC<SubmitProps> = () => {
       case 1:
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>Submit a proposal</h2>
-            <p className={s.sub_title}>Share the result from your channel</p>
+            <h2 className={s.title}>Submit a response</h2>
+            <p className={s.sub_title}>
+              Select your channel to receive personal ERID
+            </p>
             <div className={s.projects}>
               <ProjectSelect
                 avatar={TestAvatar}
@@ -145,7 +147,7 @@ export const Submit: FC<SubmitProps> = () => {
         <StepTabs
           currentStep={step}
           setCurrentStep={setStep}
-          steps={['Proposal', 'Waiting', 'Result']}
+          steps={['Response', 'Proposal', 'Result']}
         />
         <div className={s.content}>
           {renderStepContent()}

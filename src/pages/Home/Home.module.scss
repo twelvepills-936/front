@@ -241,6 +241,22 @@
   gap: 10px;
 }
 
+.selected_values {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.selected_item {
+  color: $HINT_COLOR;
+  cursor: pointer;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  text-wrap: nowrap;
+}
+
 .submitted {
   display: flex;
   flex-direction: column;
