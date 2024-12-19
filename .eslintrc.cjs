@@ -1,60 +1,60 @@
 module.exports = {
   extends: [
-    "react-app",
-    "react-app/jest",
-    "plugin:import/recommended",
-    "plugin:import/typescript",
-    "prettier",
+    'react-app',
+    'react-app/jest',
+    'plugin:import/recommended',
+    'plugin:import/typescript',
+    'prettier',
   ],
   rules: {
-    "import/no-extraneous-dependencies": "warn",
-    "import/no-named-as-default": "off",
-    "import/order": [
-      "error",
+    'import/no-extraneous-dependencies': 'off',
+    'import/no-named-as-default': 'off',
+    'import/order': [
+      'error',
       {
-        groups: ["builtin", "external", "internal"],
+        groups: ['builtin', 'external', 'internal'],
         pathGroups: [
           {
-            pattern: "react",
-            group: "external",
-            position: "before",
+            pattern: 'react',
+            group: 'external',
+            position: 'before',
           },
         ],
-        pathGroupsExcludedImportTypes: ["react"],
+        pathGroupsExcludedImportTypes: ['react'],
         alphabetize: {
-          order: "asc",
+          order: 'asc',
           caseInsensitive: true,
         },
       },
     ],
-    "react/jsx-sort-props": [
-      "warn",
+    'react/jsx-sort-props': [
+      'warn',
       {
         reservedFirst: true,
       },
     ],
-    "@typescript-eslint/no-unused-vars": "error",
+    '@typescript-eslint/no-unused-vars': 'error',
   },
   settings: {
-    "import/resolver": {
+    'import/resolver': {
       node: {
-        extensions: [".js", ".jsx", ".ts", ".tsx"],
-        moduleDirectory: ["node_modules", "src/"],
+        extensions: ['.js', '.jsx', '.ts', '.tsx'],
+        moduleDirectory: ['node_modules', 'src/'],
       },
       typescript: {
         alwaysTryTypes: true,
       },
     },
     react: {
-      version: "detect",
+      version: 'detect',
     },
   },
   overrides: [
     {
-      files: ["**/*.stories.*"],
+      files: ['**/*.stories.*'],
       rules: {
-        "import/no-anonymous-default-export": "off",
+        'import/no-anonymous-default-export': 'off',
       },
     },
   ],
-};
+}

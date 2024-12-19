@@ -33,7 +33,7 @@ const routes = createBrowserRouter([
     element: <Profile />,
   },
   {
-    path: AppRoutes.SubmitProject,
+    path: AppRoutes.Project,
     element: <Project />,
   },
   {
