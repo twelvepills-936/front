@@ -77,6 +77,7 @@
   font-weight: 700;
   font-family: SfPro;
   color: $TEXT_COLOR;
+  text-align: center;
 }
 
 .description_block {
@@ -236,7 +237,10 @@
       width: 100%;
       padding: 11px 16px;
       line-height: 22px;
+
+      // &:not(:last-child) {
       border-bottom: 0.5px solid $HINT_COLOR;
+      // }
     }
   }
 }

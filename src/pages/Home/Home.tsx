@@ -1,7 +1,9 @@
 import { FC, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
+import { getProjects } from '@/shared/api'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
@@ -16,7 +18,7 @@ import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import CloseIcon from '@images/icons/close.svg'
 import s from './Home.module.scss'
 import 'swiper/css'
-import { PROJECT_MOCK, STORIES_MOCK } from './mock'
+import { STORIES_MOCK } from './mock'
 
 export const Home: FC = () => {
   const navigte = useNavigate()
@@ -36,6 +38,11 @@ export const Home: FC = () => {
   const [selectedSort, setSelectedSort] = useState<string | null>(null)
 
   const initDataState = useSignal(initData.state)
+
+  const { data: projects } = useQuery({
+    queryKey: ['projects'],
+    queryFn: getProjects,
+  })
 
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
     setActiveStatusTab(tab)
@@ -137,6 +144,7 @@ export const Home: FC = () => {
               </div>
             </div>
             <div className={s.submit_project} onClick={handleSubmitProject}>
+
               <span className={s.submit_text_title}>Submit project</span>
               <span className={s.submit_text_sub_title}>Fill the form</span>
               <div className={s.pluse_icon}>
@@ -279,37 +287,12 @@ export const Home: FC = () => {
         </div>
       </Container>
       <Container>
-        {activeStatusTab === 'Explore' && (
-          <div style={{ paddingTop: 20 }}>
-            {filteredProjects.map(
-              (
-                {
-                  name,
-                  isSaved,
-                  price,
-                  promoted,
-                  icon,
-                  date,
-                  description,
-                  views,
-                },
-                idx
-              ) => (
-                <ProjectCard
-                  key={idx}
-                  date={date}
-                  description={description}
-                  icon={icon}
-                  isSaved={isSaved}
-                  name={name}
-                  price={price}
-                  promoted={promoted}
-                  views={views}
-                />
-              )
-            )}
-          </div>
-        )}
+        <div style={{ paddingTop: 20 }}>
+          {projects?.map((project) => (
+            <ProjectCard key={project._id} {...project} />
+          ))}
+        </div>
+
       </Container>
       {activeStatusTab === 'Submitted' && (
         <div className={s.submitted}>
