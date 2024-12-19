@@ -9,21 +9,33 @@ import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
 import SettingsIcon from '@/shared/assets/icons/settings.svg'
 import UpArrow from '@/shared/assets/icons/up-arrow.svg'
+import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
+import CloseIcon from '@images/icons/close.svg'
 import s from './Home.module.scss'
 import 'swiper/css'
 import { STORIES_MOCK } from './mock'
 
 export const Home: FC = () => {
-  const [activeStatusTab, setActiveStatusTab] = useState<string>('Explore')
-
-  const [activeAllTab, setActiveAllTab] = useState<string>('All')
-
   const navigte = useNavigate()
+
+  const [activeStatusTab, setActiveStatusTab] = useState<
+    'Explore' | 'Submitted'
+  >('Explore')
+
+  const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
+
+  const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
+
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
+
+  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null)
+
+  const [selectedSort, setSelectedSort] = useState<string | null>(null)
 
   const initDataState = useSignal(initData.state)
 
@@ -39,6 +51,19 @@ export const Home: FC = () => {
   const handleAllTabClick = (tab: 'All' | 'Saved') => {
     setActiveAllTab(tab)
   }
+  const handleSubmitProject = () => {
+    const url = 'https://basebot.webflow.io/account/form'
+    window.open(url, '_blank')
+  }
+
+  const filteredProjects = PROJECT_MOCK.filter((project) =>
+    activeAllTab === 'All' ? true : project.isSaved
+  )
+
+  const resetTheme = () => setSelectedTheme(null)
+  const resetLocation = () => setSelectedLocation(null)
+  const resetPlatform = () => setSelectedPlatform(null)
+  const resetSort = () => setSelectedSort(null)
 
   return (
     <div className={s.wrapper}>
@@ -118,10 +143,8 @@ export const Home: FC = () => {
                 </div>
               </div>
             </div>
-            <div
-              className={s.submit_project}
-              // onClick={() => navigte(AppRoutes.SubmitProject)}
-            >
+            <div className={s.submit_project} onClick={handleSubmitProject}>
+
               <span className={s.submit_text_title}>Submit project</span>
               <span className={s.submit_text_sub_title}>Fill the form</span>
               <div className={s.pluse_icon}>
@@ -149,87 +172,117 @@ export const Home: FC = () => {
               </p>
             </div>
 
-            <div className={s.filter_all}>
-              <p
-                className={activeAllTab === 'All' ? s.active : s.inactive}
-                onClick={() => handleAllTabClick('All')}
-              >
-                All
-              </p>
-              <p
-                className={activeAllTab === 'Saved' ? s.active : s.inactive}
-                onClick={() => handleAllTabClick('Saved')}
-              >
-                Saved
-              </p>
-            </div>
+            {activeStatusTab === 'Explore' && (
+              <>
+                <div className={s.filter_all}>
+                  <p
+                    className={activeAllTab === 'All' ? s.active : s.inactive}
+                    onClick={() => handleAllTabClick('All')}
+                  >
+                    All
+                  </p>
+                  <p
+                    className={activeAllTab === 'Saved' ? s.active : s.inactive}
+                    onClick={() => handleAllTabClick('Saved')}
+                  >
+                    Saved
+                  </p>
+                </div>
 
-            <div className={s.filter_selects}>
-              <div className={s.filter_select}>
-                <SortType
-                  activeOption={'Theme'}
-                  onChange={() => {}}
-                  options={[
-                    'Автомобили',
-                    'Бизнес и маркетинг',
-                    'Дизайн',
-                    'Духовные практики',
-                    'Животные',
-                    'Здоровье и медицина',
-                    'Игры',
-                    'Кафе и рестораны',
-                    'Красота и мода',
-                    'Кулинария',
-                    'Мотивация и саморазвитие',
-                    'Наука и технологии',
-                    'Недвижимость',
-                    'Образование',
-                    'Путешествия',
-                    'Психология',
-                    'Работа и вакансии',
-                    'Рукоделие',
-                    'Скидки и акции',
-                    'Семья и дети',
-                    'Спорт',
-                    'Строительство и ремонт',
-                    'Иностранные языки',
-                    'Творчество',
-                    'Фитнес',
-                    'Финансы и инвестиции',
-                    'Юриспруденция',
-                    'IT',
-                    '18+',
-                  ]}
-                />
-                {/* <SortType
-                  activeOption={'Location'}
-                  onChange={() => {}}
-                  options={['Location']}
-                /> */}
-                <SortType
-                  activeOption={'Platform'}
-                  onChange={() => {}}
-                  options={[
-                    'Telegram',
-                    'Instagram',
-                    'Facebook',
-                    'TikTok',
-                    'Twitch',
-                    'ВКонтакте',
-                    'Rutube',
-                    'X',
-                    'YouTube',
-                    'Dzen',
-                    'LinkedIn',
-                  ]}
-                />
-              </div>
-              <SortType
-                activeOption={'Sort'}
-                onChange={() => {}}
-                options={['Sort']}
-              />
-            </div>
+                <div className={s.filter_selects}>
+                  <div className={s.filter_select}>
+                    <SortType
+                      activeOption={selectedTheme || 'Theme'}
+                      onChange={(value) => setSelectedTheme(value)}
+                      options={[
+                        'Автомобили',
+                        'Бизнес и маркетинг',
+                        'Дизайн',
+                        'Духовные практики',
+                        'Животные',
+                        'Здоровье и медицина',
+                        'Игры',
+                        'Кафе и рестораны',
+                        'Красота и мода',
+                        'Кулинария',
+                        'Мотивация и саморазвитие',
+                        'Наука и технологии',
+                        'Недвижимость',
+                        'Образование',
+                        'Путешествия',
+                        'Психология',
+                        'Работа и вакансии',
+                        'Рукоделие',
+                        'Скидки и акции',
+                        'Семья и дети',
+                        'Спорт',
+                        'Строительство и ремонт',
+                        'Иностранные языки',
+                        'Творчество',
+                        'Фитнес',
+                        'Финансы и инвестиции',
+                        'Юриспруденция',
+                        'IT',
+                        '18+',
+                      ]}
+                    />
+                    <SortType
+                      activeOption={selectedLocation || 'Location'}
+                      onChange={(value) => setSelectedLocation(value)}
+                      options={['Dubai', 'Moscow', 'Sankt-Peterburg']}
+                    />
+                    <SortType
+                      activeOption={selectedPlatform || 'Platform'}
+                      onChange={(value) => setSelectedPlatform(value)}
+                      options={[
+                        'Telegram',
+                        'Instagram',
+                        'Facebook',
+                        'TikTok',
+                        'Twitch',
+                        'ВКонтакте',
+                        'Rutube',
+                        'X',
+                        'YouTube',
+                        'Dzen',
+                        'LinkedIn',
+                      ]}
+                    />
+                  </div>
+                  <SortType
+                    activeOption={selectedSort || 'Sort'}
+                    onChange={(value) => setSelectedSort(value)}
+                    options={['Sort']}
+                  />
+                </div>
+                <div className={s.selected_values}>
+                  {selectedTheme && (
+                    <div className={s.selected_item} onClick={resetTheme}>
+                      <span>{selectedTheme}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
+                  {selectedLocation && (
+                    <div className={s.selected_item} onClick={resetLocation}>
+                      <span>{selectedLocation}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
+                  {selectedPlatform && (
+                    <div className={s.selected_item} onClick={resetPlatform}>
+                      <span>{selectedPlatform}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
+                  {selectedSort && (
+                    <div className={s.selected_item} onClick={resetSort}>
+                      <span>{selectedSort}</span>
+                      <CloseIcon />
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </Container>
@@ -239,7 +292,27 @@ export const Home: FC = () => {
             <ProjectCard key={project._id} {...project} />
           ))}
         </div>
+
       </Container>
+      {activeStatusTab === 'Submitted' && (
+        <div className={s.submitted}>
+          <div>
+            <p className={s.submitted_header}>WAITING</p>
+            <div className={s.submitted_wrapper}>
+              <img alt="icon" height={48} src={TestIcon} />
+              <p>Webflow Challenge</p>
+            </div>
+          </div>
+          <div>
+            <p className={s.submitted_header}>APPROVED</p>
+            <div className={s.submitted_form}></div>
+          </div>
+          <div>
+            <p className={s.submitted_header}>DECLINED</p>
+            <div className={s.submitted_form}></div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

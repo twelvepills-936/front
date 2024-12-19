@@ -99,7 +99,9 @@ export const ProjectCard: FC<IProject> = (props) => {
       <div className={s.footer_block}>
         <span className={s.price}>{reward} USDT</span>
         <div className={s.saved}>
-          <div onClick={handleSave}>{saveed ? <Saved /> : <NotSaved />}</div>
+          <div onClick={handleSave}>
+            {isSaved === saveed ? <Saved /> : <NotSaved />}
+          </div>
           <div onClick={handleCopyReferralLinkClick}>
             <Share />
           </div>
