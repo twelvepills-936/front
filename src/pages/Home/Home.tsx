@@ -56,10 +56,6 @@ export const Home: FC = () => {
     window.open(url, '_blank')
   }
 
-  const filteredProjects = PROJECT_MOCK.filter((project) =>
-    activeAllTab === 'All' ? true : project.isSaved
-  )
-
   const resetTheme = () => setSelectedTheme(null)
   const resetLocation = () => setSelectedLocation(null)
   const resetPlatform = () => setSelectedPlatform(null)
@@ -144,7 +140,6 @@ export const Home: FC = () => {
               </div>
             </div>
             <div className={s.submit_project} onClick={handleSubmitProject}>
-
               <span className={s.submit_text_title}>Submit project</span>
               <span className={s.submit_text_sub_title}>Fill the form</span>
               <div className={s.pluse_icon}>
@@ -292,7 +287,6 @@ export const Home: FC = () => {
             <ProjectCard key={project._id} {...project} />
           ))}
         </div>
-
       </Container>
       {activeStatusTab === 'Submitted' && (
         <div className={s.submitted}>

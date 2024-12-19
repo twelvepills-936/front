@@ -10,14 +10,15 @@ import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
 // import TgMiniIcon from '@/shared/assets/icons/tg-mini.svg'
 import UsersIcon from '@/shared/assets/icons/users.svg'
-import VerifiedIcon from '@/shared/assets/icons/verified.svg'
+// import VerifiedIcon from '@/shared/assets/icons/verified.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import s from './ProjectCard.module.scss'
 
 const IS_PROMOTED = true
-const IS_VERIFIED = true
+// const IS_VERIFIED = true
+const IS_SAVED = true
 
 export const ProjectCard: FC<IProject> = (props) => {
   const { description, title, reward, _id } = props
@@ -63,13 +64,13 @@ export const ProjectCard: FC<IProject> = (props) => {
     >
       <div className={s.header}>
         <div className={s.left_block}>
-          <div className={s.achievements}>
+          {/* <div className={s.achievements}>
             {IS_VERIFIED && (
               <div className={s.achievement}>
                 <VerifiedIcon /> Verified
               </div>
             )}
-          </div>
+          </div> */}
           <span className={s.title}>{title}</span>
         </div>
         <div className={s.icon}>
@@ -100,7 +101,7 @@ export const ProjectCard: FC<IProject> = (props) => {
         <span className={s.price}>{reward} USDT</span>
         <div className={s.saved}>
           <div onClick={handleSave}>
-            {isSaved === saveed ? <Saved /> : <NotSaved />}
+            {IS_SAVED === saveed ? <Saved /> : <NotSaved />}
           </div>
           <div onClick={handleCopyReferralLinkClick}>
             <Share />
