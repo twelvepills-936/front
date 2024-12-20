@@ -4,75 +4,81 @@ import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { User } from '@/shared/ui/User/User'
 import s from './Channel.module.scss'
 
-const optionsType = [
-  {
-    label: 'Corporate blog',
-    value: 'Corporate blog',
-  },
-  {
-    label: 'Community',
-    value: 'Community',
-  },
-  {
-    label: 'Thematic blog',
-    value: 'Thematic blog',
-  },
-  {
-    label: 'Personal blog',
-    value: 'Personal blog',
-  },
-  {
-    label: 'Local blog',
-    value: 'Local blog',
-  },
-]
+const OptionsType = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
 
-const optionsIntereset = [
-  { label: 'Автомобили', value: 'Автомобили' },
-  { label: 'Бизнес и маркетинг', value: 'Бизнес и маркетинг' },
-  { label: 'Дизайн', value: 'Дизайн' },
-  { label: 'Духовные практики', value: 'Духовные практики' },
-  { label: 'Животные', value: 'Животные' },
-  { label: 'Здоровье и медицина', value: 'Здоровье и медицина' },
-  { label: 'Игры', value: 'Игры' },
-  { label: 'Кафе и рестораны', value: 'Кафе и рестораны' },
-  { label: 'Красота и мода', value: 'Красота и мода' },
-  { label: 'Кулинария', value: 'Кулинария' },
-  { label: 'Мотивация и саморазвитие', value: 'Мотивация и саморазвитие' },
-  { label: 'Наука и технологии', value: 'Наука и технологии' },
-  { label: 'Недвижимость', value: 'Недвижимость' },
-  { label: 'Образование', value: 'Образование' },
-  { label: 'Путешествия', value: 'Путешествия' },
-  { label: 'Психология', value: 'Психология' },
-  { label: 'Работа и вакансии', value: 'Работа и вакансии' },
-  { label: 'Рукоделие', value: 'Рукоделие' },
-  { label: 'Скидки и акции', value: 'Скидки и акции' },
-  { label: 'Семья и дети', value: 'Семья и дети' },
-  { label: 'Спорт', value: 'Спорт' },
-  { label: 'Строительство и ремонт', value: 'Строительство и ремонт' },
-  { label: 'Иностранные языки', value: 'Иностранные языки' },
-  { label: 'Творчество', value: 'Творчество' },
-  { label: 'Фитнес', value: 'Фитнес' },
-  { label: 'Финансы и инвестиции', value: 'Финансы и инвестиции' },
-  { label: 'Юриспруденция', value: 'Юриспруденция' },
-  { label: 'IT', value: 'IT' },
-  { label: '18+', value: '18+' },
-]
+  return [
+    {
+      label: t('corporate_blog'),
+      value: 'Corporate blog',
+    },
+    {
+      label: t('community'),
+      value: 'Community',
+    },
+    {
+      label: t('thematic_blog'),
+      value: 'Thematic blog',
+    },
+    {
+      label: t('personal_blog'),
+      value: 'Personal blog',
+    },
+    {
+      label: t('local_blog'),
+      value: 'Local blog',
+    },
+  ]
+}
 
-const optionsLocation = [
-  {
-    label: 'Dubai',
-    value: 'Dubai',
-  },
-  {
-    label: 'Moscow',
-    value: 'Moscow',
-  },
-  {
-    label: 'Sanktt-Peterburg',
-    value: 'Sankt-Peterburg',
-  },
-]
+export const OptionsIntereset = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
+
+  return [
+    { label: t('automobiles'), value: 'Автомобили' },
+    { label: t('business_marketing'), value: 'Бизнес и маркетинг' },
+    { label: t('design'), value: 'Дизайн' },
+    { label: t('spiritual_practices'), value: 'Духовные практики' },
+    { label: t('animals'), value: 'Животные' },
+    { label: t('health_medical'), value: 'Здоровье и медицина' },
+    { label: t('games'), value: 'Игры' },
+    { label: t('cafes_restaurants'), value: 'Кафе и рестораны' },
+    { label: t('beauty_fashion'), value: 'Красота и мода' },
+    { label: t('cooking'), value: 'Кулинария' },
+    {
+      label: t('motivation_self_development'),
+      value: 'Мотивация и саморазвитие',
+    },
+    { label: t('science_technology'), value: 'Наука и технологии' },
+    { label: t('real_estate'), value: 'Недвижимость' },
+    { label: t('education'), value: 'Образование' },
+    { label: t('travel'), value: 'Путешествия' },
+    { label: t('psychology'), value: 'Психология' },
+    { label: t('jobs_vacancies'), value: 'Работа и вакансии' },
+    { label: t('handicrafts'), value: 'Рукоделие' },
+    { label: t('discounts_promotions'), value: 'Скидки и акции' },
+    { label: t('family_children'), value: 'Семья и дети' },
+    { label: t('sports'), value: 'Спорт' },
+    { label: t('construction_repair'), value: 'Строительство и ремонт' },
+    { label: t('foreign_languages'), value: 'Иностранные языки' },
+    { label: t('creativity'), value: 'Творчество' },
+    { label: t('fitness'), value: 'Фитнес' },
+    { label: t('finance_investments'), value: 'Финансы и инвестиции' },
+    { label: t('jurisprudence'), value: 'Юриспруденция' },
+    { label: t('it'), value: 'IT' },
+    { label: t('18_plus'), value: '18+' },
+  ]
+}
+
+export const OptionsLocation = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
+
+  return [
+    { label: t('dubai'), value: 'Dubai' },
+    { label: t('moscow'), value: 'Moscow' },
+    { label: t('sankt_peterburg'), value: 'Sankt-Peterburg' },
+  ]
+}
 
 export const Channel = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
@@ -82,29 +88,29 @@ export const Channel = () => {
         <User />
         <div className={s.card}>
           <FormSelect
-            label="Type"
+            label={t('type', { ns: HOME_NAMESPACE })}
             name="type_project"
             onChange={() => {}}
-            options={optionsType}
-            placeholder="Personal blog"
+            options={OptionsType()}
+            placeholder={t('personal_blog', { ns: HOME_NAMESPACE })}
           />
         </div>
         <div className={s.card}>
           <FormSelect
-            label="Intereset"
+            label={t('intereset', { ns: HOME_NAMESPACE })}
             name="Intereset"
             onChange={() => {}}
-            options={optionsIntereset}
-            placeholder="Travel, Business"
+            options={OptionsIntereset()}
+            placeholder={t('travel', { ns: HOME_NAMESPACE })}
           />
         </div>
         <div className={s.card}>
           <FormSelect
-            label="Location"
+            label={t('location', { ns: HOME_NAMESPACE })}
             name="location"
             onChange={() => {}}
-            options={optionsLocation}
-            placeholder="Dubai"
+            options={OptionsLocation()}
+            placeholder={t('dubai', { ns: HOME_NAMESPACE })}
           />
         </div>
       </div>

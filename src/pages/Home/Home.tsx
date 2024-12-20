@@ -1,6 +1,7 @@
 import { FC, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { initData, useSignal } from '@telegram-apps/sdk-react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { getProjects } from '@/shared/api'
@@ -18,13 +19,15 @@ import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import CloseIcon from '@images/icons/close.svg'
 import s from './Home.module.scss'
 import 'swiper/css'
-
-import { PROJECT_MOCK, STORIES_MOCK } from './mock'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
-import { useTranslation } from 'react-i18next'
-
+import { platformOptions, SortOptions, STORIES_MOCK } from './mock'
+import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
+import {
+  OptionsIntereset,
+  OptionsLocation,
+} from '../Profile/components/Channel/Channel'
 
 export const Home: FC = () => {
+  const { t } = useTranslation([HOME_NAMESPACE])
   const navigte = useNavigate()
 
   const [activeStatusTab, setActiveStatusTab] = useState<
@@ -60,11 +63,9 @@ export const Home: FC = () => {
     window.open(url, '_blank')
   }
 
-
-  const filteredProjects = PROJECT_MOCK.filter((project) =>
-    activeAllTab === 'All' ? true : project.isSaved
-  )
-  const { t } = useTranslation([HOME_NAMESPACE])
+  // const filteredProjects = PROJECT_MOCK.filter((project) =>
+  //   activeAllTab === 'All' ? true : project.isSaved
+  // )
 
   const resetTheme = () => setSelectedTheme(null)
   const resetLocation = () => setSelectedLocation(null)
@@ -136,8 +137,10 @@ export const Home: FC = () => {
                 className={s.invite_block}
                 onClick={() => navigte(AppRoutes.Referral)}
               >
-                <span className={s.invite_block_text}>12 referrals</span>
-                <span>Invite friends</span>
+                <span className={s.invite_block_text}>
+                  12 {t('referrals', { ns: HOME_NAMESPACE })}
+                </span>
+                <span>{t('invite_friends', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>
                   <UpArrow />
                 </div>
@@ -147,15 +150,19 @@ export const Home: FC = () => {
                 onClick={() => navigte(AppRoutes.Wallet)}
               >
                 <span className={s.usdt_count}>104 USDT</span>
-                <span>Earn money</span>
+                <span>{t('earn_money', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>
                   <UpArrow />
                 </div>
               </div>
             </div>
             <div className={s.submit_project} onClick={handleSubmitProject}>
-              <span className={s.submit_text_title}>Submit project</span>
-              <span className={s.submit_text_sub_title}>Fill the form</span>
+              <span className={s.submit_text_title}>
+                {t('submit_project', { ns: HOME_NAMESPACE })}
+              </span>
+              <span className={s.submit_text_sub_title}>
+                {t('fill_the_form', { ns: HOME_NAMESPACE })}
+              </span>
               <div className={s.pluse_icon}>
                 <PluseIcon />
               </div>
@@ -169,7 +176,7 @@ export const Home: FC = () => {
                 }
                 onClick={() => handleStatusTabClick('Explore')}
               >
-                Explore
+                {t('explore', { ns: HOME_NAMESPACE })}
               </p>
               <p
                 className={
@@ -177,91 +184,60 @@ export const Home: FC = () => {
                 }
                 onClick={() => handleStatusTabClick('Submitted')}
               >
-                Submitted
+                {t('submitted', { ns: HOME_NAMESPACE })}
               </p>
             </div>
 
-            {activeStatusTab === 'Explore' && (
+            {(activeStatusTab === 'Explore' ||
+              activeStatusTab === t('explore', { ns: HOME_NAMESPACE })) && (
               <>
                 <div className={s.filter_all}>
                   <p
                     className={activeAllTab === 'All' ? s.active : s.inactive}
                     onClick={() => handleAllTabClick('All')}
                   >
-                    All
+                    {t('all', { ns: HOME_NAMESPACE })}
                   </p>
                   <p
                     className={activeAllTab === 'Saved' ? s.active : s.inactive}
                     onClick={() => handleAllTabClick('Saved')}
                   >
-                    Saved
+                    {t('saved', { ns: HOME_NAMESPACE })}
                   </p>
                 </div>
 
                 <div className={s.filter_selects}>
                   <div className={s.filter_select}>
                     <SortType
-                      activeOption={selectedTheme || 'Theme'}
+                      activeOption={
+                        selectedTheme || t('theme', { ns: HOME_NAMESPACE })
+                      }
                       onChange={(value) => setSelectedTheme(value)}
-                      options={[
-                        'Автомобили',
-                        'Бизнес и маркетинг',
-                        'Дизайн',
-                        'Духовные практики',
-                        'Животные',
-                        'Здоровье и медицина',
-                        'Игры',
-                        'Кафе и рестораны',
-                        'Красота и мода',
-                        'Кулинария',
-                        'Мотивация и саморазвитие',
-                        'Наука и технологии',
-                        'Недвижимость',
-                        'Образование',
-                        'Путешествия',
-                        'Психология',
-                        'Работа и вакансии',
-                        'Рукоделие',
-                        'Скидки и акции',
-                        'Семья и дети',
-                        'Спорт',
-                        'Строительство и ремонт',
-                        'Иностранные языки',
-                        'Творчество',
-                        'Фитнес',
-                        'Финансы и инвестиции',
-                        'Юриспруденция',
-                        'IT',
-                        '18+',
-                      ]}
+                      options={OptionsIntereset()}
                     />
                     <SortType
-                      activeOption={selectedLocation || 'Location'}
+                      activeOption={
+                        selectedLocation ||
+                        t('location', { ns: HOME_NAMESPACE })
+                      }
                       onChange={(value) => setSelectedLocation(value)}
-                      options={['Dubai', 'Moscow', 'Sankt-Peterburg']}
+                      options={OptionsLocation()}
                     />
                     <SortType
-                      activeOption={selectedPlatform || 'Platform'}
+                      activeOption={
+                        selectedPlatform ||
+                        t('platform', { ns: HOME_NAMESPACE })
+                      }
                       onChange={(value) => setSelectedPlatform(value)}
-                      options={[
-                        'Telegram',
-                        'Instagram',
-                        'Facebook',
-                        'TikTok',
-                        'Twitch',
-                        'ВКонтакте',
-                        'Rutube',
-                        'X',
-                        'YouTube',
-                        'Dzen',
-                        'LinkedIn',
-                      ]}
+                      options={platformOptions}
                     />
                   </div>
                   <SortType
-                    activeOption={selectedSort || 'Sort'}
+                    activeOption={
+                      selectedSort || t('sort', { ns: HOME_NAMESPACE })
+                    }
                     onChange={(value) => setSelectedSort(value)}
-                    options={['Sort']}
+                    options={SortOptions()}
                   />
                 </div>
                 <div className={s.selected_values}>
@@ -302,7 +278,8 @@ export const Home: FC = () => {
           ))}
         </div>
       </Container>
-      {activeStatusTab === 'Submitted' && (
+      {(activeStatusTab === 'Submitted' ||
+        activeStatusTab === t('submitted', { ns: HOME_NAMESPACE })) && (
         <div className={s.submitted}>
           <div>
             <p className={s.submitted_header}>WAITING</p>

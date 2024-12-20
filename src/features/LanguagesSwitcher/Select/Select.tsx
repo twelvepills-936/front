@@ -1,5 +1,4 @@
 import { FC } from 'react'
-import { themeParams, useSignal } from '@telegram-apps/sdk-react'
 import classNames from 'classnames'
 import s from './Select.module.scss'
 
@@ -18,9 +17,9 @@ export const Select: FC<{
     <div className={classNames(s.select, { [s.disabled]: disabled })}>
       {variants.map((variant) => (
         <div
-          onClick={() => onChange(variant)}
-          className={s.wrapper}
           key={variant.name}
+          className={s.wrapper}
+          onClick={() => onChange(variant)}
         >
           <p className={classNames({ [s.active]: value === variant.name })}>
             {variant.label}

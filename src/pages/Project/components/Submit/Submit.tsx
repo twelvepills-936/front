@@ -1,10 +1,12 @@
 import { FC, useEffect, useState } from 'react'
 import classNames from 'classnames'
 // import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
+import { useTranslation } from 'react-i18next'
 import Cancel from '@/shared/assets/icons/cancel.svg'
 // import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import Ton from '@/shared/assets/icons/ton.svg'
 import TestAvatar from '@/shared/assets/images/test-avatar.png'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import { Loader } from '@/shared/ui/Loader/Loader'
 import { ProjectSelect } from '@/shared/ui/ProjectSelect/ProjectSelect'
@@ -13,12 +15,22 @@ import { StepTabs } from '../StepTabs/StepTabs'
 
 export const SUBMIT_MODAL = 'SUBMIT_MODAL'
 
+const Step = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
+  return [
+    t('response', { ns: HOME_NAMESPACE }),
+    t('proposal', { ns: HOME_NAMESPACE }),
+    t('result', { ns: HOME_NAMESPACE }),
+  ]
+}
 interface SubmitProps {
   onClick?: () => void
 }
 
 export const Submit: FC<SubmitProps> = () => {
   // const { onClick } = props
+
+  const { t } = useTranslation([HOME_NAMESPACE])
 
   const [step, setStep] = useState(1)
 
@@ -43,16 +55,18 @@ export const Submit: FC<SubmitProps> = () => {
       case 1:
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>Submit a response</h2>
+            <h2 className={s.title}>
+              {t('submit_response', { ns: HOME_NAMESPACE })}
+            </h2>
             <p className={s.sub_title}>
-              Select your channel to receive personal ERID
+              {t('select_channel', { ns: HOME_NAMESPACE })}
             </p>
             <div className={s.projects}>
               <ProjectSelect
                 avatar={TestAvatar}
                 onClick={() => console.log('Card clicked')}
                 projectName="Nikita Webflow"
-                projectType="Personal blog"
+                projectType={t('personal_blog', { ns: HOME_NAMESPACE })}
                 selected={true}
                 variant={true}
               />
@@ -61,14 +75,14 @@ export const Submit: FC<SubmitProps> = () => {
                 avatar={TestAvatar}
                 onClick={() => console.log('Card clicked')}
                 projectName="Nikita Webflow"
-                projectType="Personal blog"
+                projectType={t('personal_blog', { ns: HOME_NAMESPACE })}
                 selected={false}
                 variant={true}
               />
             </div>
             <div className={s.btn_block}>
               <Button className={s.send_btn} onClick={handleNextStep}>
-                Send response
+                {t('send_response', { ns: HOME_NAMESPACE })}
               </Button>
             </div>
           </div>
@@ -76,15 +90,17 @@ export const Submit: FC<SubmitProps> = () => {
       case 2:
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>Waiting result of response...</h2>
+            <h2 className={s.title}>
+              {t('waiting_result', { ns: HOME_NAMESPACE })}...
+            </h2>
             <p className={s.sub_title}>
-              We’ll check you channel and create erid
+              {t('check_channel', { ns: HOME_NAMESPACE })}
             </p>
 
             <Loader />
             <div className={s.btn_block}>
               <Button className={s.cancel_btn} onClick={handlePreviousStep}>
-                Cancel
+                {t('cancel', { ns: HOME_NAMESPACE })}
               </Button>
             </div>
           </div>
@@ -92,20 +108,28 @@ export const Submit: FC<SubmitProps> = () => {
       case 3:
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>Your submission is declined</h2>
-            <p className={s.sub_title}>And here’s the reason</p>
+            <h2 className={s.title}>
+              {' '}
+              {t('declined_submission', { ns: HOME_NAMESPACE })}
+            </h2>
+            <p className={s.sub_title}>
+              {' '}
+              {t('declined_reason', { ns: HOME_NAMESPACE })}
+            </p>
             <div className={s.errors}>
               <span className={s.error}>
-                <Cancel /> Post doesn’t include a screenshare
+                <Cancel />{' '}
+                {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
               </span>
               <div className={s.errors_line}></div>
               <span className={s.error}>
-                <Cancel /> Post doesn’t include a screenshare
+                <Cancel />
+                {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
               </span>
             </div>
             <div className={s.btn_block}>
               <Button className={s.try_btn} onClick={handleNextStep}>
-                Try again
+                {t('try_again', { ns: HOME_NAMESPACE })}
               </Button>
             </div>
           </div>
@@ -113,19 +137,27 @@ export const Submit: FC<SubmitProps> = () => {
       case 4:
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>Your submission is approved</h2>
-            <p className={s.sub_title}>Thank you for your attention!</p>
+            <h2 className={s.title}>
+              {t('approved_submission', { ns: HOME_NAMESPACE })}
+            </h2>
+            <p className={s.sub_title}>
+              {t('thank_you', { ns: HOME_NAMESPACE })}!
+            </p>
             <div className={s.reward}>
               <div className={s.reward_left}>
                 <Ton />
                 <div className={s.reward_info}>
-                  <span className={s.reward_name}>Webflow Clone...</span>
+                  <span className={s.reward_name}>
+                    {t('webflow_clone', { ns: HOME_NAMESPACE })}...
+                  </span>
                   <span className={s.reward_date}>01.01.24</span>
                 </div>
               </div>
               <div className={s.reward_right}>
                 <span className={s.price}>20 USDT</span>
-                <span className={s.status}>Received</span>
+                <span className={s.status}>
+                  {t('received', { ns: HOME_NAMESPACE })}
+                </span>
               </div>
             </div>
           </div>
@@ -144,11 +176,7 @@ export const Submit: FC<SubmitProps> = () => {
       )}
     >
       <div className={s.wrapper}>
-        <StepTabs
-          currentStep={step}
-          setCurrentStep={setStep}
-          steps={['Response', 'Proposal', 'Result']}
-        />
+        <StepTabs currentStep={step} setCurrentStep={setStep} steps={Step()} />
         <div className={s.content}>
           {renderStepContent()}
 

@@ -8,6 +8,7 @@
   flex-direction: column;
   background-color: white;
   padding: 0px 16px;
+  background-color: $BG_COLOR;
 
   .wrapper {
     display: flex;
@@ -19,6 +20,8 @@
       font-size: 17px;
       font-weight: 300;
       line-height: 22px;
+      color: $TEXT_COLOR;
+      font-family: SfPro;
     }
 
     &:last-child {

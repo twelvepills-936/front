@@ -5,6 +5,11 @@ import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import s from './AddChannelModal.module.scss'
+import { platformOptions } from '@/pages/Home/mock'
+import {
+  OptionsIntereset,
+  OptionsLocation,
+} from '@/pages/Profile/components/Channel/Channel'
 
 export const ADD_CHANNEL_MODAL = 'ADD_CHANNEL_MODAL'
 
@@ -40,7 +45,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Telegram'}
                 onChange={() => {}}
-                options={['Telegram']}
+                options={platformOptions}
               />
             </div>
             <div className={s.line} />
@@ -58,7 +63,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Personal blog'}
                 onChange={() => {}}
-                options={['Personal blog']}
+                options={OptionsIntereset()}
               />
             </div>
             <div className={s.line} />
@@ -67,7 +72,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Travel, Business'}
                 onChange={() => {}}
-                options={['Travel Business']}
+                options={OptionsIntereset()}
               />
             </div>
             <div className={s.line} />
@@ -76,7 +81,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Dubai'}
                 onChange={() => {}}
-                options={['Dubai']}
+                options={OptionsLocation()}
               />
             </div>
           </div>

@@ -76,3 +76,37 @@ export const PROJECT_MOCK = [
     views: 500,
   },
 ]
+
+export const locationOptions = [
+  { label: 'Dubai', value: 'Dubai' },
+  { label: 'Moscow', value: 'Moscow' },
+  { label: 'Sankt-Peterburg', value: 'Sankt-Peterburg' },
+]
+
+export const platformOptions = [
+  { label: 'Telegram', value: 'Telegram' },
+  { label: 'Instagram', value: 'Instagram' },
+  { label: 'Facebook', value: 'Facebook' },
+  { label: 'TikTok', value: 'TikTok' },
+  { label: 'Twitch', value: 'Twitch' },
+  { label: 'ВКонтакте', value: 'Vkontakte' },
+  { label: 'Rutube', value: 'Rutube' },
+  { label: 'X', value: 'X' },
+  { label: 'YouTube', value: 'YouTube' },
+  { label: 'Dzen', value: 'Dzen' },
+  { label: 'LinkedIn', value: 'LinkedIn' },
+]
+
+export const SortOptions = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
+  return [
+    { label: t('sort_by_date', { ns: HOME_NAMESPACE }), value: 'date' },
+    {
+      label: t('sort_by_popularity', { ns: HOME_NAMESPACE }),
+      value: 'popularity',
+    },
+    { label: t('sort_by_alphabet', { ns: HOME_NAMESPACE }), value: 'alphabet' },
+    { label: t('sort_by_price', { ns: HOME_NAMESPACE }), value: 'price' },
+    { label: t('sort_by_rating', { ns: HOME_NAMESPACE }), value: 'rating' },
+  ]
+}

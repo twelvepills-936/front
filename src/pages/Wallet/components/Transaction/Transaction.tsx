@@ -1,5 +1,7 @@
 import { FC } from 'react'
 import classNames from 'classnames'
+import { useTranslation } from 'react-i18next'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { ITransaction } from '@/shared/models/Transaction'
 import s from './Transaction.module.scss'
 
@@ -9,6 +11,8 @@ type TransactionProps = {
 
 export const Transaction: FC<TransactionProps> = (props) => {
   const { transactionData } = props
+
+  const { t } = useTranslation([HOME_NAMESPACE])
 
   const { id, user_name, status, date, money } = transactionData
 
@@ -20,9 +24,9 @@ export const Transaction: FC<TransactionProps> = (props) => {
       </div>
       <div
         className={classNames(s.transaction_item_status, {
-          [s.recieved]: status === 'Received',
-          [s.failed]: status === 'Failed',
-          [s.waiting]: status === 'Waiting',
+          [s.recieved]: status === t('status_received', { ns: HOME_NAMESPACE }),
+          [s.failed]: status === t('status_failed', { ns: HOME_NAMESPACE }),
+          [s.waiting]: status === t('status_waiting', { ns: HOME_NAMESPACE }),
         })}
       >
         <p className={s.transaction_item_status_money}>{money} USDT</p>
