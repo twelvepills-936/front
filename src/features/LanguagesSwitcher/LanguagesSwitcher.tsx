@@ -4,8 +4,8 @@ import { Select } from './Select/Select'
 // import { Select } from './Select/Select'
 
 const languages = [
-  { name: 'ru', label: 'Ru' },
-  { name: 'en', label: 'En' },
+  { name: 'ru', label: 'Русский' },
+  { name: 'en', label: 'English' },
 ]
 
 const accepted = ['ru', 'en']

@@ -1,3 +1,16 @@
 {
-  "homeTitle": "home"
+  "homeTitle": "home",
+  "settings": "Settings",
+  "language": "Language",
+  "notifications": "Notifications",
+  "proposals": "New proposals",
+  "approves": "Proposal approves",
+  "firstStory": "Top-5 base features",
+  "twoStory": "Earn 10% on Referrals",
+  "threeStory": "Match with Influerences",
+  "fourStory": "Is it ads for advertisers",
+  "channels": "channels",
+  "channel": "Channels",
+  "addChannel": "Add Channel",
+  "update": "Update"
 }

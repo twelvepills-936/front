@@ -1,3 +1,17 @@
 {
-  "homeTitle": "дом"
+  "homeTitle": "дом",
+  "settings": "Настройки",
+  "language": "Язык",
+  "notifications": "Уведомления",
+  "proposals": "Новые предложения",
+  "approves": "Предложение одобряется",
+  "firstStory": "Топ-5 базовых функций",
+  "twoStory": "Зарабатывайте 10% на рефералах",
+  "threeStory": "Матч с влияниями",
+  "fourStory": "Это реклама для рекламодателей",
+  "channels": "каналa",
+  "channel": "Каналы",
+  "addChannel": "Добавить канал",
+  "update": "Обновить",
+  "disconnect": "Отключить"
 }

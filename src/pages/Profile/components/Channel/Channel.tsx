@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { FormSelect } from '@/features/FormSelect/FormSelect'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { User } from '@/shared/ui/User/User'
 import s from './Channel.module.scss'
 
@@ -73,6 +75,7 @@ const optionsLocation = [
 ]
 
 export const Channel = () => {
+  const { t } = useTranslation([HOME_NAMESPACE])
   return (
     <div className={s.wrapper}>
       <div className={s.info_wrapper}>
@@ -106,8 +109,10 @@ export const Channel = () => {
         </div>
       </div>
       <div className={s.btn_wrapper}>
-        <p className={s.update}>Update</p>
-        <p className={s.disconnect}>Disconnect</p>
+        <p className={s.update}>{t('update', { ns: HOME_NAMESPACE })}</p>
+        <p className={s.disconnect}>
+          {t('disconnect', { ns: HOME_NAMESPACE })}
+        </p>
       </div>
     </div>
   )

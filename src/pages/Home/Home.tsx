@@ -17,6 +17,8 @@ import CloseIcon from '@images/icons/close.svg'
 import s from './Home.module.scss'
 import 'swiper/css'
 import { PROJECT_MOCK, STORIES_MOCK } from './mock'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { useTranslation } from 'react-i18next'
 
 export const Home: FC = () => {
   const navigte = useNavigate()
@@ -52,11 +54,14 @@ export const Home: FC = () => {
   const filteredProjects = PROJECT_MOCK.filter((project) =>
     activeAllTab === 'All' ? true : project.isSaved
   )
+  const { t } = useTranslation([HOME_NAMESPACE])
 
   const resetTheme = () => setSelectedTheme(null)
   const resetLocation = () => setSelectedLocation(null)
   const resetPlatform = () => setSelectedPlatform(null)
   const resetSort = () => setSelectedSort(null)
+
+  const storiesData = STORIES_MOCK()
 
   return (
     <div className={s.wrapper}>
@@ -65,7 +70,7 @@ export const Home: FC = () => {
         slidesPerView={3.7}
         style={{ paddingLeft: 16, paddingTop: 26 }}
       >
-        {STORIES_MOCK.map((item) => (
+        {storiesData.map((item) => (
           <SwiperSlide key={item.id} style={{ width: '33%' }}>
             <StoriesUI storiesData={item} />
           </SwiperSlide>
@@ -103,7 +108,9 @@ export const Home: FC = () => {
                     <RightArrow />
                   </span>
                 </span>
-                <span className={s.channel_count}>3 channels</span>
+                <span className={s.channel_count}>
+                  3 {t('channels', { ns: HOME_NAMESPACE })}
+                </span>
               </div>
             </div>
             <div
