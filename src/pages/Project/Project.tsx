@@ -1,126 +1,171 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
+import dayjs from 'dayjs'
+import { useParams } from 'react-router-dom'
 import { Submit } from '@/pages/Project/components/Submit/Submit'
+import { getProject } from '@/shared/api'
 import EnergyIcon from '@/shared/assets/icons/energy.svg'
 import NotSaved from '@/shared/assets/icons/not-saved.svg'
 import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
+import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
 import s from './Project.module.scss'
 import Cancel from '../../shared/assets/icons/cancel.svg'
 import Done from '../../shared/assets/icons/checkmark.svg'
 
-type SubmitProjectProps = {
-  isSaved?: boolean
-  promoted?: boolean
-  verified?: boolean
-  icon?: string
-  name?: string
-  description?: string
-  price?: number
-}
+const IS_PROMOTED = true
 
-export const Project: FC<SubmitProjectProps> = (props) => {
-  const {
-    isSaved = true,
-    promoted = true,
-    name = 'Webflow Challenge',
-    description = 'Bonus reward challenge in which an affiliate has 30 days to create a post about using a cloneable to get started on their website building',
-  } = props
+export const Project: FC = () => {
+  const { id } = useParams()
+
+  const [isSaved, setIsSaved] = useState<boolean>(false)
+
+  const { platform } = retrieveLaunchParams()
+
+  const clipboard = useClipboard()
+
+  const { data: projectData, isSuccess: isProjectDataLoaded } = useQuery({
+    queryKey: ['project'],
+    queryFn: () => getProject(id!),
+    enabled: !!id,
+  })
+
+  const handleShareClick = () => {
+    const isMobile = platform === 'ios' || platform === 'android'
+
+    const referralLink = 'https://t.me/facebase_dev_bot'
+
+    if (isMobile && navigator?.share) {
+      navigator.share({
+        title: 'Get your new ad project with FaceBase!',
+        url: referralLink,
+      })
+
+      return
+    }
+
+    clipboard(referralLink, () =>
+      alert('You have been successfully copied your FaceBase referral link!')
+    )
+  }
 
   return (
     <div className={s.wrapper}>
       <BackButton />
-      <div className={s.bg}>
-        <Container>
-          <div className={s.top}>
-            <div className={s.saved}>{isSaved ? <Saved /> : <NotSaved />}</div>
-            <div className={s.shared}>
-              <Share />
+      {isProjectDataLoaded && (
+        <div className={s.bg}>
+          <Container>
+            <div className={s.top}>
+              <div
+                className={s.saved}
+                onClick={() => setIsSaved((prev) => !prev)}
+              >
+                {isSaved ? <Saved /> : <NotSaved />}
+              </div>
+              <div className={s.shared} onClick={handleShareClick}>
+                <Share />
+              </div>
             </div>
+            <div className={s.header}>
+              <img alt="icon-project" className={s.icon} src={TestIcon} />
+              <div className={s.achievements}>
+                {IS_PROMOTED && (
+                  <div className={s.achievement}>
+                    <EnergyIcon /> Promoted
+                  </div>
+                )}
+              </div>
+              <span className={s.title}>{projectData.title}</span>
+            </div>
+            <div className={s.description_block}>
+              <span className={s.description}>{projectData.description}</span>
+            </div>
+          </Container>
+          <div>
+            <Submit />
           </div>
-          <div className={s.header}>
-            <img alt="icon-project" className={s.icon} src={TestIcon} />
-            <div className={s.achievements}>
-              {promoted && (
-                <div className={s.achievement}>
-                  <EnergyIcon /> Promoted
+          <div className={s.info}>
+            <div className={s.info_header}>BRIEFING</div>
+            <div className={s.info_contents}>
+              <div className={s.info_content}>
+                <p className={s.info_content_label}>Text</p>
+              </div>
+            </div>
+
+            {projectData.rules.length > 0 && (
+              <>
+                <div className={s.info_header}>RULES</div>
+                <div className={s.info_rules}>
+                  {projectData.rules.map((rule, key) => (
+                    <div key={key} className={s.info_rule}>
+                      {rule.completed ? <Done /> : <Cancel />}
+                      <p className={s.info_rule_text}>{rule.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+            <div className={s.info_header}>REQUIREMENTS</div>
+            <div className={s.info_contents}>
+              {projectData.location && (
+                <div className={s.info_content}>
+                  <p className={s.info_content_label}>Location</p>
+                  <p className={s.info_content_result}>
+                    {projectData.location}
+                  </p>
+                </div>
+              )}
+
+              {projectData.theme && (
+                <div className={s.info_content}>
+                  <p className={s.info_content_label}>Theme</p>
+                  <p className={s.info_content_result}>{projectData.theme}</p>
+                </div>
+              )}
+
+              {projectData.platform && (
+                <div className={s.info_content}>
+                  <p className={s.info_content_label}>Platform</p>
+                  <p className={s.info_content_result}>
+                    {projectData.platform}
+                  </p>
+                </div>
+              )}
+
+              {projectData.subscribers && (
+                <div className={s.info_content}>
+                  <p className={s.info_content_label}>Subscribers</p>
+                  <p className={s.info_content_result}>
+                    {projectData.subscribers}
+                  </p>
+                </div>
+              )}
+
+              {projectData.reward && (
+                <div className={s.info_content}>
+                  <p className={s.info_content_label}>Reward</p>
+                  <p className={s.info_content_result}>
+                    {projectData.reward} USD
+                  </p>
+                </div>
+              )}
+
+              {projectData.deadline && (
+                <div className={s.info_content}>
+                  <p className={s.info_content_label}>Deadline</p>
+                  <p className={s.info_content_result}>
+                    {dayjs(projectData.deadline).format('DD.MM.YYYY')}
+                  </p>
                 </div>
               )}
             </div>
-            <span className={s.title}>{name}</span>
-          </div>
-          <div className={s.description_block}>
-            <span className={s.description}>{description}</span>
-          </div>
-        </Container>
-        <div>
-          <Submit />
-        </div>
-        <div className={s.info}>
-          <div className={s.info_header}>BRIEFING</div>
-          <div className={s.info_contents}>
-            <div className={s.info_content}>
-              <p className={s.info_content_label}>Text</p>
-            </div>
-          </div>
-          <div className={s.info_header}>RULES</div>
-          <div className={s.info_rules}>
-            <div className={s.info_rule}>
-              <Done />
-              <p className={s.info_rule_text}>
-                Post must include a screenshare
-              </p>
-            </div>
-            <div className={s.info_rule}>
-              <Done />
-              <p className={s.info_rule_text}>
-                All submissions will be checked for plagiarism and subject to
-                the review of the Webflow affiliate team for approval
-              </p>
-            </div>
-
-            <div className={s.info_rule}>
-              <Cancel />
-              <p className={s.info_rule_text}>Don’t delete for 10 days</p>
-            </div>
-            <div className={s.info_rule}>
-              <Cancel />
-              <p style={{ borderBottom: 'none' }} className={s.info_rule_text}>
-                Don’t smoke
-              </p>
-            </div>
-          </div>
-          <div className={s.info_header}>REQUIREMENTS</div>
-          <div className={s.info_contents}>
-            <div className={s.info_content}>
-              <p className={s.info_content_label}>Location</p>
-              <p className={s.info_content_result}>Dubai</p>
-            </div>
-            <div className={s.info_content}>
-              <p className={s.info_content_label}>Theme</p>
-              <p className={s.info_content_result}>IT</p>
-            </div>
-            <div className={s.info_content}>
-              <p className={s.info_content_label}>Platform</p>
-              <p className={s.info_content_result}>Telegram</p>
-            </div>
-            <div className={s.info_content}>
-              <p className={s.info_content_label}>Subscribers</p>
-              <p className={s.info_content_result}>500</p>
-            </div>
-            <div className={s.info_content}>
-              <p className={s.info_content_label}>Reward</p>
-              <p className={s.info_content_result}>20 USD</p>
-            </div>
-            <div className={s.info_content}>
-              <p className={s.info_content_label}>Deadline</p>
-              <p className={s.info_content_result}>01.01.2025</p>
-            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useLaunchParams } from '@telegram-apps/sdk-react'
 import { AppRoot } from '@telegram-apps/telegram-ui'
 import '@scss/variables.scss'
@@ -7,6 +8,8 @@ import i18n from '../i18n'
 import { ModalQueueProvider } from './providers/ModalsQueueProvider/ModalsQueueProvider'
 import { COMMON_NAMESPACE } from './shared/constants/namespaces'
 
+const queryClinet = new QueryClient()
+
 export function App() {
   const lp = useLaunchParams()
 
@@ -14,19 +17,15 @@ export function App() {
 
   return (
     <AppRoot platform={['macos', 'ios'].includes(lp.platform) ? 'ios' : 'base'}>
-      <ModalQueueProvider>
-        <I18nextProvider
-          defaultNS={COMMON_NAMESPACE}
-          i18n={i18n}
-        ></I18nextProvider>
-        <RoutesConfig />
-        {/* <button
-        // onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-        style={{ position: 'absolute', top: 0, right: 0 }}
-      >
-        switch
-      </button> */}
-      </ModalQueueProvider>
+      <QueryClientProvider client={queryClinet}>
+        <ModalQueueProvider>
+          <I18nextProvider
+            defaultNS={COMMON_NAMESPACE}
+            i18n={i18n}
+          ></I18nextProvider>
+          <RoutesConfig />
+        </ModalQueueProvider>
+      </QueryClientProvider>
     </AppRoot>
   )
 }
