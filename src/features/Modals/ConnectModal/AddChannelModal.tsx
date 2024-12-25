@@ -1,15 +1,15 @@
 import { FC } from 'react'
+import {
+  platformOptions,
+  useOptionsInterest,
+  useOptionsLocation,
+} from '@/pages/Home/mock'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import s from './AddChannelModal.module.scss'
-import { platformOptions } from '@/pages/Home/mock'
-import {
-  OptionsIntereset,
-  OptionsLocation,
-} from '@/pages/Profile/components/Channel/Channel'
 
 export const ADD_CHANNEL_MODAL = 'ADD_CHANNEL_MODAL'
 
@@ -21,6 +21,10 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const { onClick } = props
 
   const { closeModal } = useModalQueue()
+
+  const optionsInterest = useOptionsInterest()
+
+  const optionsLocation = useOptionsLocation()
 
   return (
     <Modal
@@ -63,7 +67,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Personal blog'}
                 onChange={() => {}}
-                options={OptionsIntereset()}
+                options={optionsInterest}
               />
             </div>
             <div className={s.line} />
@@ -72,7 +76,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Travel, Business'}
                 onChange={() => {}}
-                options={OptionsIntereset()}
+                options={optionsInterest}
               />
             </div>
             <div className={s.line} />
@@ -81,7 +85,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Dubai'}
                 onChange={() => {}}
-                options={OptionsLocation()}
+                options={optionsLocation}
               />
             </div>
           </div>

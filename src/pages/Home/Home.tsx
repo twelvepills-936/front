@@ -19,12 +19,14 @@ import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import CloseIcon from '@images/icons/close.svg'
 import s from './Home.module.scss'
 import 'swiper/css'
-import { platformOptions, SortOptions, STORIES_MOCK } from './mock'
-import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
 import {
-  OptionsIntereset,
-  OptionsLocation,
-} from '../Profile/components/Channel/Channel'
+  platformOptions,
+  STORIES_MOCK,
+  useOptionsInterest,
+  useOptionsLocation,
+  useSortOptions,
+} from './mock'
+import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
 
 export const Home: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
@@ -63,13 +65,22 @@ export const Home: FC = () => {
     window.open(url, '_blank')
   }
 
+  const sortOption = useSortOptions()
+
+  const optionsInterest = useOptionsInterest()
+
+  const optionsLocation = useOptionsLocation()
+
   // const filteredProjects = PROJECT_MOCK.filter((project) =>
   //   activeAllTab === 'All' ? true : project.isSaved
   // )
 
   const resetTheme = () => setSelectedTheme(null)
+
   const resetLocation = () => setSelectedLocation(null)
+
   const resetPlatform = () => setSelectedPlatform(null)
+
   const resetSort = () => setSelectedSort(null)
 
   const storiesData = STORIES_MOCK()
@@ -205,7 +216,6 @@ export const Home: FC = () => {
                     {t('saved', { ns: HOME_NAMESPACE })}
                   </p>
                 </div>
-
                 <div className={s.filter_selects}>
                   <div className={s.filter_select}>
                     <SortType
@@ -213,7 +223,7 @@ export const Home: FC = () => {
                         selectedTheme || t('theme', { ns: HOME_NAMESPACE })
                       }
                       onChange={(value) => setSelectedTheme(value)}
-                      options={OptionsIntereset()}
+                      options={optionsInterest}
                     />
                     <SortType
                       activeOption={
@@ -221,7 +231,7 @@ export const Home: FC = () => {
                         t('location', { ns: HOME_NAMESPACE })
                       }
                       onChange={(value) => setSelectedLocation(value)}
-                      options={OptionsLocation()}
+                      options={optionsLocation}
                     />
                     <SortType
                       activeOption={
@@ -237,7 +247,7 @@ export const Home: FC = () => {
                       selectedSort || t('sort', { ns: HOME_NAMESPACE })
                     }
                     onChange={(value) => setSelectedSort(value)}
-                    options={SortOptions()}
+                    options={sortOption}
                   />
                 </div>
                 <div className={s.selected_values}>
