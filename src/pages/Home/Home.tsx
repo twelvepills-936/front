@@ -4,7 +4,7 @@ import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { getProjects } from '@/shared/api'
+import { getProjects, getUser } from '@/shared/api'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
@@ -51,6 +51,11 @@ export const Home: FC = () => {
   const { data: projects } = useQuery({
     queryKey: ['projects'],
     queryFn: getProjects,
+  })
+
+  const { data: userInfo } = useQuery({
+    queryKey: ['userInfo'],
+    queryFn: getUser,
   })
 
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
@@ -101,6 +106,7 @@ export const Home: FC = () => {
       <Container>
         <div className={s.activity_block}>
           <div className={s.profile_block}>
+            {/* TODO: декомпозировать */}
             <div className={s.info}>
               {initDataState?.user?.photoUrl ? (
                 <img
@@ -131,7 +137,8 @@ export const Home: FC = () => {
                   </span>
                 </span>
                 <span className={s.channel_count}>
-                  3 {t('channels', { ns: HOME_NAMESPACE })}
+                  {userInfo?.channels.length}{' '}
+                  {t('channels', { ns: HOME_NAMESPACE })}
                 </span>
               </div>
             </div>
@@ -149,7 +156,7 @@ export const Home: FC = () => {
                 onClick={() => navigte(AppRoutes.Referral)}
               >
                 <span className={s.invite_block_text}>
-                  12 {t('referrals', { ns: HOME_NAMESPACE })}
+                  {13} {t('referrals', { ns: HOME_NAMESPACE })}
                 </span>
                 <span>{t('invite_friends', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>

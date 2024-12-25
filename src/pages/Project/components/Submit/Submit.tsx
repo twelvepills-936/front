@@ -1,7 +1,10 @@
 import { FC, useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import classNames from 'classnames'
 // import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useTranslation } from 'react-i18next'
+import { getUser } from '@/shared/api'
+import { IChannel } from '@/shared/api/types'
 import Cancel from '@/shared/assets/icons/cancel.svg'
 // import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import Ton from '@/shared/assets/icons/ton.svg'
@@ -30,11 +33,18 @@ interface SubmitProps {
 export const Submit: FC<SubmitProps> = () => {
   // const { onClick } = props
 
+  const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
+
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const [step, setStep] = useState(1)
 
   // const { closeModal } = useModalQueue()
+
+  const { data: userInfo } = useQuery({
+    queryKey: ['userInfo'],
+    queryFn: getUser,
+  })
 
   const handleNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
   const handlePreviousStep = () =>
@@ -62,29 +72,32 @@ export const Submit: FC<SubmitProps> = () => {
               {t('select_channel', { ns: HOME_NAMESPACE })}
             </p>
             <div className={s.projects}>
-              <ProjectSelect
-                avatar={TestAvatar}
-                onClick={() => console.log('Card clicked')}
-                projectName="Nikita Webflow"
-                projectType={t('personal_blog', { ns: HOME_NAMESPACE })}
-                selected={true}
-                variant={true}
-              />
-              <div className={s.line} />
-              <ProjectSelect
-                avatar={TestAvatar}
-                onClick={() => console.log('Card clicked')}
-                projectName="Nikita Webflow"
-                projectType={t('personal_blog', { ns: HOME_NAMESPACE })}
-                selected={false}
-                variant={true}
-              />
+              {userInfo?.channels.map((channel, idx) => (
+                <>
+                  <ProjectSelect
+                    avatar={TestAvatar}
+                    onClick={() => setSelectedChannel(channel)}
+                    projectName={channel.name}
+                    projectType={channel.type}
+                    selected={channel._id === selectedChannel?._id}
+                    variant={true}
+                  />
+                  {idx !== userInfo?.channels.length - 1 && (
+                    <div className={s.line} />
+                  )}
+                </>
+              ))}
+              {!userInfo?.channels.length && (
+                <p className={s.sub_title}>Create your first channel!</p>
+              )}
             </div>
-            <div className={s.btn_block}>
-              <Button className={s.send_btn} onClick={handleNextStep}>
-                {t('send_response', { ns: HOME_NAMESPACE })}
-              </Button>
-            </div>
+            {userInfo && userInfo?.channels.length > 0 && (
+              <div className={s.btn_block}>
+                <Button className={s.send_btn} onClick={handleNextStep}>
+                  {t('send_response', { ns: HOME_NAMESPACE })}
+                </Button>
+              </div>
+            )}
           </div>
         )
       case 2:

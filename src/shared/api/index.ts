@@ -1,5 +1,5 @@
 import { $api } from './config'
-import { IProject } from './types'
+import { IProject, IUser, IChannel } from './types'
 import { ApiRoutes } from '../constants/api'
 
 export const getProjects = async () => {
@@ -10,6 +10,33 @@ export const getProjects = async () => {
 
 export const getProject = async (id: string) => {
   const { data } = await $api.get<IProject>(`${ApiRoutes.GetProjects}/${id}`)
+
+  return data
+}
+
+export const checkUserRegistration = async () => {
+  const { data } = await $api.get(ApiRoutes.CheckUserRegistration)
+  localStorage.setItem('isRegistered', 'true')
+
+  return data
+}
+
+export const getUser = async () => {
+  const { data } = await $api.get<IUser>(ApiRoutes.GetUserInfo)
+
+  return data
+}
+
+export const deleteChannel = async (id: string) => {
+  const { data } = await $api.delete(ApiRoutes.Channels + `/${id}`)
+
+  return data
+}
+
+export const createChannel = async (channel: Omit<IChannel, '_id' | '__v'>) => {
+  const { data } = await $api.post(ApiRoutes.Channels, {
+    ...channel,
+  })
 
   return data
 }

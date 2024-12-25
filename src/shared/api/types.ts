@@ -27,3 +27,31 @@ export interface IProposal {
   initiatorId: string
   projectId: string
 }
+
+export interface IChannel {
+  _id: string
+  name: string
+  type: string
+  url: string
+  platform: string
+  interests: string[]
+  location: string
+  language: string
+  ownerId: string
+  __v: number
+}
+
+export interface IUser {
+  _id: string
+  name: string
+  telegram_id: string
+  email: string
+  avatar: string
+  location: string
+  role: string
+  channels: IChannel[]
+  telegramInitData: string
+  username: string
+  referrals: any[]
+  __v: number
+}

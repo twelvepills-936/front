@@ -96,3 +96,19 @@
   color: $BUTTON_TEXT_COLOR;
   background-color: $BUTTON_COLOR;
 }
+
+.form_input {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: SfPro;
+  color: $BUTTON_COLOR;
+  font-size: 17px;
+  font-weight: 300;
+  text-align: right;
+  max-width: 200px;
+
+  &::placeholder {
+    color: var(--tg-theme-hint-color);
+  }
+}

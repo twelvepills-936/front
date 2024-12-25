@@ -1,9 +1,11 @@
+import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FormSelect } from '@/features/FormSelect/FormSelect'
 import { useOptionsInterest, useOptionsLocation } from '@/pages/Home/mock'
+import { IChannel } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { User } from '@/shared/ui/User/User'
-import s from './Channel.module.scss'
+import s from './ChannelBlock.module.scss'
 
 export const OptionsType = () => {
   const { t } = useTranslation(HOME_NAMESPACE)
@@ -32,7 +34,13 @@ export const OptionsType = () => {
   ]
 }
 
-export const Channel = () => {
+type ChannelBlockProps = IChannel & {
+  onDelete: () => void
+}
+
+export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
+  const { name, url, type, onDelete } = props
+
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const optionsInterest = useOptionsInterest()
@@ -42,7 +50,7 @@ export const Channel = () => {
   return (
     <div className={s.wrapper}>
       <div className={s.info_wrapper}>
-        <User />
+        <User link={url} name={name} />
         <div className={s.card}>
           <FormSelect
             label={t('type', { ns: HOME_NAMESPACE })}
@@ -50,6 +58,7 @@ export const Channel = () => {
             onChange={() => {}}
             options={OptionsType()}
             placeholder={t('personal_blog', { ns: HOME_NAMESPACE })}
+            value={type}
           />
         </div>
         <div className={s.card}>
@@ -73,7 +82,7 @@ export const Channel = () => {
       </div>
       <div className={s.btn_wrapper}>
         <p className={s.update}>{t('update', { ns: HOME_NAMESPACE })}</p>
-        <p className={s.disconnect}>
+        <p className={s.disconnect} onClick={onDelete}>
           {t('disconnect', { ns: HOME_NAMESPACE })}
         </p>
       </div>

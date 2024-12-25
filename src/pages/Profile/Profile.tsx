@@ -1,19 +1,36 @@
 import { useCallback, useMemo } from 'react'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
   ADD_CHANNEL_MODAL,
   AddChannelModal,
 } from '@/features/Modals/ConnectModal/AddChannelModal'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
+import { deleteChannel, getUser } from '@/shared/api'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
-import { Channel } from './components/Channel/Channel'
+import { ChannelBlock } from './components/ChannelBlock/ChannelBlock'
 import s from './Profile.module.scss'
 
 export const Profile = () => {
   const { openModal, modalsQueue, closeModal } = useModalQueue()
+
   const { t } = useTranslation([HOME_NAMESPACE])
+
+  const { data: userInfo, refetch: refetchUserInfo } = useQuery({
+    queryKey: ['userInfo'],
+    queryFn: getUser,
+  })
+
+  const { mutate: deleteChannelMutate } = useMutation({
+    mutationKey: ['deleteChannel'],
+    mutationFn: deleteChannel,
+    onSuccess: () => {
+      refetchUserInfo()
+    },
+  })
+
   const isModalOpened = useMemo(() => {
     return modalsQueue.some(({ name }) => name === ADD_CHANNEL_MODAL)
   }, [modalsQueue])
@@ -28,19 +45,37 @@ export const Profile = () => {
     openModal(ADD_CHANNEL_MODAL)
   }, [closeModal, isModalOpened, openModal])
 
+  const handleDeleteChannelClick = useCallback(
+    (channelId: string) => {
+      // eslint-disable-next-line no-restricted-globals
+      const isSureForDelete = confirm(
+        'Are you sure you want to delete the channel?'
+      )
+
+      if (isSureForDelete) {
+        deleteChannelMutate(channelId)
+      }
+    },
+    [deleteChannelMutate]
+  )
+
   return (
     <div className={s.wrapper}>
       <BackButton />
       <div className={s.header}>{t('channel', { ns: HOME_NAMESPACE })}</div>
       <div className={s.channel_wrapper}>
-        <Channel />
-        <Channel />
-        <Channel />
+        {userInfo?.channels.map((channel) => (
+          <ChannelBlock
+            onDelete={() => handleDeleteChannelClick(channel._id)}
+            {...channel}
+            key={channel._id}
+          />
+        ))}
       </div>
       <Button className={s.add_btn} onClick={handleMainButtonClick}>
         {t('addChannel', { ns: HOME_NAMESPACE })}
       </Button>
-      <AddChannelModal />
+      <AddChannelModal onAdd={refetchUserInfo} />
     </div>
   )
 }
