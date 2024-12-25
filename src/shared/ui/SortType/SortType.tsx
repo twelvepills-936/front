@@ -3,7 +3,7 @@ import UpDownArrow from '@/shared/assets/icons/up_down_arrow.svg'
 import s from './SortType.module.scss'
 
 type SortTypeProps = {
-  options: string[]
+  options: Array<{ label: string; value: string }>
   activeOption?: string
   onChange: (option: string) => void
   className?: string
@@ -21,8 +21,8 @@ export const SortType: FC<SortTypeProps> = ({
     setIsOpen(!isOpen)
   }, [isOpen])
 
-  const handleSelect = (option: string) => {
-    onChange(option)
+  const handleSelect = (optionValue: string) => {
+    onChange(optionValue) // Передаем только значение (value)
     setIsOpen(false)
   }
 
@@ -39,11 +39,11 @@ export const SortType: FC<SortTypeProps> = ({
         <div className={s.dropdown}>
           {options.map((option) => (
             <div
-              key={option}
-              className={`${s.option} ${activeOption === option ? s.active : ''}`}
-              onClick={() => handleSelect(option)}
+              key={option.value} // Используем value как key
+              className={`${s.option} ${activeOption === option.value ? s.active : ''}`} // Сравниваем value
+              onClick={() => handleSelect(option.value)} // Передаем только value
             >
-              {option}
+              {option.label} {/* Отображаем label */}
             </div>
           ))}
         </div>

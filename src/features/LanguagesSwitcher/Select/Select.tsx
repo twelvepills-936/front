@@ -1,5 +1,4 @@
 import { FC } from 'react'
-import { themeParams, useSignal } from '@telegram-apps/sdk-react'
 import classNames from 'classnames'
 import s from './Select.module.scss'
 
@@ -14,25 +13,19 @@ export const Select: FC<{
   value?: string
   disabled?: boolean
 }> = ({ variants, onChange, value, disabled }) => {
-  const textColor = useSignal(themeParams.textColor)
-  const backgroundColor = useSignal(themeParams.backgroundColor)
-
   return (
-    <div
-      className={classNames(s.select, { [s.disabled]: disabled })}
-      style={{ borderColor: textColor }}
-    >
+    <div className={classNames(s.select, { [s.disabled]: disabled })}>
       {variants.map((variant) => (
-        <button
-          className={classNames({ [s.active]: value === variant.name })}
+        <div
+          key={variant.name}
+          className={s.wrapper}
           onClick={() => onChange(variant)}
-          style={{
-            color: value === variant.name ? backgroundColor : textColor,
-            background: value === variant.name ? textColor : backgroundColor,
-          }}
         >
-          {variant.label}
-        </button>
+          <p className={classNames({ [s.active]: value === variant.name })}>
+            {variant.label}
+          </p>
+          {value === variant.name && <p>✓</p>}
+        </div>
       ))}
     </div>
   )

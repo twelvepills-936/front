@@ -2,6 +2,7 @@ import { FC, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
+import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { Submit } from '@/pages/Project/components/Submit/Submit'
 import { getProject } from '@/shared/api'
@@ -10,6 +11,7 @@ import NotSaved from '@/shared/assets/icons/not-saved.svg'
 import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
@@ -20,6 +22,8 @@ import Done from '../../shared/assets/icons/checkmark.svg'
 const IS_PROMOTED = true
 
 export const Project: FC = () => {
+  const { t } = useTranslation([HOME_NAMESPACE])
+
   const { id } = useParams()
 
   const [isSaved, setIsSaved] = useState<boolean>(false)
@@ -75,7 +79,7 @@ export const Project: FC = () => {
               <div className={s.achievements}>
                 {IS_PROMOTED && (
                   <div className={s.achievement}>
-                    <EnergyIcon /> Promoted
+                    <EnergyIcon /> {t('promoted', { ns: HOME_NAMESPACE })}
                   </div>
                 )}
               </div>
@@ -89,16 +93,23 @@ export const Project: FC = () => {
             <Submit />
           </div>
           <div className={s.info}>
-            <div className={s.info_header}>BRIEFING</div>
+            <div className={s.info_header}>
+              {t('briefing', { ns: HOME_NAMESPACE })}
+            </div>
             <div className={s.info_contents}>
               <div className={s.info_content}>
-                <p className={s.info_content_label}>Text</p>
+                <p className={s.info_content_label}>
+                  {t('text', { ns: HOME_NAMESPACE })}
+                </p>
               </div>
             </div>
 
             {projectData.rules.length > 0 && (
               <>
-                <div className={s.info_header}>RULES</div>
+                <div className={s.info_header}>
+                  {' '}
+                  {t('rules', { ns: HOME_NAMESPACE })}
+                </div>
                 <div className={s.info_rules}>
                   {projectData.rules.map((rule, key) => (
                     <div key={key} className={s.info_rule}>
@@ -109,11 +120,16 @@ export const Project: FC = () => {
                 </div>
               </>
             )}
-            <div className={s.info_header}>REQUIREMENTS</div>
+            <div className={s.info_header}>
+              {t('requirements', { ns: HOME_NAMESPACE })}
+            </div>
             <div className={s.info_contents}>
               {projectData.location && (
                 <div className={s.info_content}>
-                  <p className={s.info_content_label}>Location</p>
+                  <p className={s.info_content_label}>
+                    {' '}
+                    {t('location', { ns: HOME_NAMESPACE })}
+                  </p>
                   <p className={s.info_content_result}>
                     {projectData.location}
                   </p>
@@ -122,14 +138,18 @@ export const Project: FC = () => {
 
               {projectData.theme && (
                 <div className={s.info_content}>
-                  <p className={s.info_content_label}>Theme</p>
+                  <p className={s.info_content_label}>
+                    {t('theme', { ns: HOME_NAMESPACE })}
+                  </p>
                   <p className={s.info_content_result}>{projectData.theme}</p>
                 </div>
               )}
 
               {projectData.platform && (
                 <div className={s.info_content}>
-                  <p className={s.info_content_label}>Platform</p>
+                  <p className={s.info_content_label}>
+                    {t('platform', { ns: HOME_NAMESPACE })}
+                  </p>
                   <p className={s.info_content_result}>
                     {projectData.platform}
                   </p>
@@ -138,7 +158,10 @@ export const Project: FC = () => {
 
               {projectData.subscribers && (
                 <div className={s.info_content}>
-                  <p className={s.info_content_label}>Subscribers</p>
+                  <p className={s.info_content_label}>
+                    {' '}
+                    {t('subscribers', { ns: HOME_NAMESPACE })}
+                  </p>
                   <p className={s.info_content_result}>
                     {projectData.subscribers}
                   </p>
@@ -147,7 +170,10 @@ export const Project: FC = () => {
 
               {projectData.reward && (
                 <div className={s.info_content}>
-                  <p className={s.info_content_label}>Reward</p>
+                  <p className={s.info_content_label}>
+                    {' '}
+                    {t('reward', { ns: HOME_NAMESPACE })}
+                  </p>
                   <p className={s.info_content_result}>
                     {projectData.reward} USD
                   </p>
@@ -156,7 +182,9 @@ export const Project: FC = () => {
 
               {projectData.deadline && (
                 <div className={s.info_content}>
-                  <p className={s.info_content_label}>Deadline</p>
+                  <p className={s.info_content_label}>
+                    {t('deadline', { ns: HOME_NAMESPACE })}
+                  </p>
                   <p className={s.info_content_result}>
                     {dayjs(projectData.deadline).format('DD.MM.YYYY')}
                   </p>

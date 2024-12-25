@@ -1,4 +1,9 @@
 import { FC } from 'react'
+import {
+  platformOptions,
+  useOptionsInterest,
+  useOptionsLocation,
+} from '@/pages/Home/mock'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import { Button } from '@/shared/ui/Button/Button'
@@ -16,6 +21,10 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const { onClick } = props
 
   const { closeModal } = useModalQueue()
+
+  const optionsInterest = useOptionsInterest()
+
+  const optionsLocation = useOptionsLocation()
 
   return (
     <Modal
@@ -40,7 +49,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Telegram'}
                 onChange={() => {}}
-                options={['Telegram']}
+                options={platformOptions}
               />
             </div>
             <div className={s.line} />
@@ -58,7 +67,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Personal blog'}
                 onChange={() => {}}
-                options={['Personal blog']}
+                options={optionsInterest}
               />
             </div>
             <div className={s.line} />
@@ -67,7 +76,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Travel, Business'}
                 onChange={() => {}}
-                options={['Travel Business']}
+                options={optionsInterest}
               />
             </div>
             <div className={s.line} />
@@ -76,7 +85,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <SortType
                 activeOption={'Dubai'}
                 onChange={() => {}}
-                options={['Dubai']}
+                options={optionsLocation}
               />
             </div>
           </div>

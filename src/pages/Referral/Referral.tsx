@@ -1,7 +1,9 @@
 import { FC, useState } from 'react'
 import { initData, openPopup } from '@telegram-apps/sdk-react'
+import { useTranslation } from 'react-i18next'
 import { RefModal } from '@/features/Modals/RefModal/RefModal'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
@@ -12,13 +14,30 @@ import s from './Referral.module.scss'
 
 const types = ['Sort', 'type1', 'type2', 'type3']
 
+const options = types.map((type) => ({
+  label: type,
+  value: type,
+}))
+
 const BASE_APP_LINK = import.meta.env.VITE_TG_APP_LINK + '?startapp='
 
-const STATS_MOCK = [
-  { count: '5 users', desc: 'Invited by you' },
-  { count: '356 USDT', desc: 'Total earned' },
-  { count: '248 USDT', desc: 'Ready to get' },
-]
+const STATS_MOCK = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
+  return [
+    {
+      count: t('users', { ns: HOME_NAMESPACE }),
+      desc: t('stats_invited_by_you', { ns: HOME_NAMESPACE }),
+    },
+    {
+      count: '356 USDT',
+      desc: t('stats_total_earned', { ns: HOME_NAMESPACE }),
+    },
+    {
+      count: '248 USDT',
+      desc: t('stats_ready_to_get', { ns: HOME_NAMESPACE }),
+    },
+  ]
+}
 
 const REFERRALS_MOCK: Array<{
   img: string
@@ -60,6 +79,8 @@ const REFERRALS_MOCK: Array<{
 export const Referral: FC = () => {
   const [activeType, setActiveType] = useState(types[0])
 
+  const { t } = useTranslation([HOME_NAMESPACE])
+
   const clipboard = useClipboard()
 
   const encodedReferralString = btoa(String(initData.queryId))
@@ -79,33 +100,38 @@ export const Referral: FC = () => {
     )
   }
 
+  const statsData = STATS_MOCK()
+
   return (
     <div className={s.wrapper}>
       <BackButton />
       <div className={s.top_block}>
         <FaceBaseIcon />
-        <h1>Referral program</h1>
-        <span>Invite friends to earn 5% for each task completion</span>
+        <h1>{t('referral_program', { ns: HOME_NAMESPACE })}</h1>
+        <span>{t('referral_description', { ns: HOME_NAMESPACE })}</span>
       </div>
       <Container>
         <div className={s.stats_block}>
-          {STATS_MOCK.map(({ count, desc }, idx) => (
+          {statsData.map(({ count, desc }, idx) => (
             <div key={idx} className={s.stats_item}>
-              <span className={s.count}>{count}</span>
+              <span className={s.count}>5 {count}</span>
               <span className={s.desc}>{desc}</span>
             </div>
           ))}
         </div>
         <Button className={s.copy_btn} onClick={handleCopyClick}>
-          Copy link
+          {t('copy_link', { ns: HOME_NAMESPACE })}
         </Button>
         <div className={s.referrals_block}>
           <div className={s.title_block}>
-            <span className={s.title}>Referrals</span>
+            <span className={s.title}>
+              {' '}
+              {t('referrals', { ns: HOME_NAMESPACE })}
+            </span>
             <SortType
               activeOption={activeType}
               onChange={setActiveType}
-              options={types}
+              options={options}
             />
           </div>
           <div className={s.ref_items_wrapper}>

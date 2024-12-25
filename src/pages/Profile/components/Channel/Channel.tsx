@@ -1,113 +1,81 @@
+import { useTranslation } from 'react-i18next'
 import { FormSelect } from '@/features/FormSelect/FormSelect'
+import { useOptionsInterest, useOptionsLocation } from '@/pages/Home/mock'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { User } from '@/shared/ui/User/User'
 import s from './Channel.module.scss'
 
-const optionsType = [
-  {
-    label: 'Corporate blog',
-    value: 'Corporate blog',
-  },
-  {
-    label: 'Community',
-    value: 'Community',
-  },
-  {
-    label: 'Thematic blog',
-    value: 'Thematic blog',
-  },
-  {
-    label: 'Personal blog',
-    value: 'Personal blog',
-  },
-  {
-    label: 'Local blog',
-    value: 'Local blog',
-  },
-]
+export const OptionsType = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
 
-const optionsIntereset = [
-  { label: 'Автомобили', value: 'Автомобили' },
-  { label: 'Бизнес и маркетинг', value: 'Бизнес и маркетинг' },
-  { label: 'Дизайн', value: 'Дизайн' },
-  { label: 'Духовные практики', value: 'Духовные практики' },
-  { label: 'Животные', value: 'Животные' },
-  { label: 'Здоровье и медицина', value: 'Здоровье и медицина' },
-  { label: 'Игры', value: 'Игры' },
-  { label: 'Кафе и рестораны', value: 'Кафе и рестораны' },
-  { label: 'Красота и мода', value: 'Красота и мода' },
-  { label: 'Кулинария', value: 'Кулинария' },
-  { label: 'Мотивация и саморазвитие', value: 'Мотивация и саморазвитие' },
-  { label: 'Наука и технологии', value: 'Наука и технологии' },
-  { label: 'Недвижимость', value: 'Недвижимость' },
-  { label: 'Образование', value: 'Образование' },
-  { label: 'Путешествия', value: 'Путешествия' },
-  { label: 'Психология', value: 'Психология' },
-  { label: 'Работа и вакансии', value: 'Работа и вакансии' },
-  { label: 'Рукоделие', value: 'Рукоделие' },
-  { label: 'Скидки и акции', value: 'Скидки и акции' },
-  { label: 'Семья и дети', value: 'Семья и дети' },
-  { label: 'Спорт', value: 'Спорт' },
-  { label: 'Строительство и ремонт', value: 'Строительство и ремонт' },
-  { label: 'Иностранные языки', value: 'Иностранные языки' },
-  { label: 'Творчество', value: 'Творчество' },
-  { label: 'Фитнес', value: 'Фитнес' },
-  { label: 'Финансы и инвестиции', value: 'Финансы и инвестиции' },
-  { label: 'Юриспруденция', value: 'Юриспруденция' },
-  { label: 'IT', value: 'IT' },
-  { label: '18+', value: '18+' },
-]
-
-const optionsLocation = [
-  {
-    label: 'Dubai',
-    value: 'Dubai',
-  },
-  {
-    label: 'Moscow',
-    value: 'Moscow',
-  },
-  {
-    label: 'Sanktt-Peterburg',
-    value: 'Sankt-Peterburg',
-  },
-]
+  return [
+    {
+      label: t('corporate_blog'),
+      value: 'Corporate blog',
+    },
+    {
+      label: t('community'),
+      value: 'Community',
+    },
+    {
+      label: t('thematic_blog'),
+      value: 'Thematic blog',
+    },
+    {
+      label: t('personal_blog'),
+      value: 'Personal blog',
+    },
+    {
+      label: t('local_blog'),
+      value: 'Local blog',
+    },
+  ]
+}
 
 export const Channel = () => {
+  const { t } = useTranslation([HOME_NAMESPACE])
+
+  const optionsInterest = useOptionsInterest()
+
+  const optionsLocation = useOptionsLocation()
+
   return (
     <div className={s.wrapper}>
       <div className={s.info_wrapper}>
         <User />
         <div className={s.card}>
           <FormSelect
-            label="Type"
+            label={t('type', { ns: HOME_NAMESPACE })}
             name="type_project"
             onChange={() => {}}
-            options={optionsType}
-            placeholder="Personal blog"
+            options={OptionsType()}
+            placeholder={t('personal_blog', { ns: HOME_NAMESPACE })}
           />
         </div>
         <div className={s.card}>
           <FormSelect
-            label="Intereset"
+            label={t('intereset', { ns: HOME_NAMESPACE })}
             name="Intereset"
             onChange={() => {}}
-            options={optionsIntereset}
-            placeholder="Travel, Business"
+            options={optionsInterest}
+            placeholder={t('travel', { ns: HOME_NAMESPACE })}
           />
         </div>
         <div className={s.card}>
           <FormSelect
-            label="Location"
+            label={t('location', { ns: HOME_NAMESPACE })}
             name="location"
             onChange={() => {}}
             options={optionsLocation}
-            placeholder="Dubai"
+            placeholder={t('dubai', { ns: HOME_NAMESPACE })}
           />
         </div>
       </div>
       <div className={s.btn_wrapper}>
-        <p className={s.update}>Update</p>
-        <p className={s.disconnect}>Disconnect</p>
+        <p className={s.update}>{t('update', { ns: HOME_NAMESPACE })}</p>
+        <p className={s.disconnect}>
+          {t('disconnect', { ns: HOME_NAMESPACE })}
+        </p>
       </div>
     </div>
   )
