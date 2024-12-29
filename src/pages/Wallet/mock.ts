@@ -76,3 +76,8 @@ export const TRANSATIONS_MOCK = () => {
     },
   ]
 }
+
+export const TABS_MOCK = [
+  { id: '1', name: 'Crypto wallet' },
+  { id: '2', name: 'Bank account' },
+]

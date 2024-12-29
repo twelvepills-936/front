@@ -6,14 +6,12 @@
   display: flex;
   position: relative;
   flex-direction: column;
-  border-bottom: 1px solid $HINT-COLOR;
   overflow: hidden;
 }
 
 .info {
   display: flex;
   justify-content: space-between;
-  width: 100%;
   padding: 11px 0px;
   align-items: center;
 
@@ -27,7 +25,6 @@
   .info_right {
     text-align: end;
     color: $LINK_COLOR;
-    padding-right: 16px;
   }
 }
 

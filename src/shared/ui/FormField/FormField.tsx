@@ -4,7 +4,7 @@ import s from './FormField.module.scss'
 type FormFieldProps = {
   name?: string
   label?: string
-  action: ReactElement
+  action?: ReactElement
   className?: string
 }
 

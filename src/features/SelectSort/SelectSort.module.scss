@@ -1,0 +1,36 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: space-between;
+  .select {
+    display: flex;
+    border: none;
+    background: none;
+    color: $LINK_COLOR;
+    appearance: none;
+    font-size: 17px;
+    font-family: SfPro;
+    font-style: normal;
+    font-weight: 200;
+    cursor: pointer;
+    text-align: start;
+    direction: rtl;
+
+    .select option {
+      direction: ltr;
+      text-align: left;
+    }
+    &.active {
+      color: blue;
+    }
+
+    .select_arrows_icon {
+      path {
+        fill: blue;
+      }
+    }
+  }
+}

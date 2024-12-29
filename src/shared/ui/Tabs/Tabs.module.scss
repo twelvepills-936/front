@@ -1,0 +1,20 @@
+@import '@scss/variables';
+
+.tabs_wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 9px;
+  padding: 9px 1px;
+  background-color: $BG_SECONDARY_COLOR;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  width: 100%;
+  z-index: 50;
+  position: relative;
+}
+
+.tabs_wrapper[data-isOn='true'] {
+  justify-content: flex-end;
+}

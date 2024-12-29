@@ -38,42 +38,85 @@
   background-color: $BG_SECONDARY_COLOR;
 }
 
-.connect {
+.balance {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #2d2d2dcc;
-  padding: 9px 13px;
   border-radius: 16px;
   color: $WHITE_COLOR;
+  width: 100%;
+  gap: 8px;
 
   &_info {
+    background-color: $BG_COLOR;
+    width: 100%;
     display: flex;
-    gap: 12px;
-
-    &_wallet {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      &_title {
-        font-size: 14px;
-      }
-
-      &_subtitle {
-        font-size: 14px;
-        font-weight: lighter;
-      }
-    }
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 0;
+    border-radius: 12px;
+    gap: 2px;
   }
 
-  &_btn {
-    font-size: 17px;
-    font-weight: 200;
-    cursor: pointer;
-    color: $LINK_COLOR;
+  &_count {
+    font-family: SfPro;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+
+  &_description {
+    font-family: SfPro;
+    font-size: 11px;
+    font-weight: 310;
+    line-height: 13px;
   }
 }
 
+.wallet {
+  margin-top: 12px;
+  border-radius: 12px;
+  background-color: $BG_COLOR;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 15px;
+  gap: 16px;
+
+  &_header {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  &_form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &_title {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    color: $HINT_COLOR;
+    text-transform: uppercase;
+  }
+}
+.input {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 12px;
+  width: 100%;
+  font-family: SfPro;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: $TEXT_COLOR;
+  background-color: $BG_SECONDARY_COLOR;
+  outline: none;
+  appearance: none;
+  box-shadow: none;
+}
 .transaction {
   display: flex;
   flex-direction: column;
