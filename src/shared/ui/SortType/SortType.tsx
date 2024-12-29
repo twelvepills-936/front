@@ -40,8 +40,8 @@ export const SortType: FC<SortTypeProps> = ({
           {options.map((option) => (
             <div
               key={option.value} // Используем value как key
-              className={`${s.option} ${activeOption === option.value ? s.active : ''}`} // Сравниваем value
-              onClick={() => handleSelect(option.value)} // Передаем только value
+              className={`${s.option} ${activeOption === option.value ? s.active : ''}`}
+              onClick={() => handleSelect(option.value)}
             >
               {option.label} {/* Отображаем label */}
             </div>
