@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FormSelect } from '@/features/FormSelect/FormSelect'
 import { useOptionsInterest, useOptionsLocation } from '@/pages/Home/mock'
@@ -39,7 +39,13 @@ type ChannelBlockProps = IChannel & {
 }
 
 export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
-  const { name, url, type, onDelete } = props
+  const { name, url, type, location, onDelete, interests } = props
+
+  const [selectedType, setSelectedType] = useState<string>(type)
+  const [selectedLocation, setSelectedLocation] = useState<string>(location)
+  const [selectedInterest, setSelectedInterest] = useState<string>(
+    interests[0] || ''
+  )
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
@@ -55,28 +61,30 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
           <FormSelect
             label={t('type', { ns: HOME_NAMESPACE })}
             name="type_project"
-            onChange={() => {}}
+            onChange={(option) => setSelectedType(option)}
             options={OptionsType()}
             placeholder={t('personal_blog', { ns: HOME_NAMESPACE })}
-            value={type}
+            value={selectedType}
           />
         </div>
         <div className={s.card}>
           <FormSelect
             label={t('intereset', { ns: HOME_NAMESPACE })}
             name="Intereset"
-            onChange={() => {}}
+            onChange={(option) => setSelectedInterest(option)}
             options={optionsInterest}
             placeholder={t('travel', { ns: HOME_NAMESPACE })}
+            value={selectedInterest}
           />
         </div>
         <div className={s.card}>
           <FormSelect
             label={t('location', { ns: HOME_NAMESPACE })}
             name="location"
-            onChange={() => {}}
+            onChange={(option) => setSelectedLocation(option)}
             options={optionsLocation}
             placeholder={t('dubai', { ns: HOME_NAMESPACE })}
+            value={selectedLocation}
           />
         </div>
       </div>

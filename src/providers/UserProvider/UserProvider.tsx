@@ -1,14 +1,20 @@
-import { FC, PropsWithChildren } from 'react'
+import { createContext, FC, PropsWithChildren, useContext } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { initData as initDataSignal, useSignal } from '@telegram-apps/sdk-react'
 import { checkUserRegistration, getUser } from '@/shared/api'
+import { IUser } from '@/shared/api/types'
+
+type UserContextType = {
+  user: IUser | null
+  refetchUserInfo: () => void
+}
+
+const UserContext = createContext<UserContextType>({
+  user: null,
+  refetchUserInfo: () => {},
+})
 
 export const UserProvider: FC<PropsWithChildren> = (props) => {
   const { children } = props
-
-  const userData = useSignal(initDataSignal.user)
-
-  console.log(userData)
 
   useQuery({
     queryKey: ['registration'],
@@ -16,11 +22,21 @@ export const UserProvider: FC<PropsWithChildren> = (props) => {
     enabled: !localStorage.getItem('isRegistered'),
   })
 
-  useQuery({
+  const { data: userData, refetch: refetchUserInfo } = useQuery({
     queryKey: ['userInfo'],
     queryFn: getUser,
-    staleTime: 3000,
   })
 
-  return children
+  return (
+    <UserContext.Provider
+      value={{
+        user: userData || null,
+        refetchUserInfo,
+      }}
+    >
+      {children}
+    </UserContext.Provider>
+  )
 }
+
+export const useUserContext = () => useContext(UserContext)

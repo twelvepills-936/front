@@ -52,6 +52,6 @@ export interface IUser {
   channels: IChannel[]
   telegramInitData: string
   username: string
-  referrals: any[]
+  referrals: IUser[]
   __v: number
 }

@@ -1,12 +1,13 @@
 import { useCallback, useMemo } from 'react'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
   ADD_CHANNEL_MODAL,
   AddChannelModal,
 } from '@/features/Modals/ConnectModal/AddChannelModal'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
-import { deleteChannel, getUser } from '@/shared/api'
+import { useUserContext } from '@/providers/UserProvider/UserProvider'
+import { deleteChannel } from '@/shared/api'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
@@ -18,10 +19,7 @@ export const Profile = () => {
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
-  const { data: userInfo, refetch: refetchUserInfo } = useQuery({
-    queryKey: ['userInfo'],
-    queryFn: getUser,
-  })
+  const { user: userInfo, refetchUserInfo } = useUserContext()
 
   const { mutate: deleteChannelMutate } = useMutation({
     mutationKey: ['deleteChannel'],

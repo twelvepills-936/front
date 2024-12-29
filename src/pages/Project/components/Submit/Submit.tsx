@@ -1,9 +1,8 @@
 import { FC, useEffect, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import classNames from 'classnames'
 // import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useTranslation } from 'react-i18next'
-import { getUser } from '@/shared/api'
+import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { IChannel } from '@/shared/api/types'
 import Cancel from '@/shared/assets/icons/cancel.svg'
 // import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
@@ -41,10 +40,7 @@ export const Submit: FC<SubmitProps> = () => {
 
   // const { closeModal } = useModalQueue()
 
-  const { data: userInfo } = useQuery({
-    queryKey: ['userInfo'],
-    queryFn: getUser,
-  })
+  const { user: userInfo } = useUserContext()
 
   const handleNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
   const handlePreviousStep = () =>

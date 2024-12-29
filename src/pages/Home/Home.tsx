@@ -4,7 +4,8 @@ import { initData, useSignal } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { getProjects, getUser } from '@/shared/api'
+import { useUserContext } from '@/providers/UserProvider/UserProvider'
+import { getProjects } from '@/shared/api'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
@@ -53,10 +54,7 @@ export const Home: FC = () => {
     queryFn: getProjects,
   })
 
-  const { data: userInfo } = useQuery({
-    queryKey: ['userInfo'],
-    queryFn: getUser,
-  })
+  const { user: userInfo } = useUserContext()
 
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
     setActiveStatusTab(tab)
@@ -156,7 +154,8 @@ export const Home: FC = () => {
                 onClick={() => navigte(AppRoutes.Referral)}
               >
                 <span className={s.invite_block_text}>
-                  {13} {t('referrals', { ns: HOME_NAMESPACE })}
+                  {userInfo?.referrals.length || 0}{' '}
+                  {t('referrals', { ns: HOME_NAMESPACE })}
                 </span>
                 <span>{t('invite_friends', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>

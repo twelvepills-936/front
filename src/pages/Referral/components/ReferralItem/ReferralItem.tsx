@@ -4,7 +4,7 @@ import s from './ReferralItem.module.scss'
 
 type ReferralItemProps = {
   username: string
-  img?: string
+  avatar?: string
   amount: number
   date: string
   status: 'Received' | 'Failed' | 'Waiting'
@@ -12,7 +12,7 @@ type ReferralItemProps = {
 }
 
 export const ReferralItem: FC<ReferralItemProps> = (props) => {
-  const { username, amount, date, status, className } = props
+  const { username, amount, date, status, className, avatar } = props
 
   const renderStatus = useCallback(() => {
     switch (status) {
@@ -46,7 +46,15 @@ export const ReferralItem: FC<ReferralItemProps> = (props) => {
     <div className={`${s.referralItem} ${className}`}>
       <div className={s.info_block}>
         <div className={s.avatar}>
-          <FaceBaseIcon />
+          {avatar ? (
+            <img
+              alt="referral avatar"
+              className={s.avatar_image}
+              src={avatar}
+            />
+          ) : (
+            <FaceBaseIcon />
+          )}
         </div>
 
         <div className={s.info}>
