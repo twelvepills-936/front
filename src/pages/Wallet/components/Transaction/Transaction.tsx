@@ -1,36 +1,34 @@
 import { FC } from 'react'
 import classNames from 'classnames'
-import { useTranslation } from 'react-i18next'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
-import { ITransaction } from '@/shared/models/Transaction'
+import dayjs from 'dayjs'
+// import { useTranslation } from 'react-i18next'
+import { ITransaction } from '@/shared/api/types'
+// import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { capitalize } from '@/shared/utils/capitalize'
 import s from './Transaction.module.scss'
 
-type TransactionProps = {
-  transactionData: ITransaction
-}
+export const Transaction: FC<ITransaction> = (props) => {
+  const { type, status, date, amount } = props
 
-export const Transaction: FC<TransactionProps> = (props) => {
-  const { transactionData } = props
-
-  const { t } = useTranslation([HOME_NAMESPACE])
-
-  const { id, user_name, status, date, money } = transactionData
+  // const { t } = useTranslation([HOME_NAMESPACE])
 
   return (
-    <div key={id} className={s.transaction_item}>
+    <div className={s.transaction_item}>
       <div className={s.transaction_item_info}>
-        <p className={s.transaction_item_info_name}>{user_name}</p>
-        <p className={s.transaction_item_info_date}>{date}</p>
+        <p className={s.transaction_item_info_name}>{capitalize(type)}</p>
+        <p className={s.transaction_item_info_date}>
+          {dayjs(date).format('DD/MM/YYYY')}
+        </p>
       </div>
       <div
         className={classNames(s.transaction_item_status, {
-          [s.recieved]: status === t('status_received', { ns: HOME_NAMESPACE }),
-          [s.failed]: status === t('status_failed', { ns: HOME_NAMESPACE }),
-          [s.waiting]: status === t('status_waiting', { ns: HOME_NAMESPACE }),
+          [s.recieved]: status === 'approved' || status === 'completed',
+          [s.failed]: status === 'rejected',
+          [s.waiting]: status === 'pending',
         })}
       >
-        <p className={s.transaction_item_status_money}>{money} USDT</p>
-        <p className={s.transaction_item_status_info}>{status}</p>
+        <p className={s.transaction_item_status_money}>{amount} USDT</p>
+        <p className={s.transaction_item_status_info}>{capitalize(status)}</p>
       </div>
     </div>
   )

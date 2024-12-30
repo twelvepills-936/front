@@ -8,11 +8,13 @@ import s from './WithdrawModal.module.scss'
 export const WITHDRAW_MODAL = 'WITHDRAW_MODAL'
 
 interface WithdrawModalProps {
-  onClick?: () => void
+  onClick: () => void
+  details: string
+  amount: number
 }
 
 export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
-  const { onClick } = props
+  const { onClick, details, amount } = props
 
   const { closeModal } = useModalQueue()
 
@@ -26,16 +28,13 @@ export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
       <div className={s.wrapper}>
         <div className={s.content}>
           <p className={s.title}>Receive your rewards </p>
-          <span className={s.sub_title}>on USDT TON address</span>
-          <span className={s.adress}>
-            UQCOyRg7Q_xqXyZDnbT-uN-It7rYDuuzIL21aD75...
-          </span>
-          <Button>Receive 248 USDT</Button>
+          <span className={s.sub_title}>on USDT TRC-20 address</span>
+          <span className={s.adress}>{details}</span>
+          <Button onClick={onClick}>Receive {amount} USDT</Button>
         </div>
         <div
           className={s.close_btn}
           onClick={() => {
-            onClick?.()
             closeModal(WITHDRAW_MODAL)
           }}
         >

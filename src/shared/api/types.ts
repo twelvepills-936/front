@@ -45,7 +45,6 @@ export interface IUser {
   _id: string
   name: string
   telegram_id: string
-  email: string
   avatar: string
   location: string
   role: string
@@ -54,4 +53,36 @@ export interface IUser {
   username: string
   referrals: IUser[]
   __v: number
+}
+
+export interface ITransaction {
+  date: Date
+  type: 'withdrawal' | 'referral' | 'deposit' | 'receive'
+  amount: number
+  status: 'pending' | 'approved' | 'rejected' | 'completed'
+  description?: string
+  _id: string
+}
+
+export interface IWithdrawMethod {
+  type: 'crypto_wallet' | 'bank_account'
+  details: string
+}
+
+export interface IWallet {
+  _id: string
+  user: {
+    _id: string
+    name: string
+  }
+  balance: number
+  transactions: ITransaction[]
+  withdrawMethods: IWithdrawMethod[]
+}
+
+export type WithdrawParams = {
+  userId: string
+  amount: number
+  method_type: 'crypto_wallet' | 'bank_account'
+  details: string
 }

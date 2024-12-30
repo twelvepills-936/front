@@ -3,4 +3,5 @@ export enum ApiRoutes {
   CheckUserRegistration = '/general/checkUserRegistration',
   GetUserInfo = '/general/user',
   Channels = '/channels',
+  Wallet = '/wallet/',
 }

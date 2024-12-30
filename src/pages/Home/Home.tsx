@@ -54,7 +54,7 @@ export const Home: FC = () => {
     queryFn: getProjects,
   })
 
-  const { user: userInfo } = useUserContext()
+  const { user: userInfo, wallet } = useUserContext()
 
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
     setActiveStatusTab(tab)
@@ -135,7 +135,7 @@ export const Home: FC = () => {
                   </span>
                 </span>
                 <span className={s.channel_count}>
-                  {userInfo?.channels.length}{' '}
+                  {userInfo?.channels.length || 0}{' '}
                   {t('channels', { ns: HOME_NAMESPACE })}
                 </span>
               </div>
@@ -166,7 +166,9 @@ export const Home: FC = () => {
                 className={s.money}
                 onClick={() => navigte(AppRoutes.Wallet)}
               >
-                <span className={s.usdt_count}>104 USDT</span>
+                <span className={s.usdt_count}>
+                  {wallet?.balance || 0} USDT
+                </span>
                 <span>{t('earn_money', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>
                   <UpArrow />
