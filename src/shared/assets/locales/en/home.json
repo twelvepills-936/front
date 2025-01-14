@@ -97,9 +97,14 @@
   "reward": "Reward",
   "deadline": "Deadline",
   "submit_response": "Submit a response",
-  "select_channel": "Select your channel to receive personal ERID",
+  "select_channel": "Select your channel",
+  "select_attachments": "Select attachments",
   "send_response": "Send response",
-  "waiting_result": "Waiting result of response",
+  "pase": "Pase",
+  "submit_publication": "Submit publication",
+  "waiting_result": "Waiting...",
+  "сomplete_publication": "Complete publication",
+  "insert_erid": "Insert Erid to your publication and complete the publication.",
   "check_channel": "We’ll check your channel and create ERID",
   "declined_submission": "Your submission is declined",
   "declined_reason": "And here’s the reason",
@@ -110,7 +115,7 @@
   "received": "Received",
   "try_again": "Try again",
   "cancel": "Cancel",
-  "response": "Response",
-  "proposal": "Proposal",
-  "result": "Result"
+  "response": "1. Response",
+  "proposal": "2. Publication",
+  "result": "3. Confirmation"
 }

@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react'
+import { FC, useEffect, useRef, useState } from 'react'
 import UpDownArrow from '@/shared/assets/icons/up_down_arrow.svg'
 import s from './SortType.module.scss'
 
@@ -6,6 +6,8 @@ type SortTypeProps = {
   options: Array<{ label: string; value: string }>
   activeOption?: string
   onChange: (option: string) => void
+  isOpen: boolean
+  onToggle: () => void
   className?: string
 }
 
@@ -13,22 +15,36 @@ export const SortType: FC<SortTypeProps> = ({
   options,
   activeOption,
   onChange,
+  isOpen,
+  onToggle,
   className,
 }) => {
-  const [isOpen, setIsOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+  const [dropdownStyle, setDropdownStyle] = useState<{ left?: string }>({})
 
-  const handleToggle = useCallback(() => {
-    setIsOpen(!isOpen)
+  useEffect(() => {
+    if (isOpen && dropdownRef.current) {
+      const dropdownWidth = dropdownRef.current.offsetWidth
+      const dropdownLeft = dropdownRef.current.getBoundingClientRect().left
+
+      const windowWidth = window.innerWidth
+
+      if (dropdownLeft + dropdownWidth > windowWidth) {
+        setDropdownStyle({ left: `-${dropdownWidth - 10}px` })
+      } else {
+        setDropdownStyle({ left: '100' })
+      }
+    }
   }, [isOpen])
 
   const handleSelect = (optionValue: string) => {
-    onChange(optionValue) // Передаем только значение (value)
-    setIsOpen(false)
+    onChange(optionValue)
+    onToggle()
   }
 
   return (
     <div className={`${s.sortTypeWrapper} ${className}`}>
-      <div className={s.sortTypeHeader} onClick={handleToggle}>
+      <div className={s.sortTypeHeader} onClick={onToggle}>
         <span className={s.sortText}>{activeOption}</span>
         <span className={s.arrowIcon}>
           <UpDownArrow />
@@ -36,14 +52,14 @@ export const SortType: FC<SortTypeProps> = ({
       </div>
 
       {isOpen && (
-        <div className={s.dropdown}>
+        <div ref={dropdownRef} className={s.dropdown} style={dropdownStyle}>
           {options.map((option) => (
             <div
-              key={option.value} // Используем value как key
+              key={option.value}
               className={`${s.option} ${activeOption === option.value ? s.active : ''}`}
               onClick={() => handleSelect(option.value)}
             >
-              {option.label} {/* Отображаем label */}
+              {option.label}
             </div>
           ))}
         </div>

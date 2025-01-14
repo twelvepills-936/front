@@ -47,6 +47,8 @@ export const Home: FC = () => {
 
   const [selectedSort, setSelectedSort] = useState<string | null>(null)
 
+  const [openSortType, setOpenSortType] = useState<string | null>(null)
+
   const initDataState = useSignal(initData.state)
 
   const { data: projects } = useQuery({
@@ -87,6 +89,10 @@ export const Home: FC = () => {
   const resetSort = () => setSelectedSort(null)
 
   const storiesData = STORIES_MOCK()
+
+  const handleToggle = (sortType: string) => {
+    setOpenSortType(openSortType === sortType ? null : sortType)
+  }
 
   return (
     <div className={s.wrapper}>
@@ -230,7 +236,12 @@ export const Home: FC = () => {
                       activeOption={
                         selectedTheme || t('theme', { ns: HOME_NAMESPACE })
                       }
-                      onChange={(value) => setSelectedTheme(value)}
+                      isOpen={openSortType === 'theme'}
+                      onChange={(value) => {
+                        setSelectedTheme(value)
+                        setOpenSortType(null)
+                      }}
+                      onToggle={() => handleToggle('theme')}
                       options={optionsInterest}
                     />
                     <SortType
@@ -238,7 +249,12 @@ export const Home: FC = () => {
                         selectedLocation ||
                         t('location', { ns: HOME_NAMESPACE })
                       }
-                      onChange={(value) => setSelectedLocation(value)}
+                      isOpen={openSortType === 'location'}
+                      onChange={(value) => {
+                        setSelectedLocation(value)
+                        setOpenSortType(null)
+                      }}
+                      onToggle={() => handleToggle('location')}
                       options={optionsLocation}
                     />
                     <SortType
@@ -246,7 +262,12 @@ export const Home: FC = () => {
                         selectedPlatform ||
                         t('platform', { ns: HOME_NAMESPACE })
                       }
-                      onChange={(value) => setSelectedPlatform(value)}
+                      isOpen={openSortType === 'platform'}
+                      onChange={(value) => {
+                        setSelectedPlatform(value)
+                        setOpenSortType(null)
+                      }}
+                      onToggle={() => handleToggle('platform')}
                       options={platformOptions}
                     />
                   </div>
@@ -254,7 +275,12 @@ export const Home: FC = () => {
                     activeOption={
                       selectedSort || t('sort', { ns: HOME_NAMESPACE })
                     }
-                    onChange={(value) => setSelectedSort(value)}
+                    isOpen={openSortType === 'sort'}
+                    onChange={(value) => {
+                      setSelectedSort(value)
+                      setOpenSortType(null)
+                    }}
+                    onToggle={() => handleToggle('sort')}
                     options={sortOption}
                   />
                 </div>

@@ -1,9 +1,9 @@
 import { FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FormSelect } from '@/features/FormSelect/FormSelect'
 import { useOptionsInterest, useOptionsLocation } from '@/pages/Home/mock'
 import { IChannel } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { SortType } from '@/shared/ui/SortType/SortType'
 import { User } from '@/shared/ui/User/User'
 import s from './ChannelBlock.module.scss'
 
@@ -49,42 +49,61 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
+  const [openSortType, setOpenSortType] = useState<string | null>(null)
+
   const optionsInterest = useOptionsInterest()
 
   const optionsLocation = useOptionsLocation()
+
+  const handleToggle = (sortType: string) => {
+    setOpenSortType(openSortType === sortType ? null : sortType)
+  }
 
   return (
     <div className={s.wrapper}>
       <div className={s.info_wrapper}>
         <User link={url} name={name} />
         <div className={s.card}>
-          <FormSelect
-            label={t('type', { ns: HOME_NAMESPACE })}
-            name="type_project"
-            onChange={(option) => setSelectedType(option)}
+          <p>{t('type', { ns: HOME_NAMESPACE })}</p>
+          <SortType
+            activeOption={selectedType || t('type', { ns: HOME_NAMESPACE })}
+            isOpen={openSortType === 'type'}
+            onChange={(value) => {
+              setSelectedType(value)
+              setOpenSortType(null)
+            }}
+            onToggle={() => handleToggle('type')}
             options={OptionsType()}
-            placeholder={t('personal_blog', { ns: HOME_NAMESPACE })}
-            value={selectedType}
           />
         </div>
         <div className={s.card}>
-          <FormSelect
-            label={t('intereset', { ns: HOME_NAMESPACE })}
-            name="Intereset"
-            onChange={(option) => setSelectedInterest(option)}
+          <p>{t('theme', { ns: HOME_NAMESPACE })}</p>
+          <SortType
+            activeOption={
+              selectedInterest || t('theme', { ns: HOME_NAMESPACE })
+            }
+            isOpen={openSortType === 'theme'}
+            onChange={(value) => {
+              setSelectedInterest(value)
+              setOpenSortType(null)
+            }}
+            onToggle={() => handleToggle('theme')}
             options={optionsInterest}
-            placeholder={t('travel', { ns: HOME_NAMESPACE })}
-            value={selectedInterest}
           />
         </div>
         <div className={s.card}>
-          <FormSelect
-            label={t('location', { ns: HOME_NAMESPACE })}
-            name="location"
-            onChange={(option) => setSelectedLocation(option)}
+          <p>{t('location', { ns: HOME_NAMESPACE })}</p>
+          <SortType
+            activeOption={
+              selectedLocation || t('location', { ns: HOME_NAMESPACE })
+            }
+            isOpen={openSortType === 'location'}
+            onChange={(value) => {
+              setSelectedLocation(value)
+              setOpenSortType(null)
+            }}
+            onToggle={() => handleToggle('location')}
             options={optionsLocation}
-            placeholder={t('dubai', { ns: HOME_NAMESPACE })}
-            value={selectedLocation}
           />
         </div>
       </div>

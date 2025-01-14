@@ -30,28 +30,43 @@ interface SubmitProps {
 }
 
 export const Submit: FC<SubmitProps> = () => {
-  // const { onClick } = props
-
   const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const [step, setStep] = useState(1)
 
-  // const { closeModal } = useModalQueue()
-
   const { user: userInfo } = useUserContext()
 
-  const handleNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
-  const handlePreviousStep = () =>
-    setStep((prevStep) => Math.max(prevStep - 1, 1))
+  const handleNextStep = () => {
+    if (step === 1) {
+      setStep(2)
+    } else if (step === 2) {
+      setStep(3)
+    } else if (step === 3) {
+      setStep(4)
+    } else if (step === 4) {
+      setStep(5)
+    }
+  }
+
+  const handlePreviousStep = () => {
+    if (step === 2) {
+      setStep(1)
+    } else if (step === 3) {
+      setStep(2)
+    } else if (step === 4) {
+      setStep(3)
+    } else if (step === 5) {
+      setStep(4)
+    }
+  }
 
   useEffect(() => {
     if (step === 2) {
       const timer = setTimeout(() => {
         setStep(3)
       }, 3000)
-
       return () => clearTimeout(timer)
     }
   }, [step])
@@ -61,11 +76,8 @@ export const Submit: FC<SubmitProps> = () => {
       case 1:
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>
-              {t('submit_response', { ns: HOME_NAMESPACE })}
-            </h2>
-            <p className={s.sub_title}>
-              {t('select_channel', { ns: HOME_NAMESPACE })}
+            <p className={s.first_text}>
+              1.1 {t('select_channel', { ns: HOME_NAMESPACE })}
             </p>
             <div className={s.projects}>
               {userInfo?.channels.map((channel, idx) => (
@@ -87,6 +99,14 @@ export const Submit: FC<SubmitProps> = () => {
                 <p className={s.sub_title}>Create your first channel!</p>
               )}
             </div>
+            <div className={s.attachments_block}>
+              <p className={s.first_text}>
+                1.2 {t('select_attachments', { ns: HOME_NAMESPACE })}
+              </p>
+              <p className={s.attachments}>
+                {t('select_attachments', { ns: HOME_NAMESPACE })}
+              </p>
+            </div>
             {userInfo && userInfo?.channels.length > 0 && (
               <div className={s.btn_block}>
                 <Button className={s.send_btn} onClick={handleNextStep}>
@@ -100,12 +120,11 @@ export const Submit: FC<SubmitProps> = () => {
         return (
           <div className={s.step_content}>
             <h2 className={s.title}>
-              {t('waiting_result', { ns: HOME_NAMESPACE })}...
+              {t('waiting_result', { ns: HOME_NAMESPACE })}
             </h2>
             <p className={s.sub_title}>
               {t('check_channel', { ns: HOME_NAMESPACE })}
             </p>
-
             <Loader />
             <div className={s.btn_block}>
               <Button className={s.cancel_btn} onClick={handlePreviousStep}>
@@ -118,11 +137,31 @@ export const Submit: FC<SubmitProps> = () => {
         return (
           <div className={s.step_content}>
             <h2 className={s.title}>
-              {' '}
+              2. {t('сomplete_publication', { ns: HOME_NAMESPACE })}
+            </h2>
+            <p className={s.sub_title}>
+              {t('insert_erid', { ns: HOME_NAMESPACE })}
+            </p>
+            <div className={s.erid}>
+              <div className={s.erid_copy}>fasfasfasf</div>
+              <div className={s.erid_btn}>
+                {t('pase', { ns: HOME_NAMESPACE })} ERID
+              </div>
+            </div>
+            <div className={s.btn_block}>
+              <Button className={s.submit_btn} onClick={handleNextStep}>
+                {t('submit_publication', { ns: HOME_NAMESPACE })}
+              </Button>
+            </div>
+          </div>
+        )
+      case 4:
+        return (
+          <div className={s.step_content}>
+            <h2 className={s.title}>
               {t('declined_submission', { ns: HOME_NAMESPACE })}
             </h2>
             <p className={s.sub_title}>
-              {' '}
               {t('declined_reason', { ns: HOME_NAMESPACE })}
             </p>
             <div className={s.errors}>
@@ -132,7 +171,7 @@ export const Submit: FC<SubmitProps> = () => {
               </span>
               <div className={s.errors_line}></div>
               <span className={s.error}>
-                <Cancel />
+                <Cancel />{' '}
                 {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
               </span>
             </div>
@@ -143,7 +182,7 @@ export const Submit: FC<SubmitProps> = () => {
             </div>
           </div>
         )
-      case 4:
+      case 5:
         return (
           <div className={s.step_content}>
             <h2 className={s.title}>
@@ -180,26 +219,13 @@ export const Submit: FC<SubmitProps> = () => {
     <div
       className={classNames(
         s.modal,
-        { [s.mini]: step === 4 },
-        { [s.two_step]: step === 2 }
+        { [s.mini]: step === 5 },
+        { [s.two_step]: step === 3 }
       )}
     >
       <div className={s.wrapper}>
         <StepTabs currentStep={step} setCurrentStep={setStep} steps={Step()} />
-        <div className={s.content}>
-          {renderStepContent()}
-
-          {/* <Button
-            className={s.button}
-            onClick={() => {
-              onClick?.()
-              closeModal(SUBMIT_MODAL)
-            }}
-          >
-            <RefLinkIcon />
-            Proposal
-          </Button> */}
-        </div>
+        <div className={s.content}>{renderStepContent()}</div>
       </div>
     </div>
   )

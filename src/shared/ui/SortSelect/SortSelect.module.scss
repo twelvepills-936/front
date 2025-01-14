@@ -1,0 +1,33 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  gap: 5px;
+  width: fit-content;
+  align-items: center;
+
+  .select {
+    display: flex;
+    border: none;
+    background: none;
+    color: $LINK_COLOR;
+    appearance: none;
+    font-size: 17px;
+    font-family: SfPro;
+    font-style: normal;
+    font-weight: 200;
+    cursor: pointer;
+    outline: none;
+    min-width: 40px;
+
+    &.active {
+      color: blue;
+    }
+  }
+  .select_arrows_icon {
+    path {
+      fill: $LINK_COLOR;
+    }
+    margin-bottom: -3px;
+  }
+}

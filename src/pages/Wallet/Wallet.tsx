@@ -30,6 +30,11 @@ export const Wallet = () => {
   const { openModal, modalsQueue, closeModal } = useModalQueue()
 
   const [address, setAddress] = useState('')
+  const [withdrawInfo, setWithdrawInfo] = useState({
+    inn: '',
+    bank: '',
+    accountNumber: '',
+  })
 
   const { user, wallet, refetchWalletInfo } = useUserContext()
 
@@ -40,9 +45,7 @@ export const Wallet = () => {
       alert(
         'Your withdrawal request has been successfully accepted. the average time to receive funds is from 1 to 24 hours.'
       )
-
       refetchWalletInfo()
-
       closeModal(WITHDRAW_MODAL)
     },
   })
@@ -51,7 +54,13 @@ export const Wallet = () => {
     setAddress(event.target.value)
   }
 
-  // const handleSave = () => {}
+  const handleWithdrawInfoChange =
+    (field: string) => (event: React.ChangeEvent<HTMLInputElement>) => {
+      setWithdrawInfo((prevState) => ({
+        ...prevState,
+        [field]: event.target.value,
+      }))
+    }
 
   const isModalOpened = useMemo(() => {
     return modalsQueue.some(({ name }) => name === WITHDRAW_MODAL)
@@ -91,12 +100,12 @@ export const Wallet = () => {
     if (!user || !address) {
       return
     }
-
     createWithdrawalMutate({
       userId: user._id,
       method_type: 'crypto_wallet',
       amount: readyToWithdrawAmount,
       details: address,
+      withdrawInfo,
     })
   }
 
@@ -183,23 +192,26 @@ export const Wallet = () => {
                   <p className={s.wallet_title}>1. INN</p>
                   <input
                     className={s.input}
-                    onChange={handleInputChange}
-                    placeholder="..."
+                    onChange={handleWithdrawInfoChange('inn')}
+                    placeholder="Enter INN"
                     type="text"
+                    value={withdrawInfo.inn}
                   />
                   <p className={s.wallet_title}>2. Bank</p>
                   <input
                     className={s.input}
-                    onChange={handleInputChange}
-                    placeholder="..."
+                    onChange={handleWithdrawInfoChange('bank')}
+                    placeholder="Enter Bank"
                     type="text"
+                    value={withdrawInfo.bank}
                   />
                   <p className={s.wallet_title}>3. Account number</p>
                   <input
                     className={s.input}
-                    onChange={handleInputChange}
-                    placeholder="..."
+                    onChange={handleWithdrawInfoChange('accountNumber')}
+                    placeholder="Enter Account Number"
                     type="text"
+                    value={withdrawInfo.accountNumber}
                   />
                 </div>
               </motion.div>

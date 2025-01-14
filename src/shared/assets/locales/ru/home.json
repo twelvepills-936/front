@@ -97,9 +97,14 @@
   "reward": "Награда",
   "deadline": "Крайний срок",
   "submit_response": "Отправить ответ",
-  "select_channel": "Выберите свой канал, чтобы получить личный ERID",
+  "select_channel": "Выберите свой канал",
+  "select_attachments": "Выберите вложения",
   "send_response": "Отправить ответ",
-  "waiting_result": "Ожидаем результат ответа",
+  "pase": "Пройти",
+  "submit_publication": "Отправить публикацию",
+  "waiting_result": "Ожидаем результат...",
+  "сomplete_publication": "Завершаем публикацию",
+  "insert_erid": "Вставьте ERID в свою публикацию и завершите публикацию.",
   "check_channel": "Мы проверим ваш канал и создадим ERID",
   "declined_submission": "Ваша заявка отклонена",
   "declined_reason": "Вот причина",
@@ -110,7 +115,7 @@
   "received": "Получено",
   "try_again": "Попробуйте снова",
   "cancel": "Отмена",
-  "response": "Ответ",
-  "proposal": "Предложение",
-  "result": "Результат"
+  "response": "1. Ответ",
+  "proposal": "2. Предложение",
+  "result": "3. Результат"
 }

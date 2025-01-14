@@ -240,10 +240,14 @@
   word-wrap: break-word;
   overflow-wrap: break-word;
   gap: 5px;
+  position: relative;
 }
 .filter_select {
   display: flex;
   gap: 10px;
+
+  flex-wrap: wrap;
+  word-wrap: break-word;
 }
 
 .selected_values {

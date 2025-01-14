@@ -1,6 +1,7 @@
 import { FC, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
+import { useTranslation } from 'react-i18next'
 import {
   platformOptions,
   useOptionsInterest,
@@ -9,6 +10,7 @@ import {
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { createChannel } from '@/shared/api'
 import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import { SortType } from '@/shared/ui/SortType/SortType'
@@ -30,10 +32,13 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const [type, setType] = useState<string>('Personal blog')
   const [theme, setTheme] = useState<string>('Design')
   const [location, setLocation] = useState<string>('Dubai')
+  const [openSortType, setOpenSortType] = useState<string | null>(null)
 
   const { closeModal } = useModalQueue()
 
   const { initData } = retrieveLaunchParams()
+
+  const { t } = useTranslation([HOME_NAMESPACE])
 
   const { mutate: addChannelMutate, isPending: isChannelAdding } = useMutation({
     mutationKey: ['addChannel'],
@@ -75,6 +80,10 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
     })
   }
 
+  const handleToggle = (sortType: string) => {
+    setOpenSortType(openSortType === sortType ? null : sortType)
+  }
+
   return (
     <Modal
       hapticOnClose={false}
@@ -104,6 +113,8 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
                 activeOption={platformType}
                 onChange={(option) => setPlatformType(option)}
                 options={platformOptions}
+                isOpen={openSortType === 'platform'}
+                onToggle={() => handleToggle('platform')}
               />
             </div>
             <div className={s.line} />
@@ -125,16 +136,26 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
               <span className={s.title_item}>Type</span>
               <SortType
                 activeOption={type}
-                onChange={(option) => setType(option)}
+                onChange={(option) => {
+                  setType(option)
+                  setOpenSortType(null)
+                }}
                 options={optionsInterest}
+                isOpen={openSortType === 'type'}
+                onToggle={() => handleToggle('type')}
               />
             </div>
             <div className={s.line} />
             <div className={s.type_item}>
               <span className={s.title_item}>Theme</span>
               <SortType
-                activeOption={theme}
-                onChange={(theme) => setTheme(theme)}
+                activeOption={theme || t('theme', { ns: HOME_NAMESPACE })}
+                isOpen={openSortType === 'theme'}
+                onChange={(value) => {
+                  setTheme(value)
+                  setOpenSortType(null)
+                }}
+                onToggle={() => handleToggle('theme')}
                 options={optionsInterest}
               />
             </div>
@@ -142,8 +163,13 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
             <div className={s.type_item}>
               <span className={s.title_item}>Location</span>
               <SortType
-                activeOption={location}
-                onChange={(option) => setLocation(option)}
+                activeOption={location || t('location', { ns: HOME_NAMESPACE })}
+                isOpen={openSortType === 'location'}
+                onChange={(value) => {
+                  setLocation(value)
+                  setOpenSortType(null)
+                }}
+                onToggle={() => handleToggle('location')}
                 options={optionsLocation}
               />
             </div>
