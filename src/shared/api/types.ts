@@ -21,11 +21,17 @@ export interface IProject {
 }
 
 export interface IProposal {
-  status: string
-  channelData: any
+  _id: string
+  status: {
+    value: string
+    details: string[]
+  }
+  channelId: string
   submitAt: Date
   initiatorId: string
   projectId: string
+  erid: string
+  attachments: string
 }
 
 export interface IChannel {
@@ -52,6 +58,7 @@ export interface IUser {
   telegramInitData: string
   username: string
   referrals: IUser[]
+  proposals: IProposal[]
   __v: number
 }
 
@@ -76,6 +83,8 @@ export interface IWallet {
     name: string
   }
   balance: number
+  total_earned: number
+  balance_available: number
   transactions: ITransaction[]
   withdrawMethods: IWithdrawMethod[]
 }

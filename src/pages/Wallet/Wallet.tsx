@@ -57,45 +57,15 @@ export const Wallet = () => {
     return modalsQueue.some(({ name }) => name === WITHDRAW_MODAL)
   }, [modalsQueue])
 
-  //TODO: вынести на бекенд
-  const totalEarnedAmount = useMemo(() => {
-    if (!wallet) {
-      return 0
-    }
-
-    return wallet.transactions.reduce((acc, curr) => {
-      if (curr.type === 'withdrawal') {
-        return acc
-      }
-
-      return acc + curr.amount
-    }, 0)
-  }, [wallet])
-
-  //TODO: вынести на бекенд
-  const readyToWithdrawAmount = useMemo(() => {
-    if (!wallet) {
-      return 0
-    }
-
-    return wallet.transactions.reduce((acc, curr) => {
-      if (curr.type === 'withdrawal' || curr.status !== 'completed') {
-        return acc - curr.amount
-      }
-
-      return acc + curr.amount
-    }, 0)
-  }, [wallet])
-
   const handleWithdrawClick = () => {
-    if (!user || !address) {
+    if (!user || !address || !wallet?.balance_available) {
       return
     }
 
     createWithdrawalMutate({
       userId: user._id,
       method_type: 'crypto_wallet',
-      amount: readyToWithdrawAmount,
+      amount: wallet.balance_available,
       details: address,
     })
   }
@@ -107,14 +77,14 @@ export const Wallet = () => {
       return
     }
 
-    if (readyToWithdrawAmount === 0) {
+    if (wallet?.balance_available === 0) {
       alert('Insufficient funds')
 
       return
     }
 
     openModal(WITHDRAW_MODAL)
-  }, [closeModal, isModalOpened, openModal, readyToWithdrawAmount])
+  }, [closeModal, isModalOpened, openModal, wallet?.balance_available])
 
   return (
     <div className={s.wrapper}>
@@ -127,13 +97,17 @@ export const Wallet = () => {
         <span>{t('receive_rewards', { ns: HOME_NAMESPACE })}</span>
       </div>
       <div className={s.connect_wrapper}>
+        <div className={s.balance_info} style={{ marginBottom: '6px' }}>
+          <p className={s.balance_count}> {wallet?.balance} USDT</p>
+          <p className={s.balance_description}>Balance</p>
+        </div>
         <div className={s.balance}>
           <div className={s.balance_info}>
-            <p className={s.balance_count}> {totalEarnedAmount} USDT</p>
+            <p className={s.balance_count}> {wallet?.total_earned} USDT</p>
             <p className={s.balance_description}>Total earned</p>
           </div>
           <div className={s.balance_info}>
-            <p className={s.balance_count}>{readyToWithdrawAmount} USDT</p>
+            <p className={s.balance_count}>{wallet?.balance_available} USDT</p>
             <p className={s.balance_description}>Ready to withdraw</p>
           </div>
         </div>
@@ -206,7 +180,8 @@ export const Wallet = () => {
             )}
           </AnimatePresence>
           <Button className={s.receive_btn} onClick={handleMainButtonClick}>
-            {t('withdraw', { ns: HOME_NAMESPACE })} {readyToWithdrawAmount} USDT
+            {t('withdraw', { ns: HOME_NAMESPACE })} {wallet?.balance_available}{' '}
+            USDT
           </Button>
         </div>
       </div>
@@ -223,7 +198,7 @@ export const Wallet = () => {
         </div>
       </div>
       <WithdrawModal
-        amount={readyToWithdrawAmount}
+        amount={wallet?.balance_available || 0}
         details={address}
         onClick={handleWithdrawClick}
       />
