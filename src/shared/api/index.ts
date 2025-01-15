@@ -1,5 +1,5 @@
 import { $api } from './config'
-import { IProject, IUser, IChannel, WithdrawParams } from './types'
+import { IProject, IUser, IChannel, WithdrawParams, IProposal } from './types'
 import { ApiRoutes } from '../constants/api'
 
 export const getProjects = async () => {
@@ -53,6 +53,20 @@ export const createWithdrawal = async (params: WithdrawParams) => {
   const { data } = await $api.post(ApiRoutes.Wallet + userId + '/withdraw', {
     ...body,
   })
+
+  return data
+}
+
+export const getProposalById = async (id: string) => {
+  const { data } = await $api.get(ApiRoutes.Proposals + '/' + id)
+
+  return data
+}
+
+export const createProposal = async (
+  proposalBody: Omit<IProposal, '_id' | 'status' | 'submitAt'>
+) => {
+  const { data } = await $api.post(ApiRoutes.Proposals, proposalBody)
 
   return data
 }

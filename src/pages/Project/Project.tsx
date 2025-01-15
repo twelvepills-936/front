@@ -90,7 +90,10 @@ export const Project: FC = () => {
             </div>
           </Container>
           <div>
-            <Submit />
+            <Submit
+              projectId={projectData._id}
+              projectReward={projectData.reward}
+            />
           </div>
           <div className={s.info}>
             <div className={s.info_header}>

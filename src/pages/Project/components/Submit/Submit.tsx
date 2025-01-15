@@ -1,8 +1,11 @@
-import { FC, useEffect, useState } from 'react'
+import { FC, useCallback, useMemo, useState } from 'react'
+import { useMutation } from '@tanstack/react-query'
+// import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import classNames from 'classnames'
 // import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useTranslation } from 'react-i18next'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
+import { createProposal } from '@/shared/api'
 import { IChannel } from '@/shared/api/types'
 import Cancel from '@/shared/assets/icons/cancel.svg'
 // import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
@@ -25,106 +28,92 @@ const Step = () => {
     t('result', { ns: HOME_NAMESPACE }),
   ]
 }
-interface SubmitProps {
-  onClick?: () => void
+
+const getCurrentStep = (status?: string) => {
+  switch (status) {
+    case 'waiting_approval':
+      return 2
+    case 'approved':
+      return 4
+    case 'rejected':
+      return 3
+    default:
+      return 1
+  }
 }
 
-export const Submit: FC<SubmitProps> = () => {
+interface SubmitProps {
+  onClick?: () => void
+  projectId: string
+  projectReward: number
+}
+
+export const Submit: FC<SubmitProps> = (props) => {
+  const { projectId, projectReward } = props
+
   const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
+  const [typedERID, setTypedERID] = useState<string>('')
+
+  const { user: userInfo, refetchUserInfo } = useUserContext()
+
+  const currentProposal = useMemo(() => {
+    if (!userInfo) {
+      return null
+    }
+
+    const proposalByProjectId = userInfo?.proposals.find(
+      (proposal) => proposal.projectId === projectId
+    )
+
+    console.log(proposalByProjectId)
+
+    return proposalByProjectId
+  }, [projectId, userInfo])
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const [step, setStep] = useState(1)
 
-  const { user: userInfo } = useUserContext()
+  // const { initData } = retrieveLaunchParams()
 
-  const handleNextStep = () => {
-    if (step === 1) {
-      setStep(2)
-    } else if (step === 2) {
-      setStep(3)
-    } else if (step === 3) {
-      setStep(4)
-    } else if (step === 4) {
-      setStep(5)
+  // const { closeModal } = useModalQueue()
+
+  const onNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
+
+  const { mutate: createProposalMutate } = useMutation({
+    mutationKey: ['createProposal'],
+    mutationFn: createProposal,
+    onSuccess: () => {
+      refetchUserInfo()
+    },
+  })
+
+  // console.log(userInfo)
+
+  const handlePreviousStep = () =>
+    setStep((prevStep) => Math.max(prevStep - 1, 1))
+
+  const handleSubmitPublication = useCallback(() => {
+    if (!selectedChannel || !userInfo || !typedERID) {
+      return
     }
-  }
 
-  const handlePreviousStep = () => {
-    if (step === 2) {
-      setStep(1)
-    } else if (step === 3) {
-      setStep(2)
-    } else if (step === 4) {
-      setStep(3)
-    } else if (step === 5) {
-      setStep(4)
-    }
-  }
+    createProposalMutate({
+      projectId,
+      channelId: selectedChannel._id,
+      initiatorId: userInfo?._id,
+      erid: typedERID,
+      attachments: '',
+    })
+  }, [createProposalMutate, projectId, selectedChannel, typedERID, userInfo])
 
-  useEffect(() => {
-    if (step === 2) {
-      const timer = setTimeout(() => {
-        setStep(3)
-      }, 3000)
-      return () => clearTimeout(timer)
-    }
-  }, [step])
-
-  const renderStepContent = () => {
-    switch (step) {
-      case 1:
+  const currentStepContent = useMemo(() => {
+    switch (currentProposal?.status.value) {
+      case 'waiting_approval':
         return (
           <div className={s.step_content}>
-            <p className={s.first_text}>
-              1.1 {t('select_channel', { ns: HOME_NAMESPACE })}
-            </p>
-            <div className={s.projects}>
-              {userInfo?.channels.map((channel, idx) => (
-                <>
-                  <ProjectSelect
-                    avatar={TestAvatar}
-                    onClick={() => setSelectedChannel(channel)}
-                    projectName={channel.name}
-                    projectType={channel.type}
-                    selected={channel._id === selectedChannel?._id}
-                    variant={true}
-                  />
-                  {idx !== userInfo?.channels.length - 1 && (
-                    <div className={s.line} />
-                  )}
-                </>
-              ))}
-              {!userInfo?.channels.length && (
-                <p className={s.sub_title}>Create your first channel!</p>
-              )}
-            </div>
-            <div className={s.attachments_block}>
-              <p className={s.first_text}>
-                1.2 {t('select_attachments', { ns: HOME_NAMESPACE })}
-              </p>
-              <p className={s.attachments}>
-                {t('select_attachments', { ns: HOME_NAMESPACE })}
-              </p>
-            </div>
-            {userInfo && userInfo?.channels.length > 0 && (
-              <div className={s.btn_block}>
-                <Button className={s.send_btn} onClick={handleNextStep}>
-                  {t('send_response', { ns: HOME_NAMESPACE })}
-                </Button>
-              </div>
-            )}
-          </div>
-        )
-      case 2:
-        return (
-          <div className={s.step_content}>
-            <h2 className={s.title}>
-              {t('waiting_result', { ns: HOME_NAMESPACE })}
-            </h2>
-            <p className={s.sub_title}>
-              {t('check_channel', { ns: HOME_NAMESPACE })}
-            </p>
+            <h2 className={s.title}>Waiting...</h2>
+            <p className={s.sub_title}>We are checking your application</p>
             <Loader />
             <div className={s.btn_block}>
               <Button className={s.cancel_btn} onClick={handlePreviousStep}>
@@ -133,7 +122,35 @@ export const Submit: FC<SubmitProps> = () => {
             </div>
           </div>
         )
-      case 3:
+      case 'approved':
+        return (
+          <div className={s.step_content}>
+            <h2 className={s.title}>
+              {t('approved_submission', { ns: HOME_NAMESPACE })}
+            </h2>
+            <p className={s.sub_title}>
+              {t('thank_you', { ns: HOME_NAMESPACE })}!
+            </p>
+            <div className={s.reward}>
+              <div className={s.reward_left}>
+                <Ton />
+                <div className={s.reward_info}>
+                  <span className={s.reward_name}>
+                    {t('webflow_clone', { ns: HOME_NAMESPACE })}...
+                  </span>
+                  <span className={s.reward_date}>01.01.24</span>
+                </div>
+              </div>
+              <div className={s.reward_right}>
+                <span className={s.price}>{projectReward} USDT</span>
+                <span className={s.status}>
+                  {t('received', { ns: HOME_NAMESPACE })}
+                </span>
+              </div>
+            </div>
+          </div>
+        )
+      case 'rejected':
         return (
           <div className={s.step_content}>
             <h2 className={s.title}>
@@ -176,44 +193,82 @@ export const Submit: FC<SubmitProps> = () => {
               </span>
             </div>
             <div className={s.btn_block}>
-              <Button className={s.try_btn} onClick={handleNextStep}>
+              <Button className={s.try_btn} onClick={onNextStep}>
                 {t('try_again', { ns: HOME_NAMESPACE })}
               </Button>
             </div>
           </div>
         )
-      case 5:
+      default:
+        if (step === 1) {
+          return (
+            <div className={s.step_content}>
+              <h2 className={s.title}>
+                {t('submit_response', { ns: HOME_NAMESPACE })}
+              </h2>
+              <p className={s.sub_title}>
+                {t('select_channel', { ns: HOME_NAMESPACE })}
+              </p>
+              <div className={s.projects}>
+                {userInfo?.channels.map((channel, idx) => (
+                  <>
+                    <ProjectSelect
+                      avatar={TestAvatar}
+                      onClick={() => setSelectedChannel(channel)}
+                      projectName={channel.name}
+                      projectType={channel.type}
+                      selected={channel._id === selectedChannel?._id}
+                      variant={true}
+                    />
+                    {idx !== userInfo?.channels.length - 1 && (
+                      <div className={s.line} />
+                    )}
+                  </>
+                ))}
+                {!userInfo?.channels.length && (
+                  <p className={s.sub_title}>Create your first channel!</p>
+                )}
+              </div>
+              {userInfo && userInfo?.channels.length > 0 && (
+                <div className={s.btn_block}>
+                  <Button className={s.send_btn} onClick={onNextStep}>
+                    {t('send_response', { ns: HOME_NAMESPACE })}
+                  </Button>
+                </div>
+              )}
+            </div>
+          )
+        }
+
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>
-              {t('approved_submission', { ns: HOME_NAMESPACE })}
-            </h2>
-            <p className={s.sub_title}>
-              {t('thank_you', { ns: HOME_NAMESPACE })}!
-            </p>
-            <div className={s.reward}>
-              <div className={s.reward_left}>
-                <Ton />
-                <div className={s.reward_info}>
-                  <span className={s.reward_name}>
-                    {t('webflow_clone', { ns: HOME_NAMESPACE })}...
-                  </span>
-                  <span className={s.reward_date}>01.01.24</span>
-                </div>
-              </div>
-              <div className={s.reward_right}>
-                <span className={s.price}>20 USDT</span>
-                <span className={s.status}>
-                  {t('received', { ns: HOME_NAMESPACE })}
-                </span>
-              </div>
+            <h2 className={s.title}>Complete publication</h2>
+            <p className={s.sub_title}>Insert your ERID</p>
+
+            <input
+              onChange={(evt) => setTypedERID(evt.target.value)}
+              placeholder="ERID"
+              value={typedERID}
+            />
+
+            <div className={s.btn_block}>
+              <Button className={s.send_btn} onClick={handleSubmitPublication}>
+                Submit publication
+              </Button>
             </div>
           </div>
         )
-      default:
-        return null
     }
-  }
+  }, [
+    currentProposal,
+    handleSubmitPublication,
+    projectReward,
+    selectedChannel,
+    step,
+    t,
+    typedERID,
+    userInfo,
+  ])
 
   return (
     <div
@@ -224,8 +279,25 @@ export const Submit: FC<SubmitProps> = () => {
       )}
     >
       <div className={s.wrapper}>
-        <StepTabs currentStep={step} setCurrentStep={setStep} steps={Step()} />
-        <div className={s.content}>{renderStepContent()}</div>
+        <StepTabs
+          currentStep={getCurrentStep(currentProposal?.status.value)}
+          setCurrentStep={setStep}
+          steps={Step()}
+        />
+        <div className={s.content}>
+          {currentStepContent}
+
+          {/* <Button
+            className={s.button}
+            onClick={() => {
+              onClick?.()
+              closeModal(SUBMIT_MODAL)
+            }}
+          >
+            <RefLinkIcon />
+            Proposal
+          </Button> */}
+        </div>
       </div>
     </div>
   )
