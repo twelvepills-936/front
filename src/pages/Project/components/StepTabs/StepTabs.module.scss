@@ -15,9 +15,10 @@
   flex: 1;
   text-align: center;
   padding: 8px 16px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
   font-family: SfPro;
+  text-wrap: nowrap;
   background-color: rgba($color: #787880, $alpha: 0.1);
   color: $HINT_COLOR;
   transition:
@@ -29,7 +30,7 @@
   }
 
   &.active {
-    background-color: #34c759;
+    background-color: $LINK_COLOR;
     color: #fff;
   }
 

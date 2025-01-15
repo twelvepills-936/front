@@ -94,4 +94,9 @@ export type WithdrawParams = {
   amount: number
   method_type: 'crypto_wallet' | 'bank_account'
   details: string
+  withdrawInfo: {
+    inn: string
+    bank: string
+    accountNumber: string
+  }
 }

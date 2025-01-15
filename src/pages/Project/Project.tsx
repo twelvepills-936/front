@@ -110,7 +110,6 @@ export const Project: FC = () => {
             {projectData.rules.length > 0 && (
               <>
                 <div className={s.info_header}>
-                  {' '}
                   {t('rules', { ns: HOME_NAMESPACE })}
                 </div>
                 <div className={s.info_rules}>

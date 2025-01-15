@@ -1,7 +1,6 @@
 @import '@scss/variables';
 
 .wrapper {
-  position: relative;
   background-color: $BG_COLOR;
   color: $TEXT_COLOR;
   width: 100%;
@@ -45,4 +44,18 @@
   background: var(--Accent-Red, #ff3b30);
   cursor: pointer;
   color: #fff;
+}
+.card {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid $HINT_COLOR;
+  padding: 11px 16px 11px 0px;
+  & p {
+    font-family: SfPro;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 22px;
+  }
 }

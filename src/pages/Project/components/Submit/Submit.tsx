@@ -154,11 +154,31 @@ export const Submit: FC<SubmitProps> = (props) => {
         return (
           <div className={s.step_content}>
             <h2 className={s.title}>
-              {' '}
+              2. {t('сomplete_publication', { ns: HOME_NAMESPACE })}
+            </h2>
+            <p className={s.sub_title}>
+              {t('insert_erid', { ns: HOME_NAMESPACE })}
+            </p>
+            <div className={s.erid}>
+              <div className={s.erid_copy}>fasfasfasf</div>
+              <div className={s.erid_btn}>
+                {t('pase', { ns: HOME_NAMESPACE })} ERID
+              </div>
+            </div>
+            <div className={s.btn_block}>
+              <Button className={s.submit_btn} onClick={handleNextStep}>
+                {t('submit_publication', { ns: HOME_NAMESPACE })}
+              </Button>
+            </div>
+          </div>
+        )
+      case 4:
+        return (
+          <div className={s.step_content}>
+            <h2 className={s.title}>
               {t('declined_submission', { ns: HOME_NAMESPACE })}
             </h2>
             <p className={s.sub_title}>
-              {' '}
               {t('declined_reason', { ns: HOME_NAMESPACE })}
             </p>
             <div className={s.errors}>
@@ -168,7 +188,7 @@ export const Submit: FC<SubmitProps> = (props) => {
               </span>
               <div className={s.errors_line}></div>
               <span className={s.error}>
-                <Cancel />
+                <Cancel />{' '}
                 {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
               </span>
             </div>
@@ -254,8 +274,8 @@ export const Submit: FC<SubmitProps> = (props) => {
     <div
       className={classNames(
         s.modal,
-        { [s.mini]: step === 4 },
-        { [s.two_step]: step === 2 }
+        { [s.mini]: step === 5 },
+        { [s.two_step]: step === 3 }
       )}
     >
       <div className={s.wrapper}>
