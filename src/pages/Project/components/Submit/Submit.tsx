@@ -154,28 +154,6 @@ export const Submit: FC<SubmitProps> = (props) => {
         return (
           <div className={s.step_content}>
             <h2 className={s.title}>
-              2. {t('сomplete_publication', { ns: HOME_NAMESPACE })}
-            </h2>
-            <p className={s.sub_title}>
-              {t('insert_erid', { ns: HOME_NAMESPACE })}
-            </p>
-            <div className={s.erid}>
-              <div className={s.erid_copy}>fasfasfasf</div>
-              <div className={s.erid_btn}>
-                {t('pase', { ns: HOME_NAMESPACE })} ERID
-              </div>
-            </div>
-            <div className={s.btn_block}>
-              <Button className={s.submit_btn} onClick={handleNextStep}>
-                {t('submit_publication', { ns: HOME_NAMESPACE })}
-              </Button>
-            </div>
-          </div>
-        )
-      case 4:
-        return (
-          <div className={s.step_content}>
-            <h2 className={s.title}>
               {t('declined_submission', { ns: HOME_NAMESPACE })}
             </h2>
             <p className={s.sub_title}>
@@ -242,18 +220,28 @@ export const Submit: FC<SubmitProps> = (props) => {
 
         return (
           <div className={s.step_content}>
-            <h2 className={s.title}>Complete publication</h2>
-            <p className={s.sub_title}>Insert your ERID</p>
-
-            <input
-              onChange={(evt) => setTypedERID(evt.target.value)}
-              placeholder="ERID"
-              value={typedERID}
-            />
-
+            <h2 className={s.title}>
+              2. {t('сomplete_publication', { ns: HOME_NAMESPACE })}
+            </h2>
+            <p className={s.sub_title}>
+              {t('insert_erid', { ns: HOME_NAMESPACE })}
+            </p>
+            <div className={s.erid}>
+              <input
+                onChange={(evt) => setTypedERID(evt.target.value)}
+                placeholder="ERID"
+                value={typedERID}
+              />
+              <div className={s.erid_btn}>
+                {t('paste', { ns: HOME_NAMESPACE })} ERID
+              </div>
+            </div>
             <div className={s.btn_block}>
-              <Button className={s.send_btn} onClick={handleSubmitPublication}>
-                Submit publication
+              <Button
+                className={s.submit_btn}
+                onClick={handleSubmitPublication}
+              >
+                {t('submit_publication', { ns: HOME_NAMESPACE })}
               </Button>
             </div>
           </div>
