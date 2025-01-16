@@ -1,5 +1,12 @@
 import { $api } from './config'
-import { IProject, IUser, IChannel, WithdrawParams, IProposal } from './types'
+import {
+  IProject,
+  IUser,
+  IChannel,
+  WithdrawParams,
+  IProposal,
+  UpdateChannelParams,
+} from './types'
 import { ApiRoutes } from '../constants/api'
 
 export const getProjects = async () => {
@@ -37,6 +44,14 @@ export const createChannel = async (channel: Omit<IChannel, '_id' | '__v'>) => {
   const { data } = await $api.post(ApiRoutes.Channels, {
     ...channel,
   })
+
+  return data
+}
+
+export const updateChannel = async (params: UpdateChannelParams) => {
+  const { _id, ...updatedParams } = params
+
+  const { data } = await $api.put(ApiRoutes.Channels + `/${_id}`, updatedParams)
 
   return data
 }

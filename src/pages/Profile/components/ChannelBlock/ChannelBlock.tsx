@@ -1,7 +1,7 @@
-import { FC, useState } from 'react'
+import { FC, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useOptionsInterest, useOptionsLocation } from '@/pages/Home/mock'
-import { IChannel } from '@/shared/api/types'
+import { IChannel, UpdateChannelParams } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import { User } from '@/shared/ui/User/User'
@@ -36,10 +36,12 @@ export const OptionsType = () => {
 
 type ChannelBlockProps = IChannel & {
   onDelete: () => void
+  onUpdate: (params: UpdateChannelParams) => void
 }
 
 export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
-  const { name, url, type, location, onDelete, interests } = props
+  const { name, url, type, location, onDelete, interests, onUpdate, _id } =
+    props
 
   const [selectedType, setSelectedType] = useState<string>(type)
   const [selectedLocation, setSelectedLocation] = useState<string>(location)
@@ -57,6 +59,35 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
 
   const handleToggle = (sortType: string) => {
     setOpenSortType(openSortType === sortType ? null : sortType)
+  }
+
+  const isFormChanged = useMemo(() => {
+    switch (true) {
+      case selectedType !== type:
+      case selectedLocation !== location:
+      case JSON.stringify([selectedInterest]) !== JSON.stringify(interests):
+        return true
+    }
+  }, [
+    interests,
+    location,
+    selectedInterest,
+    selectedLocation,
+    selectedType,
+    type,
+  ])
+
+  const handleUpdateClick = () => {
+    if (!isFormChanged) {
+      return
+    }
+
+    onUpdate({
+      type: selectedType,
+      location: selectedLocation,
+      interests: [selectedInterest],
+      _id,
+    })
   }
 
   return (
@@ -108,10 +139,15 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
         </div>
       </div>
       <div className={s.btn_wrapper}>
-        <p className={s.update}>{t('update', { ns: HOME_NAMESPACE })}</p>
-        <p className={s.disconnect} onClick={onDelete}>
+        <button
+          className={`${s.update} ${isFormChanged && s.active}`}
+          onClick={handleUpdateClick}
+        >
+          {t('update', { ns: HOME_NAMESPACE })}
+        </button>
+        <button className={s.disconnect} onClick={onDelete}>
           {t('disconnect', { ns: HOME_NAMESPACE })}
-        </p>
+        </button>
       </div>
     </div>
   )

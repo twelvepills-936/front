@@ -6,8 +6,8 @@ import { Tab } from '../Tab/Tab'
 
 type TabsProps = {
   tabsData: ITab[]
-  activeTab: string
-  setActiveTab: (tab: string) => void
+  activeTab: ITab
+  setActiveTab: (tab: ITab) => void
   className?: string
 }
 
@@ -15,14 +15,14 @@ export const Tabs: FC<TabsProps> = (props) => {
   const { tabsData, activeTab, setActiveTab, className } = props
 
   const isOn = useMemo(() => {
-    return tabsData.findIndex((e) => e.id === activeTab) > 0
+    return tabsData.findIndex((e) => e.value === activeTab.value) > 0
   }, [activeTab, tabsData])
 
   return (
     <div className={classNames(s.tabs_wrapper, className)} data-isOn={isOn}>
       {tabsData.map((item) => (
         <Tab
-          key={item.id}
+          key={item.value}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           tabData={item}

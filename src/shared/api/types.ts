@@ -47,6 +47,14 @@ export interface IChannel {
   __v: number
 }
 
+export interface IReferral {
+  profile: IUser
+  referral_stats: {
+    completed_tasks_count: number
+    earnings: number
+  }
+}
+
 export interface IUser {
   _id: string
   name: string
@@ -57,8 +65,9 @@ export interface IUser {
   channels: IChannel[]
   telegramInitData: string
   username: string
-  referrals: IUser[]
+  referrals: IReferral[]
   proposals: IProposal[]
+  createdAt: string
   __v: number
 }
 
@@ -94,9 +103,9 @@ export type WithdrawParams = {
   amount: number
   method_type: 'crypto_wallet' | 'bank_account'
   details: string
-  withdrawInfo: {
-    inn: string
-    bank: string
-    accountNumber: string
-  }
 }
+
+export type UpdateChannelParams = Pick<
+  IChannel,
+  'interests' | 'type' | 'location' | '_id'
+>

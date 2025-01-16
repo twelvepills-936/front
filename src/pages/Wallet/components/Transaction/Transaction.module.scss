@@ -51,3 +51,16 @@
     }
   }
 }
+
+.label_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  svg {
+    max-width: 16px;
+    max-height: 16px;
+    fill: $BUTTON_COLOR;
+    cursor: pointer;
+  }
+}

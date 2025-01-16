@@ -17,20 +17,28 @@ import { Tabs } from '@/shared/ui/Tabs/Tabs'
 import { Transaction } from './components/Transaction/Transaction'
 import s from './Wallet.module.scss'
 
+export type TabValue = 'crypto_wallet' | 'bank_account'
+
+export type BankAccountInfo = {
+  inn: string
+  bank: string
+  accountNumber: string
+}
+
 const tabs = [
-  { id: '1', name: 'Crypto wallet' },
-  { id: '2', name: 'Bank account' },
+  { label: 'Crypto wallet', value: 'crypto_wallet' },
+  { label: 'Bank account', value: 'bank_account' },
 ]
 
 export const Wallet = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
 
-  const [activeTab, setActiveTab] = useState(tabs[0].id)
+  const [activeTab, setActiveTab] = useState(tabs[0])
 
   const { openModal, modalsQueue, closeModal } = useModalQueue()
 
   const [address, setAddress] = useState('')
-  const [withdrawInfo, setWithdrawInfo] = useState({
+  const [bankAccountInfo, setBankAccountInfo] = useState<BankAccountInfo>({
     inn: '',
     bank: '',
     accountNumber: '',
@@ -56,7 +64,7 @@ export const Wallet = () => {
 
   const handleWithdrawInfoChange =
     (field: string) => (event: React.ChangeEvent<HTMLInputElement>) => {
-      setWithdrawInfo((prevState) => ({
+      setBankAccountInfo((prevState) => ({
         ...prevState,
         [field]: event.target.value,
       }))
@@ -72,10 +80,12 @@ export const Wallet = () => {
     }
     createWithdrawalMutate({
       userId: user._id,
-      method_type: 'crypto_wallet',
+      method_type: activeTab.value as TabValue,
       amount: wallet.balance_available,
-      details: address,
-      withdrawInfo,
+      details:
+        activeTab.value === 'crypto_wallet'
+          ? address
+          : JSON.stringify(bankAccountInfo),
     })
   }
 
@@ -107,7 +117,7 @@ export const Wallet = () => {
       </div>
       <div className={s.connect_wrapper}>
         <div className={s.balance_info} style={{ marginBottom: '6px' }}>
-          <p className={s.balance_count}> {wallet?.balance} USDT</p>
+          <p className={s.balance_count}> {wallet?.balance.toFixed(2)} USDT</p>
           <p className={s.balance_description}>Balance</p>
         </div>
         <div className={s.balance}>
@@ -131,7 +141,7 @@ export const Wallet = () => {
             />
           </div>{' '}
           <AnimatePresence>
-            {activeTab === '1' ? (
+            {activeTab.value === 'crypto_wallet' ? (
               <motion.div
                 key="all_task"
                 animate={{ opacity: 1, x: 0 }}
@@ -169,7 +179,7 @@ export const Wallet = () => {
                     onChange={handleWithdrawInfoChange('inn')}
                     placeholder="Enter INN"
                     type="text"
-                    value={withdrawInfo.inn}
+                    value={bankAccountInfo.inn}
                   />
                   <p className={s.wallet_title}>2. Bank</p>
                   <input
@@ -177,7 +187,7 @@ export const Wallet = () => {
                     onChange={handleWithdrawInfoChange('bank')}
                     placeholder="Enter Bank"
                     type="text"
-                    value={withdrawInfo.bank}
+                    value={bankAccountInfo.bank}
                   />
                   <p className={s.wallet_title}>3. Account number</p>
                   <input
@@ -185,7 +195,7 @@ export const Wallet = () => {
                     onChange={handleWithdrawInfoChange('accountNumber')}
                     placeholder="Enter Account Number"
                     type="text"
-                    value={withdrawInfo.accountNumber}
+                    value={bankAccountInfo.accountNumber}
                   />
                 </div>
               </motion.div>
@@ -211,8 +221,13 @@ export const Wallet = () => {
       </div>
       <WithdrawModal
         amount={wallet?.balance_available || 0}
-        details={address}
+        details={
+          activeTab.value === 'crypto_wallet'
+            ? address
+            : JSON.stringify(bankAccountInfo)
+        }
         onClick={handleWithdrawClick}
+        type={activeTab.value as TabValue}
       />
     </div>
   )

@@ -1,4 +1,5 @@
-import { FC } from 'react'
+import { FC, useMemo } from 'react'
+import { BankAccountInfo, TabValue } from '@/pages/Wallet/Wallet'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import { Button } from '@/shared/ui/Button/Button'
@@ -11,12 +12,23 @@ interface WithdrawModalProps {
   onClick: () => void
   details: string
   amount: number
+  type: TabValue
 }
 
 export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
-  const { onClick, details, amount } = props
+  const { onClick, details, amount, type } = props
 
   const { closeModal } = useModalQueue()
+
+  const bankAccountDetails = useMemo<BankAccountInfo>(() => {
+    if (type !== 'bank_account') {
+      return null
+    }
+
+    return JSON.parse(details)
+  }, [details, type])
+
+  console.log(bankAccountDetails)
 
   return (
     <Modal
@@ -26,12 +38,27 @@ export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
       withHapticFeedback
     >
       <div className={s.wrapper}>
-        <div className={s.content}>
-          <p className={s.title}>Receive your rewards </p>
-          <span className={s.sub_title}>on USDT TRC-20 address</span>
-          <span className={s.adress}>{details}</span>
-          <Button onClick={onClick}>Receive {amount} USDT</Button>
-        </div>
+        {type === 'crypto_wallet' ? (
+          <div className={s.content}>
+            <p className={s.title}>Receive your rewards </p>
+            <span className={s.sub_title}>on USDT TRC-20 address</span>
+            <span className={s.adress}>{details}</span>
+            <Button onClick={onClick}>Receive {amount} USDT</Button>
+          </div>
+        ) : (
+          <div className={s.content}>
+            <p className={s.title}>Receive your rewards </p>
+            <span className={s.sub_title} style={{ marginTop: '12px' }}>
+              INN: {bankAccountDetails.inn}
+            </span>
+            <span className={s.sub_title}>Bank: {bankAccountDetails.bank}</span>
+            <span className={s.sub_title} style={{ marginBottom: '12px' }}>
+              Account number: {bankAccountDetails.accountNumber}
+            </span>
+            <Button onClick={onClick}>Receive {amount} USDT</Button>
+          </div>
+        )}
+
         <div
           className={s.close_btn}
           onClick={() => {

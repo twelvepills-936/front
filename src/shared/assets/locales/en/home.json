@@ -117,5 +117,6 @@
   "cancel": "Cancel",
   "response": "1. Response",
   "proposal": "2. Publication",
-  "result": "3. Confirmation"
+  "result": "3. Confirmation",
+  "disconnect": "Disconnect"
 }

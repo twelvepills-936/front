@@ -173,7 +173,7 @@ export const Home: FC = () => {
                 onClick={() => navigte(AppRoutes.Wallet)}
               >
                 <span className={s.usdt_count}>
-                  {wallet?.balance || 0} USDT
+                  {wallet?.balance.toFixed(2) || 0} USDT
                 </span>
                 <span>{t('earn_money', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>
