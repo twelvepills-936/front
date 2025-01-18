@@ -47,9 +47,9 @@ export const SortType: FC<SortTypeProps> = ({
         setDropdownStyle((prev) => ({
           ...prev,
           top: `${-dropdownHeight - 10}px`,
-        })) // Позиционируем дропдаун сверху
+        })) 
       } else {
-        setDropdownStyle((prev) => ({ ...prev, top: '100%' })) // Позиционируем дропдаун снизу
+        setDropdownStyle((prev) => ({ ...prev, top: '100%' })) 
       }
     }
   }, [isOpen])
