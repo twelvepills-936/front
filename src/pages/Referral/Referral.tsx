@@ -4,6 +4,7 @@ import {
   openPopup,
   useSignal,
 } from '@telegram-apps/sdk-react'
+import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { RefModal } from '@/features/Modals/RefModal/RefModal'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
@@ -99,16 +100,20 @@ export const Referral: FC = () => {
             /> */}
           </div>
           <div className={s.ref_items_wrapper}>
-            {user?.referrals.map(({ telegram_id, avatar, name }) => (
-              <ReferralItem
-                key={telegram_id}
-                amount={150}
-                avatar={avatar}
-                date={'21.12.2024'}
-                status={'Waiting'}
-                username={name}
-              />
-            ))}
+            {user?.referrals.map(({ profile, referral_stats }) => {
+              const { telegram_id, avatar, name, createdAt } = profile
+
+              return (
+                <ReferralItem
+                  key={telegram_id}
+                  amount={referral_stats.earnings}
+                  avatar={avatar}
+                  completed_tasks={referral_stats.completed_tasks_count}
+                  date={dayjs(createdAt).format('DD/MM/YYYY')}
+                  username={name}
+                />
+              )
+            })}
           </div>
         </div>
       </Container>

@@ -7,7 +7,8 @@ import {
 } from '@/features/Modals/ConnectModal/AddChannelModal'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { deleteChannel } from '@/shared/api'
+import { deleteChannel, updateChannel } from '@/shared/api'
+import { UpdateChannelParams } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
@@ -20,6 +21,15 @@ export const Profile = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const { user: userInfo, refetchUserInfo } = useUserContext()
+
+  const { mutate: updateChannelMutate } = useMutation({
+    mutationKey: ['updateChannel'],
+    mutationFn: updateChannel,
+    onSuccess: () => {
+      alert('Your Channel Info has been successfully updated !')
+      refetchUserInfo()
+    },
+  })
 
   const { mutate: deleteChannelMutate } = useMutation({
     mutationKey: ['deleteChannel'],
@@ -43,6 +53,13 @@ export const Profile = () => {
     openModal(ADD_CHANNEL_MODAL)
   }, [closeModal, isModalOpened, openModal])
 
+  const handleUpdateChanneClick = useCallback(
+    (params: UpdateChannelParams) => {
+      updateChannelMutate(params)
+    },
+    [updateChannelMutate]
+  )
+
   const handleDeleteChannelClick = useCallback(
     (channelId: string) => {
       // eslint-disable-next-line no-restricted-globals
@@ -65,6 +82,7 @@ export const Profile = () => {
         {userInfo?.channels.map((channel) => (
           <ChannelBlock
             onDelete={() => handleDeleteChannelClick(channel._id)}
+            onUpdate={handleUpdateChanneClick}
             {...channel}
             key={channel._id}
           />

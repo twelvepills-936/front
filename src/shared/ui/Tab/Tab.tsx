@@ -6,14 +6,14 @@ import { ITab } from './Tabs'
 
 type TabProps = {
   tabData: ITab
-  activeTab: string
-  setActiveTab: (tabId: string) => void
+  activeTab: ITab
+  setActiveTab: (selectedTab: ITab) => void
 }
 
 export const Tab: FC<TabProps> = (props) => {
   const { tabData, activeTab, setActiveTab } = props
 
-  const { id, name } = tabData
+  const { label, value } = tabData
 
   const spring = {
     type: 'spring',
@@ -22,20 +22,20 @@ export const Tab: FC<TabProps> = (props) => {
   }
 
   const handleClick = () => {
-    if (activeTab !== id) {
-      setActiveTab(id)
+    if (activeTab.value !== value) {
+      setActiveTab(tabData)
     }
   }
 
   return (
     <>
       <motion.div
-        className={classNames(s.tab, { [s.active]: activeTab === id })}
+        className={classNames(s.tab, { [s.active]: activeTab.value === value })}
         layout
         onClick={handleClick}
         transition={spring}
       >
-        {name}
+        {label}
       </motion.div>
       <motion.div className={s.handle} layout transition={spring} />
     </>

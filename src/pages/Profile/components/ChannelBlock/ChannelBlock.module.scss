@@ -20,9 +20,8 @@
   display: flex;
   width: 100%;
   justify-content: space-between;
-  margin-top: -1px;
+  margin-top: -2px;
   position: relative;
-
   overflow: hidden;
   border-bottom-right-radius: 10px;
   border-bottom-left-radius: 10px;
@@ -33,14 +32,25 @@
   padding: 10px 0px;
   font-family: SfPro;
   width: 100%;
-  background-color: var(--Accent-Green, #34c759);
+  background-color: $BG_COLOR;
   cursor: pointer;
   font-size: 17px;
   overflow: hidden;
-  color: #fff;
+  color: $TEXT_COLOR;
+  outline: none;
+  border: none;
+  cursor: not-allowed;
+}
+
+.active {
+  background-color: var(--Accent-Green, #34c759);
+  cursor: pointer;
+
 }
 
 .disconnect {
+  outline: none;
+  border: none;
   text-align: center;
   padding: 10px 0;
   font-family: SfPro;
@@ -49,6 +59,7 @@
   background: var(--Accent-Red, #ff3b30);
   cursor: pointer;
   color: #fff;
+  height: 40px;
 }
 .card {
   width: 100%;
