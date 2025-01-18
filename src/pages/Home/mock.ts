@@ -103,17 +103,26 @@ export const useSortOptions = () => {
 
   return useMemo(
     () => [
-      { label: t('sort_by_date', { ns: HOME_NAMESPACE }), value: 'date' },
+      {
+        label: t('sort_by_date', { ns: HOME_NAMESPACE }),
+        value: t('sort_by_date', { ns: HOME_NAMESPACE }),
+      },
       {
         label: t('sort_by_popularity', { ns: HOME_NAMESPACE }),
-        value: 'popularity',
+        value: t('sort_by_popularity', { ns: HOME_NAMESPACE }),
       },
       {
         label: t('sort_by_alphabet', { ns: HOME_NAMESPACE }),
-        value: 'alphabet',
+        value: t('sort_by_alphabet', { ns: HOME_NAMESPACE }),
       },
-      { label: t('sort_by_price', { ns: HOME_NAMESPACE }), value: 'price' },
-      { label: t('sort_by_rating', { ns: HOME_NAMESPACE }), value: 'rating' },
+      {
+        label: t('sort_by_price', { ns: HOME_NAMESPACE }),
+        value: t('sort_by_price', { ns: HOME_NAMESPACE }),
+      },
+      {
+        label: t('sort_by_rating', { ns: HOME_NAMESPACE }),
+        value: t('sort_by_rating', { ns: HOME_NAMESPACE }),
+      },
     ],
     [t]
   )
@@ -124,38 +133,38 @@ export const useOptionsInterest = () => {
 
   return useMemo(
     () => [
-      { label: t('automobiles'), value: 'Автомобили' },
-      { label: t('business_marketing'), value: 'Бизнес и маркетинг' },
-      { label: t('design'), value: 'Дизайн' },
-      { label: t('spiritual_practices'), value: 'Духовные практики' },
-      { label: t('animals'), value: 'Животные' },
-      { label: t('health_medical'), value: 'Здоровье и медицина' },
-      { label: t('games'), value: 'Игры' },
-      { label: t('cafes_restaurants'), value: 'Кафе и рестораны' },
-      { label: t('beauty_fashion'), value: 'Красота и мода' },
-      { label: t('cooking'), value: 'Кулинария' },
+      { label: t('automobiles'), value: t('automobiles') },
+      { label: t('business_marketing'), value: t('business_marketing') },
+      { label: t('design'), value: t('design') },
+      { label: t('spiritual_practices'), value: t('spiritual_practices') },
+      { label: t('animals'), value: t('animals') },
+      { label: t('health_medical'), value: t('health_medical') },
+      { label: t('games'), value: t('games') },
+      { label: t('cafes_restaurants'), value: t('cafes_restaurants') },
+      { label: t('beauty_fashion'), value: t('beauty_fashion') },
+      { label: t('cooking'), value: t('cooking') },
       {
         label: t('motivation_self_development'),
-        value: 'Мотивация и саморазвитие',
+        value: t('motivation_self_development'),
       },
-      { label: t('science_technology'), value: 'Наука и технологии' },
-      { label: t('real_estate'), value: 'Недвижимость' },
-      { label: t('education'), value: 'Образование' },
-      { label: t('travel'), value: 'Путешествия' },
-      { label: t('psychology'), value: 'Психология' },
-      { label: t('jobs_vacancies'), value: 'Работа и вакансии' },
-      { label: t('handicrafts'), value: 'Рукоделие' },
-      { label: t('discounts_promotions'), value: 'Скидки и акции' },
-      { label: t('family_children'), value: 'Семья и дети' },
-      { label: t('sports'), value: 'Спорт' },
-      { label: t('construction_repair'), value: 'Строительство и ремонт' },
-      { label: t('foreign_languages'), value: 'Иностранные языки' },
-      { label: t('creativity'), value: 'Творчество' },
-      { label: t('fitness'), value: 'Фитнес' },
-      { label: t('finance_investments'), value: 'Финансы и инвестиции' },
-      { label: t('jurisprudence'), value: 'Юриспруденция' },
-      { label: t('it'), value: 'IT' },
-      { label: t('18_plus'), value: '18+' },
+      { label: t('science_technology'), value: t('science_technology') },
+      { label: t('real_estate'), value: t('real_estate') },
+      { label: t('education'), value: t('education') },
+      { label: t('travel'), value: t('travel') },
+      { label: t('psychology'), value: t('psychology') },
+      { label: t('jobs_vacancies'), value: t('jobs_vacancies') },
+      { label: t('handicrafts'), value: t('handicrafts') },
+      { label: t('discounts_promotions'), value: t('discounts_promotions') },
+      { label: t('family_children'), value: t('family_children') },
+      { label: t('sports'), value: t('sports') },
+      { label: t('construction_repair'), value: t('construction_repair') },
+      { label: t('foreign_languages'), value: t('foreign_languages') },
+      { label: t('creativity'), value: t('creativity') },
+      { label: t('fitness'), value: t('fitness') },
+      { label: t('finance_investments'), value: t('finance_investments') },
+      { label: t('jurisprudence'), value: t('jurisprudence') },
+      { label: t('it'), value: t('it') },
+      { label: t('18_plus'), value: t('18_plus') },
     ],
     [t]
   )
@@ -166,9 +175,9 @@ export const useOptionsLocation = () => {
 
   return useMemo(
     () => [
-      { label: t('dubai'), value: 'Dubai' },
-      { label: t('moscow'), value: 'Moscow' },
-      { label: t('sankt_peterburg'), value: 'Sankt-Peterburg' },
+      { label: t('dubai'), value: t('dubai') },
+      { label: t('moscow'), value: t('moscow') },
+      { label: t('sankt_peterburg'), value: t('sankt_peterburg') },
     ],
     [t]
   )
