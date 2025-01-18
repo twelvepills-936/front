@@ -98,7 +98,7 @@ export const ProjectCard: FC<IProject> = (props) => {
         </div> */}
       </div>
       <div className={s.footer_block}>
-        <span className={s.price}>{reward} USDT</span>
+        <span className={s.price}>{reward} RUB</span>
         <div className={s.saved}>
           <div onClick={handleSave}>
             {IS_SAVED === saveed ? <Saved /> : <NotSaved />}

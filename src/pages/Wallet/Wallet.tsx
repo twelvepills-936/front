@@ -117,16 +117,16 @@ export const Wallet = () => {
       </div>
       <div className={s.connect_wrapper}>
         <div className={s.balance_info} style={{ marginBottom: '6px' }}>
-          <p className={s.balance_count}> {wallet?.balance.toFixed(2)} USDT</p>
+          <p className={s.balance_count}> {wallet?.balance.toFixed(2)} RUB</p>
           <p className={s.balance_description}>Balance</p>
         </div>
         <div className={s.balance}>
           <div className={s.balance_info}>
-            <p className={s.balance_count}> {wallet?.total_earned} USDT</p>
+            <p className={s.balance_count}> {wallet?.total_earned} RUB</p>
             <p className={s.balance_description}>Total earned</p>
           </div>
           <div className={s.balance_info}>
-            <p className={s.balance_count}>{wallet?.balance_available} USDT</p>
+            <p className={s.balance_count}>{wallet?.balance_available} RUB</p>
             <p className={s.balance_description}>Ready to withdraw</p>
           </div>
         </div>
@@ -152,7 +152,7 @@ export const Wallet = () => {
               >
                 <div className={s.wallet_form}>
                   <p className={s.wallet_title}>
-                    Insert your USDT TRC-20 address
+                    Insert your RUB TRC-20 address
                   </p>
                   <input
                     className={s.input}
@@ -203,7 +203,7 @@ export const Wallet = () => {
           </AnimatePresence>
           <Button className={s.receive_btn} onClick={handleMainButtonClick}>
             {t('withdraw', { ns: HOME_NAMESPACE })} {wallet?.balance_available}{' '}
-            USDT
+            RUB
           </Button>
         </div>
       </div>

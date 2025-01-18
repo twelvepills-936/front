@@ -72,13 +72,13 @@ export const Referral: FC = () => {
             </span>
           </div>
           <div className={s.stats_item}>
-            <span className={s.count}>{0} USDT</span>
+            <span className={s.count}>{0} RUB</span>
             <span className={s.desc}>
               {t('stats_total_earned', { ns: HOME_NAMESPACE })}
             </span>
           </div>
           <div className={s.stats_item}>
-            <span className={s.count}>{0} USDT</span>
+            <span className={s.count}>{0} RUB</span>
             <span className={s.desc}>
               {t('stats_ready_to_get', { ns: HOME_NAMESPACE })}
             </span>
