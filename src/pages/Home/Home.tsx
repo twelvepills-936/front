@@ -58,6 +58,8 @@ export const Home: FC = () => {
 
   const { user: userInfo, wallet } = useUserContext()
 
+  console.log(userInfo)
+
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
     setActiveStatusTab(tab)
   }
@@ -315,13 +317,17 @@ export const Home: FC = () => {
           </div>
         </div>
       </Container>
-      <Container>
-        <div style={{ paddingTop: 20 }}>
-          {projects?.map((project) => (
-            <ProjectCard key={project._id} {...project} />
-          ))}
-        </div>
-      </Container>
+      {activeStatusTab !== 'Submitted' &&
+        activeStatusTab !== t('submitted', { ns: HOME_NAMESPACE }) && (
+          <Container>
+            <div style={{ paddingTop: 20 }}>
+              {projects?.map((project) => (
+                <ProjectCard key={project._id} {...project} />
+              ))}
+            </div>
+          </Container>
+        )}
+
       {(activeStatusTab === 'Submitted' ||
         activeStatusTab === t('submitted', { ns: HOME_NAMESPACE })) && (
         <div className={s.submitted}>
