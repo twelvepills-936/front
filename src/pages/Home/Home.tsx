@@ -100,7 +100,7 @@ export const Home: FC = () => {
     <div className={s.wrapper}>
       <Swiper
         className={s.stories_wrapper}
-        slidesPerView={3.7}
+        slidesPerView={3.5}
         style={{ paddingLeft: 16, paddingTop: 26 }}
       >
         {storiesData.map((item) => (
@@ -235,9 +235,9 @@ export const Home: FC = () => {
                 <div className={s.filter_selects}>
                   <div className={s.filter_select}>
                     <SortType
-                      activeOption={
-                        selectedTheme || t('theme', { ns: HOME_NAMESPACE })
-                      }
+                      activeOption={t(selectedTheme || 'theme', {
+                        ns: HOME_NAMESPACE,
+                      })}
                       isOpen={openSortType === 'theme'}
                       onChange={(value) => {
                         setSelectedTheme(value)
