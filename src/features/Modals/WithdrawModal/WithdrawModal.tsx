@@ -41,9 +41,9 @@ export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
         {type === 'crypto_wallet' ? (
           <div className={s.content}>
             <p className={s.title}>Receive your rewards </p>
-            <span className={s.sub_title}>on USDT TRC-20 address</span>
+            <span className={s.sub_title}>on RUB TRC-20 address</span>
             <span className={s.adress}>{details}</span>
-            <Button onClick={onClick}>Receive {amount} USDT</Button>
+            <Button onClick={onClick}>Receive {amount} RUB</Button>
           </div>
         ) : (
           <div className={s.content}>
@@ -55,7 +55,7 @@ export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
             <span className={s.sub_title} style={{ marginBottom: '12px' }}>
               Account number: {bankAccountDetails.accountNumber}
             </span>
-            <Button onClick={onClick}>Receive {amount} USDT</Button>
+            <Button onClick={onClick}>Receive {amount} RUB</Button>
           </div>
         )}
 

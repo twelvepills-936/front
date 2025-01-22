@@ -37,7 +37,7 @@ export const Home: FC = () => {
     'Explore' | 'Submitted'
   >('Explore')
 
-  const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
+  // const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
 
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
 
@@ -64,9 +64,9 @@ export const Home: FC = () => {
     setActiveStatusTab(tab)
   }
 
-  const handleAllTabClick = (tab: 'All' | 'Saved') => {
-    setActiveAllTab(tab)
-  }
+  // const handleAllTabClick = (tab: 'All' | 'Saved') => {
+  //   setActiveAllTab(tab)
+  // }
   const handleSubmitProject = () => {
     const url = 'https://basebot.webflow.io/account/form'
     window.open(url, '_blank')
@@ -175,7 +175,7 @@ export const Home: FC = () => {
                 onClick={() => navigate(AppRoutes.Wallet)}
               >
                 <span className={s.usdt_count}>
-                  {wallet?.balance.toFixed(2) || 0} USDT
+                  {wallet?.balance.toFixed(2) || 0} RUB
                 </span>
                 <span>{t('earn_money', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>
@@ -218,7 +218,7 @@ export const Home: FC = () => {
             {(activeStatusTab === 'Explore' ||
               activeStatusTab === t('explore', { ns: HOME_NAMESPACE })) && (
               <>
-                <div className={s.filter_all}>
+                {/* <div className={s.filter_all}>
                   <p
                     className={activeAllTab === 'All' ? s.active : s.inactive}
                     onClick={() => handleAllTabClick('All')}
@@ -231,7 +231,7 @@ export const Home: FC = () => {
                   >
                     {t('saved', { ns: HOME_NAMESPACE })}
                   </p>
-                </div>
+                </div> */}
                 <div className={s.filter_selects}>
                   <div className={s.filter_select}>
                     <SortType
