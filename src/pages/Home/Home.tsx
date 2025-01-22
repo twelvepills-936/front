@@ -31,7 +31,7 @@ import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
 
 export const Home: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
-  const navigte = useNavigate()
+  const navigate = useNavigate()
 
   const [activeStatusTab, setActiveStatusTab] = useState<
     'Explore' | 'Submitted'
@@ -57,6 +57,8 @@ export const Home: FC = () => {
   })
 
   const { user: userInfo, wallet } = useUserContext()
+
+  console.log(userInfo)
 
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
     setActiveStatusTab(tab)
@@ -98,7 +100,7 @@ export const Home: FC = () => {
     <div className={s.wrapper}>
       <Swiper
         className={s.stories_wrapper}
-        slidesPerView={3.7}
+        slidesPerView={3.5}
         style={{ paddingLeft: 16, paddingTop: 26 }}
       >
         {storiesData.map((item) => (
@@ -116,14 +118,14 @@ export const Home: FC = () => {
                 <img
                   alt="avatar"
                   height={48}
-                  onClick={() => navigte(AppRoutes.Profile)}
+                  onClick={() => navigate(AppRoutes.Profile)}
                   src={initDataState?.user?.photoUrl}
                   width={48}
                 />
               ) : (
                 <div
                   className={s.default_avatar}
-                  onClick={() => navigte(AppRoutes.Profile)}
+                  onClick={() => navigate(AppRoutes.Profile)}
                 >
                   <FaceBaseIcon />
                 </div>
@@ -131,7 +133,7 @@ export const Home: FC = () => {
 
               <div
                 className={s.left_block}
-                onClick={() => navigte(AppRoutes.Profile)}
+                onClick={() => navigate(AppRoutes.Profile)}
               >
                 <span className={s.name}>
                   <span> {initDataState?.user?.firstName}</span>
@@ -148,7 +150,7 @@ export const Home: FC = () => {
             </div>
             <div
               className={s.settings_icon}
-              onClick={() => navigte('settings')}
+              onClick={() => navigate('settings')}
             >
               <SettingsIcon />
             </div>
@@ -157,7 +159,7 @@ export const Home: FC = () => {
             <div className={s.left_items}>
               <div
                 className={s.invite_block}
-                onClick={() => navigte(AppRoutes.Referral)}
+                onClick={() => navigate(AppRoutes.Referral)}
               >
                 <span className={s.invite_block_text}>
                   {userInfo?.referrals.length || 0}{' '}
@@ -170,7 +172,7 @@ export const Home: FC = () => {
               </div>
               <div
                 className={s.money}
-                onClick={() => navigte(AppRoutes.Wallet)}
+                onClick={() => navigate(AppRoutes.Wallet)}
               >
                 <span className={s.usdt_count}>
                   {wallet?.balance.toFixed(2) || 0} RUB
@@ -233,9 +235,9 @@ export const Home: FC = () => {
                 <div className={s.filter_selects}>
                   <div className={s.filter_select}>
                     <SortType
-                      activeOption={
-                        selectedTheme || t('theme', { ns: HOME_NAMESPACE })
-                      }
+                      activeOption={t(selectedTheme || 'theme', {
+                        ns: HOME_NAMESPACE,
+                      })}
                       isOpen={openSortType === 'theme'}
                       onChange={(value) => {
                         setSelectedTheme(value)
@@ -315,30 +317,71 @@ export const Home: FC = () => {
           </div>
         </div>
       </Container>
-      <Container>
-        <div style={{ paddingTop: 20 }}>
-          {projects?.map((project) => (
-            <ProjectCard key={project._id} {...project} />
-          ))}
-        </div>
-      </Container>
+      {activeStatusTab !== 'Submitted' &&
+        activeStatusTab !== t('submitted', { ns: HOME_NAMESPACE }) && (
+          <Container>
+            <div style={{ paddingTop: 20 }}>
+              {projects?.map((project) => (
+                <ProjectCard key={project._id} {...project} />
+              ))}
+            </div>
+          </Container>
+        )}
+
       {(activeStatusTab === 'Submitted' ||
         activeStatusTab === t('submitted', { ns: HOME_NAMESPACE })) && (
         <div className={s.submitted}>
           <div>
             <p className={s.submitted_header}>WAITING</p>
-            <div className={s.submitted_wrapper}>
-              <img alt="icon" height={48} src={TestIcon} />
-              <p>Webflow Challenge</p>
-            </div>
+            {userInfo?.proposaledProjects?.waiting_approval.map(
+              ({ _id, title }) => (
+                <div
+                  key={_id}
+                  className={s.submitted_wrapper}
+                  onClick={() =>
+                    navigate(AppRoutes.Project.replace(':id', _id))
+                  }
+                >
+                  <img alt="icon" height={48} src={TestIcon} />
+                  <p>{title}</p>
+                </div>
+              )
+            )}
+            {!userInfo?.proposaledProjects?.waiting_approval.length && (
+              <div className={s.submitted_form}></div>
+            )}
           </div>
           <div>
             <p className={s.submitted_header}>APPROVED</p>
-            <div className={s.submitted_form}></div>
+            {userInfo?.proposaledProjects?.approved.map(({ _id, title }) => (
+              <div
+                key={_id}
+                className={s.submitted_wrapper}
+                onClick={() => navigate(AppRoutes.Project.replace(':id', _id))}
+              >
+                <img alt="icon" height={48} src={TestIcon} />
+                <p>{title}</p>
+              </div>
+            ))}
+            {!userInfo?.proposaledProjects?.approved.length && (
+              <div className={s.submitted_form}></div>
+            )}
           </div>
           <div>
             <p className={s.submitted_header}>DECLINED</p>
-            <div className={s.submitted_form}></div>
+            {userInfo?.proposaledProjects?.rejected.map(({ _id, title }) => (
+              <div
+                key={_id}
+                className={s.submitted_wrapper}
+                onClick={() => navigate(AppRoutes.Project.replace(':id', _id))}
+              >
+                <img alt="icon" height={48} src={TestIcon} />
+                <p>{title}</p>
+              </div>
+            ))}
+            {!userInfo?.proposaledProjects?.rejected.length && (
+              <div className={s.submitted_form}></div>
+            )}
           </div>
         </div>
       )}

@@ -20,19 +20,36 @@ export const SortType: FC<SortTypeProps> = ({
   className,
 }) => {
   const dropdownRef = useRef<HTMLDivElement>(null)
-  const [dropdownStyle, setDropdownStyle] = useState<{ left?: string }>({})
+  const [dropdownStyle, setDropdownStyle] = useState<{
+    left?: string
+    top?: string
+  }>({})
 
   useEffect(() => {
     if (isOpen && dropdownRef.current) {
       const dropdownWidth = dropdownRef.current.offsetWidth
-      const dropdownLeft = dropdownRef.current.getBoundingClientRect().left
+      const dropdownHeight = dropdownRef.current.offsetHeight
+      const dropdownRect = dropdownRef.current.getBoundingClientRect()
+      const dropdownLeft = dropdownRect.left
+      const dropdownTop = dropdownRect.top
 
       const windowWidth = window.innerWidth
+      const windowHeight = window.innerHeight
+      const isOverflowY = dropdownTop + dropdownHeight > windowHeight
 
       if (dropdownLeft + dropdownWidth > windowWidth) {
         setDropdownStyle({ left: `-${dropdownWidth - 10}px` })
       } else {
         setDropdownStyle({ left: '100' })
+      }
+
+      if (isOverflowY) {
+        setDropdownStyle((prev) => ({
+          ...prev,
+          top: `${-dropdownHeight - 10}px`,
+        })) 
+      } else {
+        setDropdownStyle((prev) => ({ ...prev, top: '100%' })) 
       }
     }
   }, [isOpen])
