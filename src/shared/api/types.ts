@@ -55,6 +55,17 @@ export interface IReferral {
   }
 }
 
+export type ProposaledUserProject = {
+  _id: string
+  deadline: string
+  description: string
+  location: string
+  platform: string
+  reward: number
+  theme: string
+  title: string
+}
+
 export interface IUser {
   _id: string
   name: string
@@ -68,6 +79,11 @@ export interface IUser {
   referrals: IReferral[]
   proposals: IProposal[]
   createdAt: string
+  proposaledProjects?: {
+    approved: ProposaledUserProject[]
+    rejected: ProposaledUserProject[]
+    waiting_approval: ProposaledUserProject[]
+  }
   __v: number
 }
 
