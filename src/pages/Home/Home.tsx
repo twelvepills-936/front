@@ -1,6 +1,6 @@
-import { FC, useState } from 'react'
+import { FC, useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { initData, useSignal } from '@telegram-apps/sdk-react'
+import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -37,6 +37,9 @@ export const Home: FC = () => {
     'Explore' | 'Submitted'
   >('Explore')
 
+  const [isStartParamNavigateDone, setIsStartParamNavigateDone] =
+    useState<boolean>(false)
+
   // const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
 
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
@@ -49,16 +52,41 @@ export const Home: FC = () => {
 
   const [openSortType, setOpenSortType] = useState<string | null>(null)
 
-  const initDataState = useSignal(initData.state)
+  const { initData, startParam } = retrieveLaunchParams()
 
   const { data: projects } = useQuery({
-    queryKey: ['projects'],
-    queryFn: getProjects,
+    queryKey: [
+      'projects',
+      selectedLocation,
+      selectedPlatform,
+      selectedTheme,
+      selectedSort,
+    ],
+    queryFn: () => {
+      const sortParams = selectedSort?.split('_')
+
+      return getProjects({
+        theme: selectedTheme || undefined,
+        platform: selectedPlatform || undefined,
+        location: selectedLocation || undefined,
+        sortBy: sortParams ? sortParams[0] : undefined,
+        sortOrder: sortParams ? sortParams[1] : undefined,
+      })
+    },
   })
 
   const { user: userInfo, wallet } = useUserContext()
 
-  console.log(userInfo)
+  useEffect(() => {
+    if (startParam && !isStartParamNavigateDone) {
+      const [type, value] = atob(startParam).split('|')
+
+      if (type === 'projectId') {
+        setIsStartParamNavigateDone(true)
+        navigate(AppRoutes.Project.replace(':id', value))
+      }
+    }
+  }, [isStartParamNavigateDone, navigate, startParam])
 
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
     setActiveStatusTab(tab)
@@ -72,7 +100,7 @@ export const Home: FC = () => {
     window.open(url, '_blank')
   }
 
-  const sortOption = useSortOptions()
+  const sortOptions = useSortOptions()
 
   const optionsInterest = useOptionsInterest()
 
@@ -96,6 +124,14 @@ export const Home: FC = () => {
     setOpenSortType(openSortType === sortType ? null : sortType)
   }
 
+  const selectedSortInfo = useMemo(() => {
+    if (!selectedSort) {
+      return null
+    }
+
+    return sortOptions.find(({ value }) => value === selectedSort)
+  }, [selectedSort, sortOptions])
+
   return (
     <div className={s.wrapper}>
       <Swiper
@@ -114,12 +150,12 @@ export const Home: FC = () => {
           <div className={s.profile_block}>
             {/* TODO: декомпозировать */}
             <div className={s.info}>
-              {initDataState?.user?.photoUrl ? (
+              {initData?.user?.photoUrl ? (
                 <img
                   alt="avatar"
                   height={48}
                   onClick={() => navigate(AppRoutes.Profile)}
-                  src={initDataState?.user?.photoUrl}
+                  src={initData?.user?.photoUrl}
                   width={48}
                 />
               ) : (
@@ -136,8 +172,8 @@ export const Home: FC = () => {
                 onClick={() => navigate(AppRoutes.Profile)}
               >
                 <span className={s.name}>
-                  <span> {initDataState?.user?.firstName}</span>
-                  <span>{initDataState?.user?.lastName}</span>
+                  <span> {initData?.user?.firstName}</span>
+                  <span>{initData?.user?.lastName}</span>
                   <span className={s.right_arrow}>
                     <RightArrow />
                   </span>
@@ -275,7 +311,8 @@ export const Home: FC = () => {
                   </div>
                   <SortType
                     activeOption={
-                      selectedSort || t('sort', { ns: HOME_NAMESPACE })
+                      selectedSortInfo?.label ||
+                      t('sort', { ns: HOME_NAMESPACE })
                     }
                     isOpen={openSortType === 'sort'}
                     onChange={(value) => {
@@ -283,7 +320,7 @@ export const Home: FC = () => {
                       setOpenSortType(null)
                     }}
                     onToggle={() => handleToggle('sort')}
-                    options={sortOption}
+                    options={sortOptions}
                   />
                 </div>
                 <div className={s.selected_values}>
@@ -305,9 +342,9 @@ export const Home: FC = () => {
                       <CloseIcon />
                     </div>
                   )}
-                  {selectedSort && (
+                  {selectedSort && selectedSortInfo && (
                     <div className={s.selected_item} onClick={resetSort}>
-                      <span>{selectedSort}</span>
+                      <span>{selectedSortInfo.label}</span>
                       <CloseIcon />
                     </div>
                   )}

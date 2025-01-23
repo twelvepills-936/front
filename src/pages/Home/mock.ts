@@ -1,8 +1,5 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import Binance from '@/shared/assets/images/binance.png'
-import Okx from '@/shared/assets/images/okx.png'
-import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import LoveEmot from '@images/emotion.png'
 import MadEmot from '@images/madEmot.png'
@@ -39,45 +36,6 @@ export const STORIES_MOCK = () => {
   ]
 }
 
-export const PROJECT_MOCK = [
-  {
-    isSaved: true,
-    promoted: true,
-    verified: true,
-    icon: TestIcon,
-    name: 'Webflow Challenge',
-    description:
-      'Bonus reward challenge in which an affiliate has 30 days to create a post about using a cloneable to get started on their website building',
-    price: 20,
-    date: '01.01.24',
-    views: 500,
-  },
-  {
-    isSaved: false,
-    promoted: false,
-    verified: true,
-    icon: Binance,
-    name: 'Binance P2P Release',
-    description:
-      'Bonus reward challenge in which an affiliate has 30 days to create a post about new update for P2P Exchange experience',
-    price: 10,
-    date: '01.01.24',
-    views: 500,
-  },
-  {
-    isSaved: false,
-    promoted: true,
-    verified: false,
-    icon: Okx,
-    name: 'OKX P2P Update Release',
-    description:
-      'Bonus reward challenge in which an affiliate has 30 days to create a post about new update for P2P Exchange experience',
-    price: 15,
-    date: '01.01.24',
-    views: 500,
-  },
-]
-
 export const locationOptions = [
   { label: 'Dubai', value: 'Dubai' },
   { label: 'Moscow', value: 'Moscow' },
@@ -104,25 +62,33 @@ export const useSortOptions = () => {
   return useMemo(
     () => [
       {
-        label: t('sort_by_date', { ns: HOME_NAMESPACE }),
-        value: t('sort_by_date', { ns: HOME_NAMESPACE }),
+        label: t('sort_by_date_asc', { ns: HOME_NAMESPACE }),
+        value: 'createdAt_asc',
       },
       {
-        label: t('sort_by_popularity', { ns: HOME_NAMESPACE }),
-        value: t('sort_by_popularity', { ns: HOME_NAMESPACE }),
+        label: t('sort_by_date_desc', { ns: HOME_NAMESPACE }),
+        value: 'createdAt_desc',
+      },
+      // {
+      //   label: t('sort_by_popularity', { ns: HOME_NAMESPACE }),
+      //   value: t('sort_by_popularity', { ns: HOME_NAMESPACE }),
+      // },
+      // {
+      //   label: t('sort_by_alphabet', { ns: HOME_NAMESPACE }),
+      //   value: t('sort_by_alphabet', { ns: HOME_NAMESPACE }),
+      // },
+      {
+        label: t('sort_by_reward_asc', { ns: HOME_NAMESPACE }),
+        value: 'reward_asc',
       },
       {
-        label: t('sort_by_alphabet', { ns: HOME_NAMESPACE }),
-        value: t('sort_by_alphabet', { ns: HOME_NAMESPACE }),
+        label: t('sort_by_reward_desc', { ns: HOME_NAMESPACE }),
+        value: 'reward_desc',
       },
-      {
-        label: t('sort_by_price', { ns: HOME_NAMESPACE }),
-        value: t('sort_by_price', { ns: HOME_NAMESPACE }),
-      },
-      {
-        label: t('sort_by_rating', { ns: HOME_NAMESPACE }),
-        value: t('sort_by_rating', { ns: HOME_NAMESPACE }),
-      },
+      // {
+      //   label: t('sort_by_rating', { ns: HOME_NAMESPACE }),
+      //   value: t('sort_by_rating', { ns: HOME_NAMESPACE }),
+      // },
     ],
     [t]
   )

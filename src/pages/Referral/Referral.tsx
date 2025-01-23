@@ -36,7 +36,7 @@ export const Referral: FC = () => {
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
-  const clipboard = useClipboard()
+  const { copyToClipboard } = useClipboard()
 
   const handleCopyClick = () => {
     if (!initData?.id) {
@@ -45,7 +45,7 @@ export const Referral: FC = () => {
 
     const referralLink = BASE_APP_LINK + btoa(initData.id.toString())
 
-    clipboard(referralLink, () =>
+    copyToClipboard(referralLink, () =>
       openPopup({
         title: 'Referral link copied!',
         message: 'Referral link was copied to your clipboard.',
@@ -83,13 +83,13 @@ export const Referral: FC = () => {
             </span>
           </div>
           <div className={s.stats_item}>
-            <span className={s.count}>{totalEarnedFromReferrals} USDT</span>
+            <span className={s.count}>{totalEarnedFromReferrals} RUB</span>
             <span className={s.desc}>
               {t('stats_total_earned', { ns: HOME_NAMESPACE })}
             </span>
           </div>
           <div className={s.stats_item}>
-            <span className={s.count}>{totalEarnedFromReferrals} USDT</span>
+            <span className={s.count}>{totalEarnedFromReferrals} RUB</span>
             <span className={s.desc}>
               {t('stats_ready_to_get', { ns: HOME_NAMESPACE })}
             </span>

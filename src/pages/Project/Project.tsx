@@ -1,4 +1,4 @@
-import { FC, useState } from 'react'
+import { FC } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
@@ -7,8 +7,8 @@ import { useParams } from 'react-router-dom'
 import { Submit } from '@/pages/Project/components/Submit/Submit'
 import { getProject } from '@/shared/api'
 import EnergyIcon from '@/shared/assets/icons/energy.svg'
-import NotSaved from '@/shared/assets/icons/not-saved.svg'
-import Saved from '@/shared/assets/icons/saved.svg'
+// import NotSaved from '@/shared/assets/icons/not-saved.svg'
+// import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
@@ -26,11 +26,11 @@ export const Project: FC = () => {
 
   const { id } = useParams()
 
-  const [isSaved, setIsSaved] = useState<boolean>(false)
+  // const [isSaved, setIsSaved] = useState<boolean>(false)
 
   const { platform } = retrieveLaunchParams()
 
-  const clipboard = useClipboard()
+  const { copyToClipboard } = useClipboard()
 
   const { data: projectData, isSuccess: isProjectDataLoaded } = useQuery({
     queryKey: ['project'],
@@ -52,7 +52,7 @@ export const Project: FC = () => {
       return
     }
 
-    clipboard(referralLink, () =>
+    copyToClipboard(referralLink, () =>
       alert('You have been successfully copied your FaceBase referral link!')
     )
   }
@@ -64,12 +64,13 @@ export const Project: FC = () => {
         <div className={s.bg}>
           <Container>
             <div className={s.top}>
-              <div
+              {/* <div
                 className={s.saved}
                 onClick={() => setIsSaved((prev) => !prev)}
               >
                 {isSaved ? <Saved /> : <NotSaved />}
-              </div>
+              </div> */}
+              <div></div>
               <div className={s.shared} onClick={handleShareClick}>
                 <Share />
               </div>

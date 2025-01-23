@@ -1,6 +1,7 @@
 import { FC, useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 // import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
+import { readTextFromClipboard } from '@telegram-apps/sdk-react'
 import classNames from 'classnames'
 // import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useTranslation } from 'react-i18next'
@@ -65,18 +66,12 @@ export const Submit: FC<SubmitProps> = (props) => {
       (proposal) => proposal.projectId === projectId
     )
 
-    console.log(proposalByProjectId)
-
     return proposalByProjectId
   }, [projectId, userInfo])
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const [step, setStep] = useState(1)
-
-  // const { initData } = retrieveLaunchParams()
-
-  // const { closeModal } = useModalQueue()
 
   const onNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
 
@@ -106,6 +101,14 @@ export const Submit: FC<SubmitProps> = (props) => {
       attachments: '',
     })
   }, [createProposalMutate, projectId, selectedChannel, typedERID, userInfo])
+
+  const handlePasteClick = useCallback(async () => {
+    const pastedText = await readTextFromClipboard()
+
+    if (pastedText) {
+      setTypedERID(pastedText)
+    }
+  }, [])
 
   const currentStepContent = useMemo(() => {
     switch (currentProposal?.status.value) {
@@ -232,7 +235,7 @@ export const Submit: FC<SubmitProps> = (props) => {
                 placeholder="ERID"
                 value={typedERID}
               />
-              <div className={s.erid_btn}>
+              <div className={s.erid_btn} onClick={handlePasteClick}>
                 {t('paste', { ns: HOME_NAMESPACE })} ERID
               </div>
             </div>
@@ -248,10 +251,11 @@ export const Submit: FC<SubmitProps> = (props) => {
         )
     }
   }, [
-    currentProposal,
+    currentProposal?.status.value,
+    handlePasteClick,
     handleSubmitPublication,
     projectReward,
-    selectedChannel,
+    selectedChannel?._id,
     step,
     t,
     typedERID,

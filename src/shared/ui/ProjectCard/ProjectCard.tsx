@@ -1,12 +1,12 @@
-import { FC, useState } from 'react'
+import { FC } from 'react'
 import { popup, useLaunchParams } from '@telegram-apps/sdk-react'
 import { t } from 'i18next'
 import { useNavigate } from 'react-router-dom'
 import { IProject } from '@/shared/api/types'
 import CalendarIcon from '@/shared/assets/icons/calendar.svg'
 import EnergyIcon from '@/shared/assets/icons/energy.svg'
-import NotSaved from '@/shared/assets/icons/not-saved.svg'
-import Saved from '@/shared/assets/icons/saved.svg'
+// import NotSaved from '@/shared/assets/icons/not-saved.svg'
+// import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
 // import TgMiniIcon from '@/shared/assets/icons/tg-mini.svg'
 import UsersIcon from '@/shared/assets/icons/users.svg'
@@ -18,20 +18,20 @@ import s from './ProjectCard.module.scss'
 
 const IS_PROMOTED = true
 // const IS_VERIFIED = true
-const IS_SAVED = true
+// const IS_SAVED = true
 
 export const ProjectCard: FC<IProject> = (props) => {
   const { description, title, reward, _id } = props
 
-  const [saveed, setSaved] = useState(true)
+  // const [saveed, setSaved] = useState(true)
 
   const navigate = useNavigate()
   const launchParams = useLaunchParams()
-  const clipboard = useClipboard()
+  const { copyToClipboard } = useClipboard()
 
-  const handleSave = () => {
-    setSaved((prev) => !prev)
-  }
+  // const handleSave = () => {
+  //   setSaved((prev) => !prev)
+  // }
 
   const handleCopyReferralLinkClick = () => {
     const referralLink = 'referralLink'
@@ -49,7 +49,7 @@ export const ProjectCard: FC<IProject> = (props) => {
       return
     }
 
-    clipboard(referralLink, () =>
+    copyToClipboard(referralLink, () =>
       popup.open({
         title: 'Referral link copied!',
         message: t('successCopy', { ns: referralLink }),
@@ -100,9 +100,9 @@ export const ProjectCard: FC<IProject> = (props) => {
       <div className={s.footer_block}>
         <span className={s.price}>{reward} RUB</span>
         <div className={s.saved}>
-          <div onClick={handleSave}>
+          {/* <div onClick={handleSave}>
             {IS_SAVED === saveed ? <Saved /> : <NotSaved />}
-          </div>
+          </div> */}
           <div onClick={handleCopyReferralLinkClick}>
             <Share />
           </div>

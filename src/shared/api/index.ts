@@ -9,8 +9,14 @@ import {
 } from './types'
 import { ApiRoutes } from '../constants/api'
 
-export const getProjects = async () => {
-  const { data } = await $api.get<IProject[]>(ApiRoutes.GetProjects)
+export const getProjects = async (params?: {
+  theme?: string
+  location?: string
+  platform?: string
+  sortBy?: string
+  sortOrder?: string
+}) => {
+  const { data } = await $api.get<IProject[]>(ApiRoutes.GetProjects, { params })
 
   return data
 }
