@@ -8,6 +8,6 @@ export function getAuthHeaders() {
   }
 
   return {
-    Authorization: btoa(initDataRaw),
+    Authorization: `Bearer ${btoa(initDataRaw)}`,
   }
 }
