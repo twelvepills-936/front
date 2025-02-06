@@ -76,7 +76,11 @@ export const Project: FC = () => {
               </div>
             </div>
             <div className={s.header}>
-              <img alt="icon-project" className={s.icon} src={TestIcon} />
+              <img
+                alt="icon-project"
+                className={s.icon}
+                src={projectData?.image ? projectData?.image : TestIcon}
+              />
               <div className={s.achievements}>
                 {IS_PROMOTED && (
                   <div className={s.achievement}>
@@ -97,16 +101,20 @@ export const Project: FC = () => {
             />
           </div>
           <div className={s.info}>
-            <div className={s.info_header}>
-              {t('briefing', { ns: HOME_NAMESPACE })}
-            </div>
-            <div className={s.info_contents}>
-              <div className={s.info_content}>
-                <p className={s.info_content_label}>
-                  {t('text', { ns: HOME_NAMESPACE })}
-                </p>
-              </div>
-            </div>
+            {projectData?.briefing && (
+              <>
+                <div className={s.info_header}>
+                  {t('briefing', { ns: HOME_NAMESPACE })}
+                </div>
+                <div className={s.info_contents}>
+                  <div className={s.info_content}>
+                    <p className={s.info_content_label}>
+                      {projectData?.briefing}
+                    </p>
+                  </div>
+                </div>
+              </>
+            )}
 
             {projectData.rules.length > 0 && (
               <>

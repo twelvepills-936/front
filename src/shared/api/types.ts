@@ -10,6 +10,8 @@ export interface IProject {
   description: string
   location: string
   theme: string
+  image?: string
+  briefing?: string
   platform: string
   subscribers: number
   reward: number
