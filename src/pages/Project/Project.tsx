@@ -41,7 +41,10 @@ export const Project: FC = () => {
   const handleShareClick = () => {
     const isMobile = platform === 'ios' || platform === 'android'
 
-    const referralLink = 'https://t.me/facebase_dev_bot'
+    const decodedShareCode = btoa(`projectId|${id}`)
+
+    const referralLink =
+      import.meta.env.VITE_TG_APP_LINK + `?startapp=${decodedShareCode}`
 
     if (isMobile && navigator?.share) {
       navigator.share({
