@@ -83,7 +83,10 @@ export const Home: FC = () => {
 
       if (type === 'projectId') {
         setIsStartParamNavigateDone(true)
-        navigate(AppRoutes.Project.replace(':id', value))
+
+        setTimeout(() => {
+          navigate(AppRoutes.Project.replace(':id', value))
+        }, 1000)
       }
     }
   }, [isStartParamNavigateDone, navigate, startParam])
