@@ -1,4 +1,10 @@
-import { createContext, FC, PropsWithChildren, useContext } from 'react'
+import {
+  createContext,
+  FC,
+  PropsWithChildren,
+  useContext,
+  useState,
+} from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { checkUserRegistration, getUser, getUserWallet } from '@/shared/api'
 import { IUser, IWallet } from '@/shared/api/types'
@@ -8,6 +14,8 @@ type UserContextType = {
   refetchUserInfo: () => void
   wallet: IWallet | null
   refetchWalletInfo: () => void
+  isStartParamNavigateDone: boolean
+  updateStartParamNavigateDone: (isNavigated: boolean) => void
 }
 
 const UserContext = createContext<UserContextType>({
@@ -15,10 +23,15 @@ const UserContext = createContext<UserContextType>({
   refetchUserInfo: () => {},
   wallet: null,
   refetchWalletInfo: () => {},
+  isStartParamNavigateDone: false,
+  updateStartParamNavigateDone: () => {},
 })
 
 export const UserProvider: FC<PropsWithChildren> = (props) => {
   const { children } = props
+
+  const [isStartParamNavigateDone, setIsStartParamNavigateDone] =
+    useState<boolean>(false)
 
   useQuery({
     queryKey: ['registration'],
@@ -44,6 +57,8 @@ export const UserProvider: FC<PropsWithChildren> = (props) => {
         refetchUserInfo,
         wallet: userWalletData || null,
         refetchWalletInfo,
+        isStartParamNavigateDone,
+        updateStartParamNavigateDone: setIsStartParamNavigateDone,
       }}
     >
       {children}

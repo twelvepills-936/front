@@ -37,9 +37,6 @@ export const Home: FC = () => {
     'Explore' | 'Submitted'
   >('Explore')
 
-  const [isStartParamNavigateDone, setIsStartParamNavigateDone] =
-    useState<boolean>(false)
-
   // const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
 
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
@@ -75,21 +72,29 @@ export const Home: FC = () => {
     },
   })
 
-  const { user: userInfo, wallet } = useUserContext()
+  const {
+    user: userInfo,
+    wallet,
+    isStartParamNavigateDone,
+    updateStartParamNavigateDone,
+  } = useUserContext()
 
   useEffect(() => {
     if (startParam && !isStartParamNavigateDone) {
       const [type, value] = atob(startParam).split('|')
 
       if (type === 'projectId') {
-        setIsStartParamNavigateDone(true)
+        updateStartParamNavigateDone(true)
 
-        setTimeout(() => {
-          navigate(AppRoutes.Project.replace(':id', value))
-        }, 1000)
+        navigate(AppRoutes.Project.replace(':id', value))
       }
     }
-  }, [isStartParamNavigateDone, navigate, startParam])
+  }, [
+    isStartParamNavigateDone,
+    navigate,
+    startParam,
+    updateStartParamNavigateDone,
+  ])
 
   const handleStatusTabClick = (tab: 'Explore' | 'Submitted') => {
     setActiveStatusTab(tab)
