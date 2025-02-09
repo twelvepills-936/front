@@ -106,7 +106,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
                 value={channelName}
               />
             </div>
-
+            <div className={s.line} />
             <div className={s.type_item}>
               <span className={s.title_item}>Platform</span>
               <SortType
@@ -132,7 +132,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
         <p className={s.sub_title}>Settings</p>
         <div className={s.types}>
           <div className={s.card}>
-            <div className={s.type_item}>
+            {/* <div className={s.type_item}>
               <span className={s.title_item}>Type</span>
               <SortType
                 activeOption={type}
@@ -144,8 +144,8 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
                 isOpen={openSortType === 'type'}
                 onToggle={() => handleToggle('type')}
               />
-            </div>
-            <div className={s.line} />
+            </div> */}
+
             <div className={s.type_item}>
               <span className={s.title_item}>Theme</span>
               <SortType
