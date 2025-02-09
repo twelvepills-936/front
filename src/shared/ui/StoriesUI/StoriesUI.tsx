@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { IStories } from '@/shared/models/Stories'
-import Arrow from '@images/icons/arrow.svg'
+// import Arrow from '@images/icons/arrow.svg'
 import s from './StoriesUI.module.scss'
 
 type StoriesProps = {
@@ -10,7 +10,7 @@ type StoriesProps = {
 export const StoriesUI: FC<StoriesProps> = (props) => {
   const { storiesData } = props
 
-  const { id, text, bg, icon } = storiesData
+  const { id, text, bg } = storiesData
 
   const handleOnClick = () => {
     const url = 'https://basebot.webflow.io'
@@ -18,16 +18,17 @@ export const StoriesUI: FC<StoriesProps> = (props) => {
   }
 
   return (
-    <div onClick={handleOnClick} key={id} className={s.emotion_wrapper}>
+    <div key={id} className={s.emotion_wrapper} onClick={handleOnClick}>
       <div
-        className={s.emotion_wrap}
         style={{
           background: bg,
+          backgroundSize: 'cover',
         }}
+        className={s.emotion_wrap}
       >
         <p className={s.emotion_text}>{text}</p>
-        <Arrow />
-        <img alt="Emotion" src={icon} />
+        {/* <Arrow />
+        <img alt="Emotion" src={icon} /> */}
       </div>
     </div>
   )
