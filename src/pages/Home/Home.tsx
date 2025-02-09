@@ -23,7 +23,6 @@ import {
   platformOptions,
   STORIES_MOCK,
   useOptionsInterest,
-  useOptionsLocation,
   useSortOptions,
 } from './mock'
 import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
@@ -112,7 +111,7 @@ export const Home: FC = () => {
 
   const optionsInterest = useOptionsInterest()
 
-  const optionsLocation = useOptionsLocation()
+  // const optionsLocation = useOptionsLocation()
 
   // const filteredProjects = PROJECT_MOCK.filter((project) =>
   //   activeAllTab === 'All' ? true : project.isSaved
@@ -257,7 +256,7 @@ export const Home: FC = () => {
                       onToggle={() => handleToggle('theme')}
                       options={optionsInterest}
                     />
-                    <SortType
+                    {/* <SortType
                       activeOption={
                         selectedLocation ||
                         t('location', { ns: HOME_NAMESPACE })
@@ -269,7 +268,7 @@ export const Home: FC = () => {
                       }}
                       onToggle={() => handleToggle('location')}
                       options={optionsLocation}
-                    />
+                    /> */}
                     <SortType
                       activeOption={
                         selectedPlatform ||

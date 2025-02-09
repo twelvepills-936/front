@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: $BG_COLOR;
+  background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
   padding-bottom: 10px;
 }
@@ -53,9 +53,9 @@
   justify-content: center;
   flex-direction: column;
   gap: 4px;
-  width: 33.3%;
+  width: 49%;
   color: $TEXT_COLOR;
-  background-color: $BG-SECONDARY_COLOR;
+  background-color: $BG_COLOR;
   padding: 7px 19.5px 8px 19.5px;
   border-radius: 12px;
 }

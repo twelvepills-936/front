@@ -145,7 +145,7 @@ export const Submit: FC<SubmitProps> = (props) => {
                 </div>
               </div>
               <div className={s.reward_right}>
-                <span className={s.price}>{projectReward} RUB</span>
+                <span className={s.price}>{projectReward} ₽</span>
                 <span className={s.status}>
                   {t('received', { ns: HOME_NAMESPACE })}
                 </span>
