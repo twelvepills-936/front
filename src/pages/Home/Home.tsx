@@ -24,7 +24,6 @@ import {
   platformOptions,
   STORIES_MOCK,
   useOptionsInterest,
-  useOptionsLocation,
   useSortOptions,
 } from './mock'
 import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
@@ -112,7 +111,7 @@ export const Home: FC = () => {
 
   const optionsInterest = useOptionsInterest()
 
-  const optionsLocation = useOptionsLocation()
+  // const optionsLocation = useOptionsLocation()
 
   // const filteredProjects = PROJECT_MOCK.filter((project) =>
   //   activeAllTab === 'All' ? true : project.isSaved
@@ -218,9 +217,7 @@ export const Home: FC = () => {
                 className={s.money}
                 onClick={() => navigate(AppRoutes.Wallet)}
               >
-                <span className={s.usdt_count}>
-                  {wallet?.balance.toFixed(2) || 0} RUB
-                </span>
+                <span className={s.usdt_count}>{wallet?.balance || 0} ₽</span>
                 <span>{t('earn_money', { ns: HOME_NAMESPACE })}</span>
                 <div className={s.up_arrow}>
                   <UpArrow />
@@ -290,7 +287,7 @@ export const Home: FC = () => {
                       onToggle={() => handleToggle('theme')}
                       options={optionsInterest}
                     />
-                    <SortType
+                    {/* <SortType
                       activeOption={
                         selectedLocation ||
                         t('location', { ns: HOME_NAMESPACE })
@@ -302,7 +299,7 @@ export const Home: FC = () => {
                       }}
                       onToggle={() => handleToggle('location')}
                       options={optionsLocation}
-                    />
+                    /> */}
                     <SortType
                       activeOption={
                         selectedPlatform ||

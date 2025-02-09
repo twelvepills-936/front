@@ -83,15 +83,9 @@ export const Referral: FC = () => {
             </span>
           </div>
           <div className={s.stats_item}>
-            <span className={s.count}>{totalEarnedFromReferrals} RUB</span>
+            <span className={s.count}>{totalEarnedFromReferrals || 0} ₽</span>
             <span className={s.desc}>
               {t('stats_total_earned', { ns: HOME_NAMESPACE })}
-            </span>
-          </div>
-          <div className={s.stats_item}>
-            <span className={s.count}>{totalEarnedFromReferrals} RUB</span>
-            <span className={s.desc}>
-              {t('stats_ready_to_get', { ns: HOME_NAMESPACE })}
             </span>
           </div>
         </div>
@@ -101,7 +95,6 @@ export const Referral: FC = () => {
         <div className={s.referrals_block}>
           <div className={s.title_block}>
             <span className={s.title}>
-              {' '}
               {t('referrals', { ns: HOME_NAMESPACE })}
             </span>
             {/* <SortType
