@@ -1,6 +1,7 @@
 export interface IStories {
   id: string
-  text: string
+  text?: string
   bg: string
-  icon: string
+  icon?: string
+  onClick?: () => void
 }

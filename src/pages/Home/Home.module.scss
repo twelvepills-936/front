@@ -75,14 +75,16 @@
     color: $TEXT_COLOR;
   }
 }
-
 .activity_items {
-  width: 100%;
-  height: 100%;
-  padding: 16px 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  padding-top: 16px;
+}
+
+.activity_items > div {
+  flex: 0 0 49%;
+  margin-bottom: 8px;
 }
 
 .left_items {

@@ -120,5 +120,12 @@
   "response": "1. Response",
   "proposal": "2. Publication",
   "result": "3. Confirmation",
-  "disconnect": "Disconnect"
+  "disconnect": "Disconnect",
+  "bloggers": "bloggers",
+  "invited": "Invited",
+  "earn": "Earned",
+  "salesDepartment": "Sales department",
+  "forBusiness": "For business",
+  "manager": "Manager",
+  "forBloggers": "For bloggers"
 }

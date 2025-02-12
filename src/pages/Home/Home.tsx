@@ -7,10 +7,8 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { getProjects } from '@/shared/api'
 import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
-import PluseIcon from '@/shared/assets/icons/pluse-icon.svg'
 import RightArrow from '@/shared/assets/icons/right-arrow.svg'
 import SettingsIcon from '@/shared/assets/icons/settings.svg'
-import UpArrow from '@/shared/assets/icons/up-arrow.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
@@ -21,12 +19,14 @@ import CloseIcon from '@images/icons/close.svg'
 import s from './Home.module.scss'
 import 'swiper/css'
 import {
+  INFO_BLOCK_MOCK,
   platformOptions,
   STORIES_MOCK,
   useOptionsInterest,
   useSortOptions,
 } from './mock'
 import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
+import { InfoBlock } from './components/InfoBlock/InfoBlock'
 
 export const Home: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
@@ -102,10 +102,10 @@ export const Home: FC = () => {
   // const handleAllTabClick = (tab: 'All' | 'Saved') => {
   //   setActiveAllTab(tab)
   // }
-  const handleSubmitProject = () => {
-    const url = 'https://basebot.webflow.io/account/form'
-    window.open(url, '_blank')
-  }
+  // const handleSubmitProject = () => {
+  //   const url = 'https://basebot.webflow.io/account/form'
+  //   window.open(url, '_blank')
+  // }
 
   const sortOptions = useSortOptions()
 
@@ -126,6 +126,8 @@ export const Home: FC = () => {
   const resetSort = () => setSelectedSort(null)
 
   const storiesData = STORIES_MOCK()
+
+  const infoBlockData = INFO_BLOCK_MOCK(userInfo, wallet)
 
   const handleToggle = (sortType: string) => {
     setOpenSortType(openSortType === sortType ? null : sortType)
@@ -199,42 +201,9 @@ export const Home: FC = () => {
             </div>
           </div>
           <div className={s.activity_items}>
-            <div className={s.left_items}>
-              <div
-                className={s.invite_block}
-                onClick={() => navigate(AppRoutes.Referral)}
-              >
-                <span className={s.invite_block_text}>
-                  {userInfo?.referrals.length || 0}{' '}
-                  {t('referrals', { ns: HOME_NAMESPACE })}
-                </span>
-                <span>{t('invite_friends', { ns: HOME_NAMESPACE })}</span>
-                <div className={s.up_arrow}>
-                  <UpArrow />
-                </div>
-              </div>
-              <div
-                className={s.money}
-                onClick={() => navigate(AppRoutes.Wallet)}
-              >
-                <span className={s.usdt_count}>{wallet?.balance || 0} ₽</span>
-                <span>{t('earn_money', { ns: HOME_NAMESPACE })}</span>
-                <div className={s.up_arrow}>
-                  <UpArrow />
-                </div>
-              </div>
-            </div>
-            <div className={s.submit_project} onClick={handleSubmitProject}>
-              <span className={s.submit_text_title}>
-                {t('submit_project', { ns: HOME_NAMESPACE })}
-              </span>
-              <span className={s.submit_text_sub_title}>
-                {t('fill_the_form', { ns: HOME_NAMESPACE })}
-              </span>
-              <div className={s.pluse_icon}>
-                <PluseIcon />
-              </div>
-            </div>
+            {infoBlockData.map((item) => (
+              <InfoBlock infoBlockData={item} />
+            ))}
           </div>
           <div className={s.filters}>
             <div className={s.filter_status}>
