@@ -5,10 +5,11 @@ import {
   useSignal,
 } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
+import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import { RefModal } from '@/features/Modals/RefModal/RefModal'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
+import animationData from '@/shared/assets/images/lottie/referralLottie.json'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
@@ -68,7 +69,12 @@ export const Referral: FC = () => {
     <div className={s.wrapper}>
       <BackButton />
       <div className={s.top_block}>
-        <FaceBaseIcon />
+        <Lottie
+          animationData={animationData}
+          autoplay={true}
+          loop={true}
+          style={{ width: 80, height: 80 }}
+        />
         <h1>{t('referral_program', { ns: HOME_NAMESPACE })}</h1>
         <span>{t('referral_description', { ns: HOME_NAMESPACE })}</span>
       </div>
