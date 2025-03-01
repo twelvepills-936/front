@@ -1,14 +1,15 @@
-import { FC } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { FC, useMemo } from 'react'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { Submit } from '@/pages/Project/components/Submit/Submit'
-import { getProject } from '@/shared/api'
+import { useUserContext } from '@/providers/UserProvider/UserProvider'
+import { getProject, saveProject, unSaveProject } from '@/shared/api'
 import EnergyIcon from '@/shared/assets/icons/energy.svg'
-// import NotSaved from '@/shared/assets/icons/not-saved.svg'
-// import Saved from '@/shared/assets/icons/saved.svg'
+import NotSaved from '@/shared/assets/icons/not-saved.svg'
+import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
@@ -32,11 +33,51 @@ export const Project: FC = () => {
 
   const { copyToClipboard } = useClipboard()
 
+  const { user, refetchUserInfo } = useUserContext()
+
   const { data: projectData, isSuccess: isProjectDataLoaded } = useQuery({
     queryKey: ['project'],
     queryFn: () => getProject(id!),
     enabled: !!id,
   })
+
+  const isProjectSaved = useMemo(() => {
+    if (!user) {
+      return false
+    }
+
+    return user.saved_projects.some((savedProject) => savedProject._id === id)
+  }, [id, user])
+
+  const { mutate: saveCurrentProject } = useMutation({
+    mutationKey: ['saveProject'],
+    mutationFn: () => saveProject(id!),
+    onSuccess: () => {
+      alert('Project successfully saved!')
+
+      refetchUserInfo()
+    },
+  })
+
+  const { mutate: unSaveCurrentProject } = useMutation({
+    mutationKey: ['unSaveProject'],
+    mutationFn: () => unSaveProject(id!),
+    onSuccess: () => {
+      alert('Project successfully unsaved!')
+
+      refetchUserInfo()
+    },
+  })
+
+  const handleSaveClick = () => {
+    if (isProjectSaved) {
+      unSaveCurrentProject()
+
+      return
+    }
+
+    saveCurrentProject()
+  }
 
   const handleShareClick = () => {
     const isMobile = platform === 'ios' || platform === 'android'
@@ -67,12 +108,9 @@ export const Project: FC = () => {
         <div className={s.bg}>
           <Container>
             <div className={s.top}>
-              {/* <div
-                className={s.saved}
-                onClick={() => setIsSaved((prev) => !prev)}
-              >
-                {isSaved ? <Saved /> : <NotSaved />}
-              </div> */}
+              <div className={s.saved} onClick={handleSaveClick}>
+                {isProjectSaved ? <Saved /> : <NotSaved />}
+              </div>
               <div></div>
               <div className={s.shared} onClick={handleShareClick}>
                 <Share />

@@ -45,15 +45,15 @@ export const locationOptions = [
 export const platformOptions = [
   { label: 'Telegram', value: 'Telegram' },
   { label: 'Instagram', value: 'Instagram' },
-  { label: 'Facebook', value: 'Facebook' },
-  { label: 'TikTok', value: 'TikTok' },
-  { label: 'Twitch', value: 'Twitch' },
-  { label: 'ВКонтакте', value: 'Vkontakte' },
-  { label: 'Rutube', value: 'Rutube' },
-  { label: 'X', value: 'X' },
+  // { label: 'Facebook', value: 'Facebook' },
+  // { label: 'TikTok', value: 'TikTok' },
+  // { label: 'Twitch', value: 'Twitch' },
+  // { label: 'ВКонтакте', value: 'Vkontakte' },
+  // { label: 'Rutube', value: 'Rutube' },
   { label: 'YouTube', value: 'YouTube' },
-  { label: 'Dzen', value: 'Dzen' },
-  { label: 'LinkedIn', value: 'LinkedIn' },
+  { label: 'X', value: 'X' },
+  // { label: 'Dzen', value: 'Dzen' },
+  // { label: 'LinkedIn', value: 'LinkedIn' },
 ]
 
 export const useSortOptions = () => {
