@@ -1,37 +1,96 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import { IUser, IWallet } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
-import LoveEmot from '@images/emotion.png'
-import MadEmot from '@images/madEmot.png'
-import StarEmot from '@images/starEmot.png'
+import { AppRoutes } from '@/shared/constants/routes'
+import Arrow from '@images/arrowRight.png'
+// import LoveEmot from '@images/emotion.png'
+import Base from '@images/base.png'
+// import MadEmot from '@images/madEmot.png'
+// import StarEmot from '@images/starEmot.png'
+import Three from '@images/three.png'
 
 export const STORIES_MOCK = () => {
-  const { t } = useTranslation(HOME_NAMESPACE)
+  // const { t } = useTranslation(HOME_NAMESPACE)
 
   return [
     {
       id: '1',
-      text: t('firstStory', { ns: HOME_NAMESPACE }),
+      icon: '',
+      bg: `url(${Base})`,
+    },
+    // {
+    //   id: '1',
+    //   text: t('firstStory', { ns: HOME_NAMESPACE }),
+    //   bg: 'linear-gradient(135deg, #04CE9B 0%, #64E408 100%)',
+    //   icon: LoveEmot,
+    // },
+    // {
+    //   id: '2',
+    //   text: t('twoStory', { ns: HOME_NAMESPACE }),
+    //   bg: 'linear-gradient(135deg, #CE9FFC 0%, #7367F0 100%)',
+    //   icon: MadEmot,
+    // },
+    // {
+    //   id: '3',
+    //   text: t('threeStory', { ns: HOME_NAMESPACE }),
+    //   bg: 'linear-gradient(135deg, #FF6A28 0%, #FE2F57 100%)',
+    //   icon: StarEmot,
+    // },
+    // {
+    //   id: '4',
+    //   text: t('fourStory', { ns: HOME_NAMESPACE }),
+    //   bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
+    //   icon: LoveEmot,
+    // },
+  ]
+}
+
+export const INFO_BLOCK_MOCK = (
+  userInfo: IUser | null,
+  wallet: IWallet | null
+) => {
+  const { t } = useTranslation(HOME_NAMESPACE)
+
+  const navigate = useNavigate()
+
+  return [
+    {
+      id: '1',
+      title: `${userInfo?.referrals.length || 0} ${t('bloggers', { ns: HOME_NAMESPACE })}`,
+      subtitle: t('invited', { ns: HOME_NAMESPACE }),
       bg: 'linear-gradient(135deg, #04CE9B 0%, #64E408 100%)',
-      icon: LoveEmot,
+      onClick: () => navigate(AppRoutes.Referral),
+      icon: Three,
     },
     {
       id: '2',
-      text: t('twoStory', { ns: HOME_NAMESPACE }),
+      title: `${wallet?.balance || 0} ₽`,
+      subtitle: t('earn', { ns: HOME_NAMESPACE }),
       bg: 'linear-gradient(135deg, #CE9FFC 0%, #7367F0 100%)',
-      icon: MadEmot,
+      onClick: () => navigate(AppRoutes.Wallet),
+      icon: Three,
     },
     {
       id: '3',
-      text: t('threeStory', { ns: HOME_NAMESPACE }),
-      bg: 'linear-gradient(135deg, #FF6A28 0%, #FE2F57 100%)',
-      icon: StarEmot,
+      title: t('salesDepartment', { ns: HOME_NAMESPACE }),
+      subtitle: t('forBusiness', { ns: HOME_NAMESPACE }),
+      bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
+      onClick: () => {
+        window.open('https://t.me/facebasesales', '_blank')
+      },
+      icon: Arrow,
     },
     {
       id: '4',
-      text: t('fourStory', { ns: HOME_NAMESPACE }),
-      bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
-      icon: LoveEmot,
+      title: t('manager', { ns: HOME_NAMESPACE }),
+      subtitle: t('forBloggers', { ns: HOME_NAMESPACE }),
+      bg: 'linear-gradient(135deg, #FF6A28 0%, #FE2F57 100%)',
+      onClick: () => {
+        window.open('https://t.me/facebasesupport', '_blank')
+      },
+      icon: Arrow,
     },
   ]
 }

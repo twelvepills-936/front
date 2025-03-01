@@ -119,5 +119,12 @@
   "cancel": "Отмена",
   "response": "1. Ответ",
   "proposal": "2. Предложение",
-  "result": "3. Результат"
+  "result": "3. Результат",
+  "bloggers": "блогеров",
+  "invited": "Пришлашено",
+  "earn": "Заработано",
+  "salesDepartment": "Отдел продаж",
+  "forBusiness": "Для бизнеса",
+  "manager": "Менеджер",
+  "forBloggers": "Для блогеров"
 }

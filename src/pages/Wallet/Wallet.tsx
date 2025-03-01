@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'framer-motion'
+import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import {
   WITHDRAW_MODAL,
@@ -9,7 +10,7 @@ import {
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { createWithdrawal } from '@/shared/api'
-import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
+import animationData from '@/shared/assets/images/lottie/walletLottie.json'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
@@ -109,7 +110,12 @@ export const Wallet = () => {
     <div className={s.wrapper}>
       <BackButton />
       <div className={s.header}>
-        <FaceBaseIcon />
+        <Lottie
+          animationData={animationData}
+          autoplay={true}
+          loop={true}
+          style={{ width: 80, height: 80 }}
+        />
         <p className={s.header_info}>
           FaceBase {t('wallet', { ns: HOME_NAMESPACE })}
         </p>
@@ -117,16 +123,16 @@ export const Wallet = () => {
       </div>
       <div className={s.connect_wrapper}>
         <div className={s.balance_info} style={{ marginBottom: '6px' }}>
-          <p className={s.balance_count}> {wallet?.balance.toFixed(2)} RUB</p>
+          <p className={s.balance_count}> {wallet?.balance.toFixed(2)} ₽</p>
           <p className={s.balance_description}>Balance</p>
         </div>
         <div className={s.balance}>
           <div className={s.balance_info}>
-            <p className={s.balance_count}> {wallet?.total_earned} RUB</p>
+            <p className={s.balance_count}> {wallet?.total_earned} ₽</p>
             <p className={s.balance_description}>Total earned</p>
           </div>
           <div className={s.balance_info}>
-            <p className={s.balance_count}>{wallet?.balance_available} RUB</p>
+            <p className={s.balance_count}>{wallet?.balance_available} ₽</p>
             <p className={s.balance_description}>Ready to withdraw</p>
           </div>
         </div>
@@ -151,9 +157,7 @@ export const Wallet = () => {
                 transition={{ duration: 0.2 }}
               >
                 <div className={s.wallet_form}>
-                  <p className={s.wallet_title}>
-                    Insert your RUB TRC-20 address
-                  </p>
+                  <p className={s.wallet_title}>Insert your ₽ TRC-20 address</p>
                   <input
                     className={s.input}
                     onChange={handleInputChange}
@@ -203,7 +207,7 @@ export const Wallet = () => {
           </AnimatePresence>
           <Button className={s.receive_btn} onClick={handleMainButtonClick}>
             {t('withdraw', { ns: HOME_NAMESPACE })} {wallet?.balance_available}{' '}
-            RUB
+            ₽
           </Button>
         </div>
       </div>

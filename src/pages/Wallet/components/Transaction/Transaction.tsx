@@ -35,7 +35,7 @@ export const Transaction: FC<ITransaction> = (props) => {
           [s.waiting]: status === 'pending',
         })}
       >
-        <p className={s.transaction_item_status_money}>{amount} RUB</p>
+        <p className={s.transaction_item_status_money}>{amount} ₽</p>
         <p className={s.transaction_item_status_info}>{capitalize(status)}</p>
       </div>
     </div>
