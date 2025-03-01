@@ -36,7 +36,7 @@ export const Home: FC = () => {
     'Explore' | 'Submitted'
   >('Explore')
 
-  // const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
+  const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
 
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
 
@@ -228,7 +228,7 @@ export const Home: FC = () => {
             {(activeStatusTab === 'Explore' ||
               activeStatusTab === t('explore', { ns: HOME_NAMESPACE })) && (
               <>
-                {/* <div className={s.filter_all}>
+                <div className={s.filter_all}>
                   <p
                     className={activeAllTab === 'All' ? s.active : s.inactive}
                     onClick={() => handleAllTabClick('All')}
@@ -241,10 +241,11 @@ export const Home: FC = () => {
                   >
                     {t('saved', { ns: HOME_NAMESPACE })}
                   </p>
-                </div> */}
-                <div className={s.filter_selects}>
-                  <div className={s.filter_select}>
-                    <SortType
+                </div>
+                {activeAllTab !== 'Saved' && (
+                  <div className={s.filter_selects}>
+                    <div className={s.filter_select}>
+                       <SortType
                       activeOption={t(selectedTheme || 'theme', {
                         ns: HOME_NAMESPACE,
                       })}
@@ -269,34 +270,23 @@ export const Home: FC = () => {
                       onToggle={() => handleToggle('location')}
                       options={optionsLocation}
                     /> */}
+                    </div>
                     <SortType
                       activeOption={
-                        selectedPlatform ||
-                        t('platform', { ns: HOME_NAMESPACE })
+                        selectedSortInfo?.label ||
+                        t('sort', { ns: HOME_NAMESPACE })
                       }
-                      isOpen={openSortType === 'platform'}
+                      isOpen={openSortType === 'sort'}
                       onChange={(value) => {
-                        setSelectedPlatform(value)
+                        setSelectedSort(value)
                         setOpenSortType(null)
                       }}
-                      onToggle={() => handleToggle('platform')}
-                      options={platformOptions}
+                      onToggle={() => handleToggle('sort')}
+                      options={sortOptions}
                     />
                   </div>
-                  <SortType
-                    activeOption={
-                      selectedSortInfo?.label ||
-                      t('sort', { ns: HOME_NAMESPACE })
-                    }
-                    isOpen={openSortType === 'sort'}
-                    onChange={(value) => {
-                      setSelectedSort(value)
-                      setOpenSortType(null)
-                    }}
-                    onToggle={() => handleToggle('sort')}
-                    options={sortOptions}
-                  />
-                </div>
+                )}
+
                 <div className={s.selected_values}>
                   {selectedTheme && (
                     <div className={s.selected_item} onClick={resetTheme}>
@@ -329,12 +319,28 @@ export const Home: FC = () => {
         </div>
       </Container>
       {activeStatusTab !== 'Submitted' &&
-        activeStatusTab !== t('submitted', { ns: HOME_NAMESPACE }) && (
+        activeStatusTab !== t('submitted', { ns: HOME_NAMESPACE }) &&
+        activeAllTab !== 'Saved' && (
           <Container>
             <div style={{ paddingTop: 20 }}>
               {projects?.map((project) => (
                 <ProjectCard key={project._id} {...project} />
               ))}
+            </div>
+          </Container>
+        )}
+
+      {activeStatusTab !== 'Submitted' &&
+        activeStatusTab !== t('submitted', { ns: HOME_NAMESPACE }) &&
+        activeAllTab === 'Saved' && (
+          <Container>
+            <div style={{ paddingTop: 20 }}>
+              {userInfo?.saved_projects.map(
+                (project) =>
+                  typeof project !== 'string' && (
+                    <ProjectCard key={project._id} {...project} />
+                  )
+              )}
             </div>
           </Container>
         )}

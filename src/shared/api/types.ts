@@ -86,6 +86,7 @@ export interface IUser {
     rejected: ProposaledUserProject[]
     waiting_approval: ProposaledUserProject[]
   }
+  saved_projects: IProject[]
   __v: number
 }
 

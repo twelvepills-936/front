@@ -91,3 +91,19 @@ export const createProposal = async (
 
   return data
 }
+
+export const saveProject = async (projectId: string) => {
+  const { data } = await $api.post(
+    ApiRoutes.SaveProject.replace(':id', projectId)
+  )
+
+  return data
+}
+
+export const unSaveProject = async (projectId: string) => {
+  const { data } = await $api.post(
+    ApiRoutes.UnSaveProject.replace(':id', projectId)
+  )
+
+  return data
+}
