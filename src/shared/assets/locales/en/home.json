@@ -82,7 +82,7 @@
   "sort_by_reward_asc": "Sort by Reward (asc)",
   "sort_by_reward_desc": "Sort by Reward (desc)",
   "sort_by_rating": "Sort by Rating",
-  "wallet": "Wallet",
+  "wallet": "My wallet",
   "receive_rewards": "Receive your rewards on RUB TON address",
   "connect_wallet": "Connect wallet",
   "to_receive_rewards": "To receive FaceBase rewards",
@@ -127,5 +127,9 @@
   "salesDepartment": "Sales department",
   "forBusiness": "For business",
   "manager": "Manager",
-  "forBloggers": "For bloggers"
+  "forBloggers": "For bloggers",
+  "ekaterinburg": "Ekaterinburg",
+  "novosibirsk": "Novosibirsk",
+  "krasnodar": "Krasnodar",
+  "international": "International"
 }

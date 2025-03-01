@@ -41,7 +41,7 @@ export const ReferralItem: FC<ReferralItemProps> = (props) => {
             {amount > 0 && '+'}
             {amount} ₽
           </span>
-          <span>Completed tasks: {completed_tasks}</span>
+          <span>{completed_tasks} tasks</span>
         </div>
       </div>
     </div>

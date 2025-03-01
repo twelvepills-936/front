@@ -16,17 +16,17 @@ import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import CloseIcon from '@images/icons/close.svg'
+import { InfoBlock } from './components/InfoBlock/InfoBlock'
 import s from './Home.module.scss'
 import 'swiper/css'
 import {
   INFO_BLOCK_MOCK,
-  platformOptions,
+  // platformOptions,
   STORIES_MOCK,
   useOptionsInterest,
   useSortOptions,
 } from './mock'
 import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
-import { InfoBlock } from './components/InfoBlock/InfoBlock'
 
 export const Home: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
@@ -99,9 +99,9 @@ export const Home: FC = () => {
     setActiveStatusTab(tab)
   }
 
-  // const handleAllTabClick = (tab: 'All' | 'Saved') => {
-  //   setActiveAllTab(tab)
-  // }
+  const handleAllTabClick = (tab: 'All' | 'Saved') => {
+    setActiveAllTab(tab)
+  }
   // const handleSubmitProject = () => {
   //   const url = 'https://basebot.webflow.io/account/form'
   //   window.open(url, '_blank')
@@ -245,19 +245,19 @@ export const Home: FC = () => {
                 {activeAllTab !== 'Saved' && (
                   <div className={s.filter_selects}>
                     <div className={s.filter_select}>
-                       <SortType
-                      activeOption={t(selectedTheme || 'theme', {
-                        ns: HOME_NAMESPACE,
-                      })}
-                      isOpen={openSortType === 'theme'}
-                      onChange={(value) => {
-                        setSelectedTheme(value)
-                        setOpenSortType(null)
-                      }}
-                      onToggle={() => handleToggle('theme')}
-                      options={optionsInterest}
-                    />
-                    {/* <SortType
+                      <SortType
+                        activeOption={t(selectedTheme || 'theme', {
+                          ns: HOME_NAMESPACE,
+                        })}
+                        isOpen={openSortType === 'theme'}
+                        onChange={(value) => {
+                          setSelectedTheme(value)
+                          setOpenSortType(null)
+                        }}
+                        onToggle={() => handleToggle('theme')}
+                        options={optionsInterest}
+                      />
+                      {/* <SortType
                       activeOption={
                         selectedLocation ||
                         t('location', { ns: HOME_NAMESPACE })

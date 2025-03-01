@@ -78,7 +78,7 @@ export const INFO_BLOCK_MOCK = (
       subtitle: t('forBusiness', { ns: HOME_NAMESPACE }),
       bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
       onClick: () => {
-        window.open('https://t.me/facebasesales', '_blank')
+        window.open('https://t.me/facebasesupport', '_blank')
       },
       icon: Arrow,
     },
@@ -200,9 +200,12 @@ export const useOptionsLocation = () => {
 
   return useMemo(
     () => [
-      { label: t('dubai'), value: t('dubai') },
+      { label: t('international'), value: t('international') },
       { label: t('moscow'), value: t('moscow') },
       { label: t('sankt_peterburg'), value: t('sankt_peterburg') },
+      { label: t('ekaterinburg'), value: t('ekaterinburg') },
+      { label: t('krasnodar'), value: t('krasnodar') },
+      { label: t('novosibirsk'), value: t('novosibirsk') },
     ],
     [t]
   )

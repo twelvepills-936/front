@@ -82,12 +82,12 @@
   "sort_by_reward_asc": "Сортировка по награде (возрастание)",
   "sort_by_reward_desc": "Сортировка по награде (убывание)",
   "sort_by_rating": "Сортировка по рейтингу",
-  "wallet": "Кошелек",
+  "wallet": "Мой кошелек",
   "receive_rewards": "Получите свои награды на адрес RUB TON",
   "connect_wallet": "Подключить кошелек",
   "to_receive_rewards": "Чтобы получить награды FaceBase",
   "connect": "Подключить",
-  "withdraw": "Вывести",
+  "withdraw": "Запросить вывод",
   "transaction": "Транзакция",
   "promoted": "Продвигается",
   "briefing": "Брифинг",
@@ -126,5 +126,9 @@
   "salesDepartment": "Отдел продаж",
   "forBusiness": "Для бизнеса",
   "manager": "Менеджер",
-  "forBloggers": "Для блогеров"
+  "forBloggers": "Для блогеров",
+  "ekaterinburg": "Екатеринбург",
+  "novosibirsk": "Новосибирск",
+  "krasnodar": "Краснодар",
+  "international": "За пределами РФ"
 }
