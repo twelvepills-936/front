@@ -3,29 +3,20 @@ import { useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Swiper, SwiperSlide } from 'swiper/react'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { getProjects } from '@/shared/api'
-import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
-import RightArrow from '@/shared/assets/icons/right-arrow.svg'
-import SettingsIcon from '@/shared/assets/icons/settings.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
 import { SortType } from '@/shared/ui/SortType/SortType'
-import { StoriesUI } from '@/shared/ui/StoriesUI/StoriesUI'
 import CloseIcon from '@images/icons/close.svg'
+import { StoriesBlock } from './components'
 import { InfoBlock } from './components/InfoBlock/InfoBlock'
+import { ProfileBlock } from './components/ProfileBlock/ProfileBlock'
 import s from './Home.module.scss'
 import 'swiper/css'
-import {
-  INFO_BLOCK_MOCK,
-  // platformOptions,
-  STORIES_MOCK,
-  useOptionsInterest,
-  useSortOptions,
-} from './mock'
+import { useInfoBlockData, useOptionsInterest, useSortOptions } from './mock'
 import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
 
 export const Home: FC = () => {
@@ -48,7 +39,7 @@ export const Home: FC = () => {
 
   const [openSortType, setOpenSortType] = useState<string | null>(null)
 
-  const { initData, startParam } = retrieveLaunchParams()
+  const { startParam } = retrieveLaunchParams()
 
   const { data: projects } = useQuery({
     queryKey: [
@@ -102,10 +93,6 @@ export const Home: FC = () => {
   const handleAllTabClick = (tab: 'All' | 'Saved') => {
     setActiveAllTab(tab)
   }
-  // const handleSubmitProject = () => {
-  //   const url = 'https://basebot.webflow.io/account/form'
-  //   window.open(url, '_blank')
-  // }
 
   const sortOptions = useSortOptions()
 
@@ -125,9 +112,7 @@ export const Home: FC = () => {
 
   const resetSort = () => setSelectedSort(null)
 
-  const storiesData = STORIES_MOCK()
-
-  const infoBlockData = INFO_BLOCK_MOCK(userInfo, wallet)
+  const infoBlockData = useInfoBlockData(userInfo, wallet)
 
   const handleToggle = (sortType: string) => {
     setOpenSortType(openSortType === sortType ? null : sortType)
@@ -143,67 +128,19 @@ export const Home: FC = () => {
 
   return (
     <div className={s.wrapper}>
-      <Swiper
-        className={s.stories_wrapper}
-        slidesPerView={3.5}
-        style={{ paddingLeft: 16, paddingTop: 26 }}
-      >
-        {storiesData.map((item) => (
-          <SwiperSlide key={item.id} style={{ width: '33%' }}>
-            <StoriesUI storiesData={item} />
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      <StoriesBlock />
       <Container>
         <div className={s.activity_block}>
-          <div className={s.profile_block}>
-            {/* TODO: декомпозировать */}
-            <div className={s.info}>
-              {initData?.user?.photoUrl ? (
-                <img
-                  alt="avatar"
-                  height={48}
-                  onClick={() => navigate(AppRoutes.Profile)}
-                  src={initData?.user?.photoUrl}
-                  width={48}
-                />
-              ) : (
-                <div
-                  className={s.default_avatar}
-                  onClick={() => navigate(AppRoutes.Profile)}
-                >
-                  <FaceBaseIcon />
-                </div>
-              )}
-
-              <div
-                className={s.left_block}
-                onClick={() => navigate(AppRoutes.Profile)}
-              >
-                <span className={s.name}>
-                  <span> {initData?.user?.firstName}</span>
-                  <span>{initData?.user?.lastName}</span>
-                  <span className={s.right_arrow}>
-                    <RightArrow />
-                  </span>
-                </span>
-                <span className={s.channel_count}>
-                  {userInfo?.channels.length || 0}{' '}
-                  {t('channels', { ns: HOME_NAMESPACE })}
-                </span>
-              </div>
-            </div>
-            <div
-              className={s.settings_icon}
-              onClick={() => navigate('settings')}
-            >
-              <SettingsIcon />
-            </div>
-          </div>
+          <ProfileBlock />
           <div className={s.activity_items}>
-            {infoBlockData.map((item) => (
+            {infoBlockData.default.map((item) => (
               <InfoBlock infoBlockData={item} />
             ))}
+            <div className={s.small_blocks_wrapper}>
+              {infoBlockData.small.map((item) => (
+                <InfoBlock infoBlockData={item} type="small" />
+              ))}
+            </div>
           </div>
           <div className={s.filters}>
             <div className={s.filter_status}>

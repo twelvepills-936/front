@@ -45,7 +45,6 @@
 .active {
   background-color: var(--Accent-Green, #34c759);
   cursor: pointer;
-
 }
 
 .disconnect {
@@ -74,4 +73,30 @@
     font-weight: 300;
     line-height: 22px;
   }
+}
+
+.flex_wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile_info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile_info_name {
+  font-family: SfPro;
+  font-size: 20px;
+  font-weight: 700;
+  color: $TEXT_COLOR;
+}
+
+.profile_info_channel {
+  font-family: SfPro;
+  font-size: 17px;
+  font-weight: 300;
+  color: $HINT_COLOR;
 }

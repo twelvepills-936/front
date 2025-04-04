@@ -1,0 +1,52 @@
+.wrapper {
+  padding: 12px;
+  border-radius: 12px;
+  background: #34c759;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.verified_icon {
+  svg {
+    width: 48px;
+    height: 48px;
+
+    path {
+      fill: #fff;
+    }
+  }
+}
+
+.flex_wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.description {
+  font-size: 14px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.button {
+  background-color: #fff;
+  border-radius: 9px;
+  padding: 5px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #34c759;
+  border: none;
+  outline: none;
+  max-width: max-content;
+  cursor: pointer;
+}

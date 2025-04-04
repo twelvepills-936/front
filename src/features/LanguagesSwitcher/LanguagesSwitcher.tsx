@@ -15,7 +15,7 @@ const LANGUAGE_NAME = 'language'
 export const LanguageSwitcher = () => {
   const { i18n } = useTranslation()
   const [isSwitching, setSwitching] = useState(false)
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState('ru')
 
   const changeLanguage = async (lng: string) => {
     try {

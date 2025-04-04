@@ -20,6 +20,19 @@
   }
 }
 
+.small {
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-size: 16px;
+  & img {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
 .title {
   font-family: SfPro;
   font-weight: 400;

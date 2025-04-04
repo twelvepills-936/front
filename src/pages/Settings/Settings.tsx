@@ -4,7 +4,9 @@ import { LanguageSwitcher } from '@/features/LanguagesSwitcher/LanguagesSwitcher
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
+import { NotVerifiedBlock } from '@/shared/ui/NotVerifiedBlock/NotVerifiedBlock'
 import ToggleSwitch from '@/shared/ui/ToggleSwith/ToggleSwith'
+import { PromoBlock } from './components'
 import s from './Settings.module.scss'
 
 export const Settings: FC = () => {
@@ -23,6 +25,8 @@ export const Settings: FC = () => {
             {t('settings', { ns: HOME_NAMESPACE })}
           </span>
         </div>
+        <NotVerifiedBlock className={s.not_verified_block} />
+
         <div className={s.language_block}>
           <span className={s.sub_title}>
             {t('language', { ns: HOME_NAMESPACE })}
@@ -53,6 +57,7 @@ export const Settings: FC = () => {
             </div>
           </div>
         </div>
+        <PromoBlock />
       </Container>
     </div>
   )

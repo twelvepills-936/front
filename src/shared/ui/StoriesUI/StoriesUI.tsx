@@ -5,30 +5,26 @@ import s from './StoriesUI.module.scss'
 
 type StoriesProps = {
   storiesData: IStories
+  onClick?: () => void
 }
 
 export const StoriesUI: FC<StoriesProps> = (props) => {
-  const { storiesData } = props
+  const { storiesData, onClick } = props
 
-  const { id, text, bg } = storiesData
-
-  const handleOnClick = () => {
-    const url = 'https://basebot.webflow.io'
-    window.open(url, '_blank')
-  }
+  const { id, bg } = storiesData
 
   return (
-    <div key={id} className={s.emotion_wrapper} onClick={handleOnClick}>
+    <div key={id} className={s.emotion_wrapper} onClick={onClick}>
       <div
+        className={s.emotion_wrap}
         style={{
           background: bg,
           backgroundSize: 'cover',
         }}
-        className={s.emotion_wrap}
       >
-        <p className={s.emotion_text}>{text}</p>
+        {/* <p className={s.emotion_text}>{text}</p> */}
         {/* <Arrow />
-        <img alt="Emotion" src={icon} /> */}
+          <img alt="Emotion" src={icon} /> */}
       </div>
     </div>
   )

@@ -16,11 +16,14 @@ import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
+import { NotVerifiedBlock } from '@/shared/ui/NotVerifiedBlock/NotVerifiedBlock'
 import s from './Project.module.scss'
 import Cancel from '../../shared/assets/icons/cancel.svg'
 import Done from '../../shared/assets/icons/checkmark.svg'
 
 const IS_PROMOTED = true
+
+const IS_PROFILE_VERIFIED = false
 
 export const Project: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
@@ -135,12 +138,20 @@ export const Project: FC = () => {
               <span className={s.description}>{projectData.description}</span>
             </div>
           </Container>
-          <div>
-            <Submit
-              projectId={projectData._id}
-              projectReward={projectData.reward}
-            />
-          </div>
+
+          <Container>
+            <div className={s.block_wrapper}>
+              <h4 className={s.block_title}>Заявка</h4>
+              {!IS_PROFILE_VERIFIED ? (
+                <NotVerifiedBlock />
+              ) : (
+                <Submit
+                  projectId={projectData._id}
+                  projectReward={projectData.reward}
+                />
+              )}
+            </div>
+          </Container>
           <div className={s.info}>
             {projectData?.briefing && (
               <>

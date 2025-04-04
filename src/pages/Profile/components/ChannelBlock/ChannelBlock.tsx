@@ -2,9 +2,11 @@ import { FC, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useOptionsInterest, useOptionsLocation } from '@/pages/Home/mock'
 import { IChannel, UpdateChannelParams } from '@/shared/api/types'
+import InstagramIcon from '@/shared/assets/icons/instagram-icon.svg'
+import TelegramIcon from '@/shared/assets/icons/telegram-icon.svg'
+import YoutubeIcon from '@/shared/assets/icons/youtube-icon.svg'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { SortType } from '@/shared/ui/SortType/SortType'
-import { User } from '@/shared/ui/User/User'
 import s from './ChannelBlock.module.scss'
 
 export const OptionsType = () => {
@@ -34,14 +36,29 @@ export const OptionsType = () => {
   ]
 }
 
+const iconDictionary = {
+  youtube: <YoutubeIcon />,
+  instagram: <InstagramIcon />,
+  telegram: <TelegramIcon />,
+} as const
+
 type ChannelBlockProps = IChannel & {
   onDelete: () => void
   onUpdate: (params: UpdateChannelParams) => void
 }
 
 export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
-  const { name, url, type, location, onDelete, interests, onUpdate, _id } =
-    props
+  const {
+    name,
+    url,
+    type,
+    location,
+    onDelete,
+    interests,
+    onUpdate,
+    _id,
+    platform,
+  } = props
 
   const [selectedType, setSelectedType] = useState<string>(type)
   const [selectedLocation, setSelectedLocation] = useState<string>(location)
@@ -93,7 +110,17 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
   return (
     <div className={s.wrapper}>
       <div className={s.info_wrapper}>
-        <User link={url} name={name} />
+        <div className={s.card}>
+          <div className={s.profile_info}>
+            <h5 className={s.profile_info_name}>{name}</h5>
+            <p className={s.profile_info_channel}>{url}</p>
+          </div>
+          {
+            iconDictionary[
+              platform.toLowerCase() as keyof typeof iconDictionary
+            ]
+          }
+        </div>
         <div className={s.card}>
           <p>{t('type', { ns: HOME_NAMESPACE })}</p>
           <SortType

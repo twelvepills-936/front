@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import {
   ADD_CHANNEL_MODAL,
@@ -9,6 +10,7 @@ import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvid
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { deleteChannel, updateChannel } from '@/shared/api'
 import { UpdateChannelParams } from '@/shared/api/types'
+import animationData from '@/shared/assets/images/lottie/walletLottie.json'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
@@ -77,7 +79,31 @@ export const Profile = () => {
   return (
     <div className={s.wrapper}>
       <BackButton />
-      <div className={s.header}>{t('channel', { ns: HOME_NAMESPACE })}</div>
+
+      <div className={s.header_wrapper}>
+        <Lottie
+          animationData={animationData}
+          autoplay={true}
+          loop={true}
+          style={{ width: 80, height: 80 }}
+        />
+        <div className={s.header_info_wrapper}>
+          <div className={s.title}>
+            {t('profile.channels', { ns: HOME_NAMESPACE })}
+          </div>
+          <p className={s.description}>
+            {t('profile.channelsDescription', { ns: HOME_NAMESPACE })}
+          </p>
+        </div>
+
+        <Button className={s.add_btn} onClick={handleMainButtonClick}>
+          {t('addChannel', { ns: HOME_NAMESPACE })}
+        </Button>
+      </div>
+
+      <div className={s.title} style={{ fontSize: '24px' }}>
+        {t('profile.myChannels', { ns: HOME_NAMESPACE })}
+      </div>
       <div className={s.channel_wrapper}>
         {userInfo?.channels.map((channel) => (
           <ChannelBlock
@@ -88,9 +114,7 @@ export const Profile = () => {
           />
         ))}
       </div>
-      <Button className={s.add_btn} onClick={handleMainButtonClick}>
-        {t('addChannel', { ns: HOME_NAMESPACE })}
-      </Button>
+
       <AddChannelModal onAdd={refetchUserInfo} />
     </div>
   )

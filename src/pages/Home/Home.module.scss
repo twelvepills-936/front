@@ -1,13 +1,12 @@
 @import '@scss/variables';
 
 .wrapper {
-  position: relative;
-  height: 100vh;
-  width: 100vw;
-  overflow-y: scroll;
+  overflow-y: auto;
   background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
   font-family: SfPro;
+  height: 100vh;
+  position: relative;
 }
 
 .activity_block {
@@ -16,70 +15,17 @@
   padding-top: 32px;
 }
 
-.profile_block {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.left_block {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-}
-
-.info {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-
-  img {
-    border-radius: 50%;
-  }
-}
-
-.default_avatar {
-  svg {
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-  }
-}
-
-.name {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 24px;
-}
-
-.right_arrow {
-  margin-left: 5px;
-}
-
-.channel_count {
-  font-size: 16px;
-  font-weight: 400;
-  color: $HINT_COLOR;
-  font-family: SfPro;
-}
-
-.settings_icon {
-  cursor: pointer;
-  svg {
-    fill: transparent;
-    color: $TEXT_COLOR;
-  }
-}
 .activity_items {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   padding-top: 16px;
+
+  .small_blocks_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
 }
 
 .activity_items > div {

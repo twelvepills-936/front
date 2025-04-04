@@ -1,53 +1,74 @@
 import { useMemo } from 'react'
+import { openTelegramLink } from '@telegram-apps/sdk'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { IUser, IWallet } from '@/shared/api/types'
+// import TestImage from '@/shared/assets/images/stories/test.jpg'
+import { faceBaseSupportLink } from '@/shared/constants'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { AppRoutes } from '@/shared/constants/routes'
 import Arrow from '@images/arrowRight.png'
-// import LoveEmot from '@images/emotion.png'
 import Base from '@images/base.png'
-// import MadEmot from '@images/madEmot.png'
-// import StarEmot from '@images/starEmot.png'
-import Three from '@images/three.png'
+import SelfEmployment0 from '@images/stories/selfemployment/0.jpg'
+import SelfEmployment1 from '@images/stories/selfemployment/1.jpg'
+import SelfEmployment2 from '@images/stories/selfemployment/2.jpg'
+import SelfEmployment3 from '@images/stories/selfemployment/3.jpg'
+import SelfEmployment4 from '@images/stories/selfemployment/4.jpg'
+import SelfEmployment5 from '@images/stories/selfemployment/5.jpg'
+import SelfEmployment6 from '@images/stories/selfemployment/6.jpg'
 
-export const STORIES_MOCK = () => {
-  // const { t } = useTranslation(HOME_NAMESPACE)
+export const useStoriesData = () => {
+  const { t } = useTranslation(HOME_NAMESPACE)
 
   return [
     {
       id: '1',
-      icon: '',
+      text: t('firstStory', { ns: HOME_NAMESPACE }),
       bg: `url(${Base})`,
+      stories: [
+        {
+          url: SelfEmployment0,
+        },
+        {
+          url: SelfEmployment1,
+        },
+        {
+          url: SelfEmployment2,
+        },
+        {
+          url: SelfEmployment3,
+        },
+        {
+          url: SelfEmployment4,
+        },
+        {
+          url: SelfEmployment5,
+        },
+        {
+          url: SelfEmployment6,
+        },
+      ],
     },
     // {
-    //   id: '1',
-    //   text: t('firstStory', { ns: HOME_NAMESPACE }),
-    //   bg: 'linear-gradient(135deg, #04CE9B 0%, #64E408 100%)',
-    //   icon: LoveEmot,
-    // },
-    // {
     //   id: '2',
-    //   text: t('twoStory', { ns: HOME_NAMESPACE }),
-    //   bg: 'linear-gradient(135deg, #CE9FFC 0%, #7367F0 100%)',
-    //   icon: MadEmot,
-    // },
-    // {
-    //   id: '3',
-    //   text: t('threeStory', { ns: HOME_NAMESPACE }),
-    //   bg: 'linear-gradient(135deg, #FF6A28 0%, #FE2F57 100%)',
-    //   icon: StarEmot,
-    // },
-    // {
-    //   id: '4',
-    //   text: t('fourStory', { ns: HOME_NAMESPACE }),
-    //   bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
-    //   icon: LoveEmot,
+    //   text: t('secondStory', { ns: HOME_NAMESPACE }),
+    //   bg: `url(${Base})`,
+    //   stories: [
+    //     {
+    //       url: TestImage,
+    //       type: 'image',
+    //       header: {
+    //         heading: 'Another Story',
+    //         subheading: 'Just now',
+    //       },
+    //       duration: 5000,
+    //     },
+    //   ],
     // },
   ]
 }
 
-export const INFO_BLOCK_MOCK = (
+export const useInfoBlockData = (
   userInfo: IUser | null,
   wallet: IWallet | null
 ) => {
@@ -55,14 +76,16 @@ export const INFO_BLOCK_MOCK = (
 
   const navigate = useNavigate()
 
-  return [
+  const defaultBlocks = [
     {
       id: '1',
-      title: `${userInfo?.referrals.length || 0} ${t('bloggers', { ns: HOME_NAMESPACE })}`,
-      subtitle: t('invited', { ns: HOME_NAMESPACE }),
-      bg: 'linear-gradient(135deg, #04CE9B 0%, #64E408 100%)',
-      onClick: () => navigate(AppRoutes.Referral),
-      icon: Three,
+      title: `${userInfo?.channels.length || 0} ${t('channels', { ns: HOME_NAMESPACE })}`,
+      subtitle: t('connected', { ns: HOME_NAMESPACE }),
+      bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
+      onClick: () => {
+        navigate(AppRoutes.Profile)
+      },
+      icon: Arrow,
     },
     {
       id: '2',
@@ -70,29 +93,41 @@ export const INFO_BLOCK_MOCK = (
       subtitle: t('earn', { ns: HOME_NAMESPACE }),
       bg: 'linear-gradient(135deg, #CE9FFC 0%, #7367F0 100%)',
       onClick: () => navigate(AppRoutes.Wallet),
-      icon: Three,
+      icon: Arrow,
     },
     {
       id: '3',
-      title: t('salesDepartment', { ns: HOME_NAMESPACE }),
-      subtitle: t('forBusiness', { ns: HOME_NAMESPACE }),
-      bg: 'linear-gradient(135deg, #00E7F7 0%, #00C2F1 100%)',
+      title: `${userInfo?.referrals.length || 0} ${t('bloggers', { ns: HOME_NAMESPACE })}`,
+      subtitle: t('invited', { ns: HOME_NAMESPACE }),
+      bg: 'linear-gradient(135deg, #04CE9B 0%, #64E408 100%)',
+      onClick: () => navigate(AppRoutes.Referral),
+      icon: Arrow,
+    },
+  ]
+
+  const small = [
+    {
+      id: '1',
+      title: t('manager', { ns: HOME_NAMESPACE }),
+      bg: 'linear-gradient(135deg, #FF6A28 0%, #FE2F57 100%)',
       onClick: () => {
-        window.open('https://t.me/facebasesupport', '_blank')
+        openTelegramLink(faceBaseSupportLink)
       },
       icon: Arrow,
     },
     {
-      id: '4',
-      title: t('manager', { ns: HOME_NAMESPACE }),
-      subtitle: t('forBloggers', { ns: HOME_NAMESPACE }),
-      bg: 'linear-gradient(135deg, #FF6A28 0%, #FE2F57 100%)',
-      onClick: () => {
-        window.open('https://t.me/facebasesupport', '_blank')
-      },
+      id: '2',
+      title: t('settings', { ns: HOME_NAMESPACE }),
+      bg: 'linear-gradient(135deg, #6C6C6C 0%, #404040 100%)',
+      onClick: () => navigate(AppRoutes.Settings),
       icon: Arrow,
     },
   ]
+
+  return {
+    default: defaultBlocks,
+    small,
+  }
 }
 
 export const locationOptions = [

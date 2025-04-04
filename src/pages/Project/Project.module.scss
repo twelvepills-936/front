@@ -245,3 +245,16 @@
     }
   }
 }
+
+.block_title {
+  font-size: 28px;
+  color: $TEXT_COLOR;
+  font-weight: 700;
+}
+
+.block_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}

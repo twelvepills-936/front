@@ -107,10 +107,10 @@
   "waiting_result": "Waiting...",
   "сomplete_publication": "Complete publication",
   "insert_erid": "Insert Erid to your publication and complete the publication.",
-  "check_channel": "We’ll check your channel and create ERID",
+  "check_channel": "We'll check your channel and create ERID",
   "declined_submission": "Your submission is declined",
-  "declined_reason": "And here’s the reason",
-  "post_missing_screenshare": "Post doesn’t include a screenshare",
+  "declined_reason": "And here's the reason",
+  "post_missing_screenshare": "Post doesn't include a screenshare",
   "approved_submission": "Your submission is approved",
   "thank_you": "Thank you for your attention!",
   "webflow_clone": "Webflow Clone",
@@ -131,5 +131,21 @@
   "ekaterinburg": "Ekaterinburg",
   "novosibirsk": "Novosibirsk",
   "krasnodar": "Krasnodar",
-  "international": "International"
+  "international": "International",
+  "connected": "Connected",
+  "verifyAccount": {
+    "title": "Verify your account to complete tasks",
+    "message": "Submit an application to provide TIN and OGRN/OGRNIP details required for ORD integration registration and ERID receipt",
+    "submitButton": "Submit application"
+  },
+  "promoBlock": {
+    "title": "Want to publish an advertising task on the Facebase exchange?",
+    "description": "We invite you to review the terms of cooperation on our website",
+    "button": "Go to website"
+  },
+  "profile": {
+    "channels": "Channels",
+    "channelsDescription": "Add channels to complete advertising tasks",
+    "myChannels": "My Channels"
+  }
 }
