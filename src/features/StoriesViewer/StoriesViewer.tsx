@@ -1,4 +1,5 @@
 import { FC, useEffect } from 'react'
+import { viewport } from '@telegram-apps/sdk-react'
 import Stories from 'react-insta-stories'
 import type { Story as InstaStory } from 'react-insta-stories/dist/interfaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
@@ -47,22 +48,24 @@ export const StoriesViewer: FC<StoriesViewerProps> = (props) => {
   }, [])
 
   return (
-    <div className={s.wrapper}>
+    <div
+      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
+    >
       <Stories
         defaultInterval={5000}
-        height={'100vh'}
+        height={'90vh'}
         isPaused={false}
         onAllStoriesEnd={onClose}
         preloadCount={2}
         stories={stories}
         storyContainerStyles={{
-          backgroundColor: '#fff',
+          backgroundColor: 'var(--tg-theme-secondary-bg-color)',
         }}
         storyInnerContainerStyles={{
-          backgroundColor: '#fff',
+          backgroundColor: 'var(--tg-theme-secondary-bg-color)',
         }}
         storyStyles={{
-          backgroundColor: '#fff',
+          backgroundColor: 'var(--tg-theme-secondary-bg-color)',
         }}
         width={'100vw'}
       />

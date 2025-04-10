@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import { viewport } from '@telegram-apps/sdk-react'
 import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -12,12 +13,15 @@ import { deleteChannel, updateChannel } from '@/shared/api'
 import { UpdateChannelParams } from '@/shared/api/types'
 import animationData from '@/shared/assets/images/lottie/walletLottie.json'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { useSettingsButton } from '@/shared/hooks/useSettingsButton'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { ChannelBlock } from './components/ChannelBlock/ChannelBlock'
 import s from './Profile.module.scss'
 
 export const Profile = () => {
+  useSettingsButton()
+
   const { openModal, modalsQueue, closeModal } = useModalQueue()
 
   const { t } = useTranslation([HOME_NAMESPACE])
@@ -77,7 +81,9 @@ export const Profile = () => {
   )
 
   return (
-    <div className={s.wrapper}>
+    <div
+      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
+    >
       <BackButton />
 
       <div className={s.header_wrapper}>

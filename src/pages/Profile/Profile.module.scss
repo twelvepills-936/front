@@ -8,6 +8,10 @@
   background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
   padding: 0 16px 40px 16px;
+
+  &.full_screen {
+    padding-top: 80px;
+  }
 }
 
 .title {

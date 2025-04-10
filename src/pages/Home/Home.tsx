@@ -1,12 +1,13 @@
 import { FC, useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
+import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { getProjects } from '@/shared/api'
 import TestIcon from '@/shared/assets/images/test-project-icon.png'
 import { AppRoutes } from '@/shared/constants/routes'
+import { useSettingsButton } from '@/shared/hooks/useSettingsButton'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
 import { SortType } from '@/shared/ui/SortType/SortType'
@@ -20,6 +21,8 @@ import { useInfoBlockData, useOptionsInterest, useSortOptions } from './mock'
 import { HOME_NAMESPACE } from '../../shared/constants/namespaces'
 
 export const Home: FC = () => {
+  useSettingsButton()
+
   const { t } = useTranslation([HOME_NAMESPACE])
   const navigate = useNavigate()
 
@@ -127,7 +130,9 @@ export const Home: FC = () => {
   }, [selectedSort, sortOptions])
 
   return (
-    <div className={s.wrapper}>
+    <div
+      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
+    >
       <StoriesBlock />
       <Container>
         <div className={s.activity_block}>

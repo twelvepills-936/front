@@ -9,6 +9,10 @@
   background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
   padding-top: 24px;
+
+  &.full_screen {
+    padding-top: 102px;
+  }
 }
 
 .title_box {

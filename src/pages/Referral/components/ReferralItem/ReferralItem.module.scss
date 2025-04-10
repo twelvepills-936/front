@@ -7,7 +7,6 @@
   padding: 10px 16px;
   border-radius: 10px;
   background-color: $BG_COLOR;
-  margin-bottom: 10px;
   width: 100%;
 
   &.received {
@@ -72,7 +71,8 @@
     align-items: flex-end;
     flex-direction: column;
     gap: 5px;
-    color: #28a745;
+    // color: #28a745;
+    color: $TEXT_COLOR;
   }
 
   .failed {

@@ -1,3 +1,5 @@
+@import '@scss/variables';
+
 .wrapper {
   position: fixed;
   top: 0;
@@ -5,11 +7,15 @@
   right: 0;
   bottom: 0;
   z-index: 1000;
-  background-color: #fff;
+  background-color: $BG_SECONDARY_COLOR;
+
+  &.full_screen {
+    padding-top: 100px;
+  }
 }
 
 .content {
-  background-color: white;
+  background-color: $BG_SECONDARY_COLOR;
   padding: 20px;
   border-radius: 8px;
   max-width: 90%;

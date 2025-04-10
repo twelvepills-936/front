@@ -5,6 +5,11 @@
   color: $TEXT_COLOR;
   height: 100vh;
   overflow: auto;
+  background-color: $BG_SECONDARY_COLOR;
+
+  &.full_screen {
+    padding-top: 80px;
+  }
 }
 
 .header {

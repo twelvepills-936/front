@@ -1,4 +1,5 @@
 import { FC, useState } from 'react'
+import { viewport } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/features/LanguagesSwitcher/LanguagesSwitcher'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
@@ -17,7 +18,9 @@ export const Settings: FC = () => {
   const [approves, setApproves] = useState(true)
 
   return (
-    <div className={s.wrapper}>
+    <div
+      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
+    >
       <BackButton />
       <Container>
         <div className={s.title_box}>

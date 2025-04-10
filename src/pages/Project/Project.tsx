@@ -1,6 +1,6 @@
 import { FC, useMemo } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
+import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
@@ -105,7 +105,9 @@ export const Project: FC = () => {
   }
 
   return (
-    <div className={s.wrapper}>
+    <div
+      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
+    >
       <BackButton />
       {isProjectDataLoaded && (
         <div className={s.bg}>
@@ -128,7 +130,7 @@ export const Project: FC = () => {
               <div className={s.achievements}>
                 {IS_PROMOTED && (
                   <div className={s.achievement}>
-                    <EnergyIcon /> {t('promoted', { ns: HOME_NAMESPACE })}
+                    <EnergyIcon /> {t('top', { ns: HOME_NAMESPACE })}
                   </div>
                 )}
               </div>
@@ -136,6 +138,7 @@ export const Project: FC = () => {
             </div>
             <div className={s.description_block}>
               <span className={s.description}>{projectData.description}</span>
+              <span className={s.title}>{projectData.reward}₽</span>
             </div>
           </Container>
 

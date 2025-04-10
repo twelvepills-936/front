@@ -10,6 +10,10 @@
   background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
   padding-bottom: 10px;
+
+  &.full_screen {
+    padding-top: 80px;
+  }
 }
 
 .top_block {
@@ -99,6 +103,7 @@
 
 .referrals_block {
   padding-top: 24px;
+  width: 100%;
 }
 
 .title_block {
@@ -106,10 +111,40 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 8px;
+  width: 100%;
 }
 
 .title {
   font-size: 24px;
   font-weight: 400;
   font-family: SfPro;
+}
+
+.rules_link {
+  font-size: 13px;
+  font-weight: 400;
+  color: $HINT_COLOR;
+  text-decoration: underline;
+  margin: 12px auto;
+  width: max-content;
+  text-align: center;
+  display: block;
+}
+
+.ref_items_wrapper {
+  background-color: $BG_COLOR;
+  width: 100%;
+}
+
+.line {
+  width: 80%;
+  height: 1px;
+  background-color: $HINT_COLOR;
+  margin-left: auto;
+}
+
+.flex_wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }

@@ -13,7 +13,7 @@ type ReferralItemProps = {
 }
 
 export const ReferralItem: FC<ReferralItemProps> = (props) => {
-  const { username, amount, date, completed_tasks, className, avatar } = props
+  const { username, amount, date, className, avatar } = props
 
   return (
     <div className={`${s.referralItem} ${className}`}>
@@ -38,10 +38,10 @@ export const ReferralItem: FC<ReferralItemProps> = (props) => {
       <div className={s.amountStatus}>
         <div className={amount > 0 ? s.received : s.waiting}>
           <span>
-            {amount > 0 && '+'}
+            {/* {amount > 0 && '+'} */}
             {amount} ₽
           </span>
-          <span>{completed_tasks} tasks</span>
+          {/* <span>{completed_tasks} tasks</span> */}
         </div>
       </div>
     </div>

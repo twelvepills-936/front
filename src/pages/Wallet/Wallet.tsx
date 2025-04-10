@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 // import { AnimatePresence, motion } from 'framer-motion'
-import { openTelegramLink } from '@telegram-apps/sdk-react'
+import { openTelegramLink, viewport } from '@telegram-apps/sdk-react'
 import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -107,7 +107,9 @@ export const Wallet = () => {
   }, [])
 
   return (
-    <div className={s.wrapper}>
+    <div
+      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
+    >
       <BackButton />
       <div className={s.header}>
         <Lottie

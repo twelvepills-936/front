@@ -58,8 +58,8 @@
   "sankt_peterburg": "Санкт-Петербург",
   "referral_program": "Реферальная программа",
   "referral_description": "Приглашайте друзей и получайте 5% за выполнение каждого задания",
-  "copy_link": "Скопировать ссылку",
-  "referrals": "Приглашение",
+  "copy_link": "Скопировать приглашение",
+  "referrals": "Рефералы",
   "status_received": "Получено",
   "status_failed": "Неудачно",
   "status_waiting": "Ожидает",
@@ -146,5 +146,12 @@
     "channels": "Каналы",
     "channelsDescription": "Добавляйте каналы для выполнения рекламных заданий",
     "myChannels": "Мои каналы"
-  }
+  },
+  "referral": {
+    "sort": {
+      "byRegistrationDate": "По дате регистрации",
+      "byRewardAmount": "По сумме вознаграждения"
+    }
+  },
+  "top": "топ"
 }

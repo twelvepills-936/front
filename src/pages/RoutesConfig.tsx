@@ -1,5 +1,6 @@
 import { FC } from 'react'
 import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom'
+import { Layout } from '@/features/Layout/Layout'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Home } from './Home/Home'
 import { Profile } from './Profile/Profile'
@@ -13,28 +14,52 @@ const baseNavigate = <Navigate to={AppRoutes.Home} />
 const routes = createBrowserRouter([
   {
     path: AppRoutes.Home,
-    element: <Home />,
+    element: (
+      <Layout>
+        <Home />
+      </Layout>
+    ),
   },
 
   {
     path: AppRoutes.Referral,
-    element: <Referral />,
+    element: (
+      <Layout>
+        <Referral />
+      </Layout>
+    ),
   },
   {
     path: AppRoutes.Settings,
-    element: <Settings />,
+    element: (
+      <Layout>
+        <Settings />
+      </Layout>
+    ),
   },
   {
     path: AppRoutes.Wallet,
-    element: <Wallet />,
+    element: (
+      <Layout>
+        <Wallet />
+      </Layout>
+    ),
   },
   {
     path: AppRoutes.Profile,
-    element: <Profile />,
+    element: (
+      <Layout>
+        <Profile />
+      </Layout>
+    ),
   },
   {
     path: AppRoutes.Project,
-    element: <Project />,
+    element: (
+      <Layout>
+        <Project />
+      </Layout>
+    ),
   },
   {
     path: '*',
