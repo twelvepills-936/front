@@ -99,7 +99,7 @@
   "reward": "Награда",
   "deadline": "Крайний срок",
   "submit_response": "Отправить ответ",
-  "select_channel": "Выберите свой канал",
+  "select_channel": "Выберите канал",
   "select_attachments": "Выберите вложения",
   "send_response": "Отправить ответ",
   "paste": "Вставить",
@@ -129,7 +129,18 @@
   "forBloggers": "Для блогеров",
   "ekaterinburg": "Екатеринбург",
   "novosibirsk": "Новосибирск",
+  "kazan": "Казань",
+  "krasnoyarsk": "Красноярск",
+  "nizhny_novgorod": "Нижний Новгород",
+  "chelyabinsk": "Челябинск",
+  "ufa": "Уфа",
+  "samara": "Самара",
+  "rostov_na_donu": "Ростов-на-Дону",
   "krasnodar": "Краснодар",
+  "omsk": "Омск",
+  "voronezh": "Воронеж",
+  "perm": "Пермь",
+  "volgograd": "Волгоград",
   "international": "За пределами РФ",
   "connected": "Подключено",
   "verifyAccount": {
@@ -138,7 +149,7 @@
     "submitButton": "Отправить заявку"
   },
   "promoBlock": {
-    "title": "Хотите опубликовать рекламное задание на бирже Facebase?",
+    "title": "Хотите опубликовать рекламное задание?",
     "description": "Приглашаем ознакомиться с условиями сотрудничества на сайте",
     "button": "Перейти на сайт"
   },
@@ -153,5 +164,14 @@
       "byRewardAmount": "По сумме вознаграждения"
     }
   },
-  "top": "топ"
+  "top": "топ",
+  "gadgets": "Гаджеты",
+  "food_drinks": "Еда и напитки",
+  "clothing_accessories": "Одежда и аксессуары",
+  "home_goods": "Товары для дома",
+  "finance": "Финансы",
+  "channel_verification_description": "Для проверки на соответствие требованиям рекламного задания",
+  "select_channel_button": "Выбрать канал",
+  "create_new_channel": "Создать новый канал",
+  "new_channel": "+ Новый канал"
 }

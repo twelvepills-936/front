@@ -16,7 +16,7 @@ import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
-import { Select, Option } from '@/shared/ui/Select/Select'
+import { Select } from '@/shared/ui/Select/Select'
 import { useSortOptions } from './components/hooks/useSortOptions'
 import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
@@ -137,7 +137,7 @@ export const Referral: FC = () => {
               <Select
                 onChange={setCurrentSortOption}
                 options={sortOptions}
-                value={currentSortOption as Option}
+                value={currentSortOption}
               />
             </div>
           </div>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import s from './PromoBlock.module.scss'
 
-const PROMO_LINK = 'https://basebot.webflow.io/'
+const PROMO_LINK = 'https://facebase.ru/'
 
 export const PromoBlock: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])

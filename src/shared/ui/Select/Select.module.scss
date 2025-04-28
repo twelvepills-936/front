@@ -45,3 +45,12 @@
     }
   }
 }
+
+.max_content_wrapper {
+  .select {
+    // background-color: red;
+    max-width: 145px;
+    width: 100%;
+    direction: ltr;
+  }
+}

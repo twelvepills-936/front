@@ -1,7 +1,8 @@
 import { FC, useState } from 'react'
-import { viewport } from '@telegram-apps/sdk-react'
+import { viewport, openLink } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/features/LanguagesSwitcher/LanguagesSwitcher'
+import BtlLogo from '@/shared/assets/icons/btl_logo.svg'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
@@ -10,12 +11,18 @@ import ToggleSwitch from '@/shared/ui/ToggleSwith/ToggleSwith'
 import { PromoBlock } from './components'
 import s from './Settings.module.scss'
 
+const BTL_LINK = 'https://btl-point.com'
+
 export const Settings: FC = () => {
   const [proposals, setProposals] = useState(true)
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const [approves, setApproves] = useState(true)
+
+  const handleMadeWithClick = () => {
+    openLink(BTL_LINK)
+  }
 
   return (
     <div
@@ -61,6 +68,10 @@ export const Settings: FC = () => {
           </div>
         </div>
         <PromoBlock />
+        <div className={s.made_with_wrapper} onClick={handleMadeWithClick}>
+          <span className={s.made_with_text}>Made with</span>
+          <BtlLogo />
+        </div>
       </Container>
     </div>
   )

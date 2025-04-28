@@ -5,11 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { getProjects } from '@/shared/api'
-import TestIcon from '@/shared/assets/images/test-project-icon.png'
+import TestIcon from '@/shared/assets/images/test-project-icon.webp'
 import { AppRoutes } from '@/shared/constants/routes'
 import { useSettingsButton } from '@/shared/hooks/useSettingsButton'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
+import { Option, Select } from '@/shared/ui/Select/Select'
 import { SortType } from '@/shared/ui/SortType/SortType'
 import CloseIcon from '@images/icons/close.svg'
 import { StoriesBlock } from './components'
@@ -32,7 +33,7 @@ export const Home: FC = () => {
 
   const [activeAllTab, setActiveAllTab] = useState<'All' | 'Saved'>('All')
 
-  const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
+  const [selectedTheme, setSelectedTheme] = useState<Option | null>(null)
 
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
 
@@ -56,7 +57,7 @@ export const Home: FC = () => {
       const sortParams = selectedSort?.split('_')
 
       return getProjects({
-        theme: selectedTheme || undefined,
+        theme: selectedTheme?.value || undefined,
         platform: selectedPlatform || undefined,
         location: selectedLocation || undefined,
         sortBy: sortParams ? sortParams[0] : undefined,
@@ -187,7 +188,7 @@ export const Home: FC = () => {
                 {activeAllTab !== 'Saved' && (
                   <div className={s.filter_selects}>
                     <div className={s.filter_select}>
-                      <SortType
+                      {/* <SortType
                         activeOption={t(selectedTheme || 'theme', {
                           ns: HOME_NAMESPACE,
                         })}
@@ -198,6 +199,13 @@ export const Home: FC = () => {
                         }}
                         onToggle={() => handleToggle('theme')}
                         options={optionsInterest}
+                      /> */}
+                      <Select
+                        onChange={(value) => setSelectedTheme(value)}
+                        options={optionsInterest}
+                        placeholder={t('theme', { ns: HOME_NAMESPACE })}
+                        value={selectedTheme}
+                        variant="max-content"
                       />
                       {/* <SortType
                       activeOption={
@@ -232,7 +240,7 @@ export const Home: FC = () => {
                 <div className={s.selected_values}>
                   {selectedTheme && (
                     <div className={s.selected_item} onClick={resetTheme}>
-                      <span>{selectedTheme}</span>
+                      <span>{selectedTheme.label}</span>
                       <CloseIcon />
                     </div>
                   )}

@@ -1,8 +1,8 @@
 import { FC } from 'react'
-import { openTelegramLink } from '@telegram-apps/sdk-react'
+import { openLink } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import VerifiedIcon from '@/shared/assets/icons/verified.svg'
-import { faceBaseSupportLink } from '@/shared/constants'
+import { faceBaseVerificationLink } from '@/shared/constants'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import s from './NotVerifiedBlock.module.scss'
 
@@ -16,7 +16,7 @@ export const NotVerifiedBlock: FC<NotVerifiedBlockProps> = (props) => {
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const handleSubmitClick = () => {
-    openTelegramLink(faceBaseSupportLink)
+    openLink(faceBaseVerificationLink)
   }
 
   return (

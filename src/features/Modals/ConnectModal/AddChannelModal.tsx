@@ -13,7 +13,7 @@ import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
-import { SortType } from '@/shared/ui/SortType/SortType'
+import { Select, Option } from '@/shared/ui/Select/Select'
 import s from './AddChannelModal.module.scss'
 
 export const ADD_CHANNEL_MODAL = 'ADD_CHANNEL_MODAL'
@@ -28,11 +28,10 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
 
   const [channelName, setChannelName] = useState<string>('')
   const [linkValue, setLinkValue] = useState<string>('')
-  const [platformType, setPlatformType] = useState<string>('Telegram')
+  const [platformType, setPlatformType] = useState<Option | null>(null)
   const [type, setType] = useState<string>('Personal blog')
-  const [theme, setTheme] = useState<string>('Design')
-  const [location, setLocation] = useState<string>('Dubai')
-  const [openSortType, setOpenSortType] = useState<string | null>(null)
+  const [theme, setTheme] = useState<Option | null>(null)
+  const [location, setLocation] = useState<Option | null>(null)
 
   const { closeModal } = useModalQueue()
 
@@ -52,15 +51,14 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
 
       setChannelName('')
       setLinkValue('')
-      setPlatformType('Telegram')
+      setPlatformType(null)
       setType('Personal blog')
-      setTheme('Design')
-      setLocation('Dubai')
+      setTheme(null)
+      setLocation(null)
     },
   })
 
   const optionsInterest = useOptionsInterest()
-
   const optionsLocation = useOptionsLocation()
 
   const addChannelClick = () => {
@@ -71,17 +69,13 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
     addChannelMutate({
       name: channelName,
       url: linkValue,
-      platform: platformType,
+      platform: platformType?.value || '',
       type,
-      interests: [theme],
-      location,
+      interests: [theme?.value || ''],
+      location: location?.value || '',
       ownerId: initData.user.id.toString(),
       language: 'en',
     })
-  }
-
-  const handleToggle = (sortType: string) => {
-    setOpenSortType(openSortType === sortType ? null : sortType)
   }
 
   return (
@@ -109,12 +103,11 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
             <div className={s.line} />
             <div className={s.type_item}>
               <span className={s.title_item}>Platform</span>
-              <SortType
-                activeOption={platformType}
-                onChange={(option) => setPlatformType(option)}
+              <Select
+                onChange={(value) => setPlatformType(value)}
                 options={platformOptions}
-                isOpen={openSortType === 'platform'}
-                onToggle={() => handleToggle('platform')}
+                placeholder={t('platform', { ns: HOME_NAMESPACE })}
+                value={platformType}
               />
             </div>
             <div className={s.line} />
@@ -132,45 +125,23 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
         <p className={s.sub_title}>Settings</p>
         <div className={s.types}>
           <div className={s.card}>
-            {/* <div className={s.type_item}>
-              <span className={s.title_item}>Type</span>
-              <SortType
-                activeOption={type}
-                onChange={(option) => {
-                  setType(option)
-                  setOpenSortType(null)
-                }}
-                options={optionsInterest}
-                isOpen={openSortType === 'type'}
-                onToggle={() => handleToggle('type')}
-              />
-            </div> */}
-
             <div className={s.type_item}>
               <span className={s.title_item}>Theme</span>
-              <SortType
-                activeOption={theme || t('theme', { ns: HOME_NAMESPACE })}
-                isOpen={openSortType === 'theme'}
-                onChange={(value) => {
-                  setTheme(value)
-                  setOpenSortType(null)
-                }}
-                onToggle={() => handleToggle('theme')}
+              <Select
+                onChange={(value) => setTheme(value)}
                 options={optionsInterest}
+                placeholder={t('theme', { ns: HOME_NAMESPACE })}
+                value={theme}
               />
             </div>
             <div className={s.line} />
             <div className={s.type_item}>
               <span className={s.title_item}>Location</span>
-              <SortType
-                activeOption={location || t('location', { ns: HOME_NAMESPACE })}
-                isOpen={openSortType === 'location'}
-                onChange={(value) => {
-                  setLocation(value)
-                  setOpenSortType(null)
-                }}
-                onToggle={() => handleToggle('location')}
+              <Select
+                onChange={(value) => setLocation(value)}
                 options={optionsLocation}
+                placeholder={t('location', { ns: HOME_NAMESPACE })}
+                value={location}
               />
             </div>
           </div>

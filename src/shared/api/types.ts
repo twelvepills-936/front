@@ -81,6 +81,7 @@ export interface IUser {
   referrals: IReferral[]
   proposals: IProposal[]
   createdAt: string
+  verified: boolean
   proposaledProjects?: {
     approved: ProposaledUserProject[]
     rejected: ProposaledUserProject[]

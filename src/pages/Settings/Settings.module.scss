@@ -103,3 +103,17 @@
 .not_verified_block {
   margin: 16px 0;
 }
+
+.made_with_wrapper {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  gap: 4px;
+  justify-content: center;
+  cursor: pointer;
+
+  &.made_with_text {
+    font-size: 12px;
+    color: $HINT_COLOR;
+  }
+}

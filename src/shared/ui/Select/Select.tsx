@@ -9,14 +9,22 @@ export type Option = {
 
 type SelectProps = {
   options: Option[]
-  value?: Option
+  value?: Option | null
   placeholder?: string
   onChange: (value: Option) => void
   className?: string
+  variant?: 'default' | 'max-content'
 }
 
 export const Select: FC<SelectProps> = (props) => {
-  const { onChange, placeholder = 'Select', options, value } = props
+  const {
+    onChange,
+    placeholder = 'Select',
+    options,
+    value,
+    className,
+    variant = 'default',
+  } = props
 
   const [selectedValue, setSelectedValue] = useState<string>(value?.value || '')
 
@@ -30,7 +38,9 @@ export const Select: FC<SelectProps> = (props) => {
   }
 
   return (
-    <div className={s.wrapper}>
+    <div
+      className={`${s.wrapper} ${className} ${variant === 'max-content' && s.max_content_wrapper}`}
+    >
       <select
         ref={selectRef}
         className={s.select}

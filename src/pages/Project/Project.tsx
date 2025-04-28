@@ -23,8 +23,6 @@ import Done from '../../shared/assets/icons/checkmark.svg'
 
 const IS_PROMOTED = true
 
-const IS_PROFILE_VERIFIED = false
-
 export const Project: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
 
@@ -145,7 +143,7 @@ export const Project: FC = () => {
           <Container>
             <div className={s.block_wrapper}>
               <h4 className={s.block_title}>Заявка</h4>
-              {!IS_PROFILE_VERIFIED ? (
+              {!user?.verified ? (
                 <NotVerifiedBlock />
               ) : (
                 <Submit
@@ -241,7 +239,7 @@ export const Project: FC = () => {
                     {t('reward', { ns: HOME_NAMESPACE })}
                   </p>
                   <p className={s.info_content_result}>
-                    {projectData.reward} USD
+                    {projectData.reward} RUB
                   </p>
                 </div>
               )}

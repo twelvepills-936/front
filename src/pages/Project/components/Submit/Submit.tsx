@@ -1,21 +1,12 @@
 import { FC, useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
-// import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
-import { readTextFromClipboard } from '@telegram-apps/sdk-react'
 import classNames from 'classnames'
-// import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useTranslation } from 'react-i18next'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { createProposal } from '@/shared/api'
 import { IChannel } from '@/shared/api/types'
-import Cancel from '@/shared/assets/icons/cancel.svg'
-// import RefLinkIcon from '@/shared/assets/icons/ref_modal-icon.svg'
-import Ton from '@/shared/assets/icons/ton.svg'
-import TestAvatar from '@/shared/assets/images/test-avatar.png'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
-import { Button } from '@/shared/ui/Button/Button'
-import { Loader } from '@/shared/ui/Loader/Loader'
-import { ProjectSelect } from '@/shared/ui/ProjectSelect/ProjectSelect'
+import { Step1, Step2, Step3 } from './components'
 import s from './Submit.module.scss'
 import { StepTabs } from '../StepTabs/StepTabs'
 
@@ -69,8 +60,6 @@ export const Submit: FC<SubmitProps> = (props) => {
     return proposalByProjectId
   }, [projectId, userInfo])
 
-  const { t } = useTranslation([HOME_NAMESPACE])
-
   const [step, setStep] = useState(1)
 
   const onNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
@@ -102,164 +91,44 @@ export const Submit: FC<SubmitProps> = (props) => {
     })
   }, [createProposalMutate, projectId, selectedChannel, typedERID, userInfo])
 
-  const handlePasteClick = useCallback(async () => {
-    const pastedText = await readTextFromClipboard()
-
-    if (pastedText) {
-      setTypedERID(pastedText)
-    }
-  }, [])
-
   const currentStepContent = useMemo(() => {
-    switch (currentProposal?.status.value) {
-      case 'waiting_approval':
-        return (
-          <div className={s.step_content}>
-            <h2 className={s.title}>Waiting...</h2>
-            <p className={s.sub_title}>We are checking your application</p>
-            <Loader />
-            <div className={s.btn_block}>
-              <Button className={s.cancel_btn} onClick={handlePreviousStep}>
-                {t('cancel', { ns: HOME_NAMESPACE })}
-              </Button>
-            </div>
-          </div>
-        )
-      case 'approved':
-        return (
-          <div className={s.step_content}>
-            <h2 className={s.title}>
-              {t('approved_submission', { ns: HOME_NAMESPACE })}
-            </h2>
-            <p className={s.sub_title}>
-              {t('thank_you', { ns: HOME_NAMESPACE })}!
-            </p>
-            <div className={s.reward}>
-              <div className={s.reward_left}>
-                <Ton />
-                <div className={s.reward_info}>
-                  <span className={s.reward_name}>
-                    {t('webflow_clone', { ns: HOME_NAMESPACE })}...
-                  </span>
-                  <span className={s.reward_date}>01.01.24</span>
-                </div>
-              </div>
-              <div className={s.reward_right}>
-                <span className={s.price}>{projectReward} ₽</span>
-                <span className={s.status}>
-                  {t('received', { ns: HOME_NAMESPACE })}
-                </span>
-              </div>
-            </div>
-          </div>
-        )
-      case 'rejected':
-        return (
-          <div className={s.step_content}>
-            <h2 className={s.title}>
-              {t('declined_submission', { ns: HOME_NAMESPACE })}
-            </h2>
-            <p className={s.sub_title}>
-              {t('declined_reason', { ns: HOME_NAMESPACE })}
-            </p>
-            <div className={s.errors}>
-              <span className={s.error}>
-                <Cancel />{' '}
-                {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
-              </span>
-              <div className={s.errors_line}></div>
-              <span className={s.error}>
-                <Cancel />{' '}
-                {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
-              </span>
-            </div>
-            <div className={s.btn_block}>
-              <Button className={s.try_btn} onClick={onNextStep}>
-                {t('try_again', { ns: HOME_NAMESPACE })}
-              </Button>
-            </div>
-          </div>
-        )
-      default:
-        if (step === 1) {
-          return (
-            <div className={s.step_content}>
-              <h2 className={s.title}>
-                {t('submit_response', { ns: HOME_NAMESPACE })}
-              </h2>
-              <p className={s.sub_title}>
-                {t('select_channel', { ns: HOME_NAMESPACE })}
-              </p>
-              <div className={s.projects}>
-                {userInfo?.channels.map((channel, idx) => (
-                  <>
-                    <ProjectSelect
-                      avatar={TestAvatar}
-                      onClick={() => setSelectedChannel(channel)}
-                      projectName={channel.name}
-                      projectType={channel.type}
-                      selected={channel._id === selectedChannel?._id}
-                      variant={true}
-                    />
-                    {idx !== userInfo?.channels.length - 1 && (
-                      <div className={s.line} />
-                    )}
-                  </>
-                ))}
-                {!userInfo?.channels.length && (
-                  <p className={s.sub_title}>Create your first channel!</p>
-                )}
-              </div>
-              {userInfo && userInfo?.channels.length > 0 && (
-                <div className={s.btn_block}>
-                  <Button className={s.send_btn} onClick={onNextStep}>
-                    {t('send_response', { ns: HOME_NAMESPACE })}
-                  </Button>
-                </div>
-              )}
-            </div>
-          )
-        }
-
-        return (
-          <div className={s.step_content}>
-            <h2 className={s.title}>
-              2. {t('сomplete_publication', { ns: HOME_NAMESPACE })}
-            </h2>
-            <p className={s.sub_title}>
-              {t('insert_erid', { ns: HOME_NAMESPACE })}
-            </p>
-            <div className={s.erid}>
-              <input
-                onChange={(evt) => setTypedERID(evt.target.value)}
-                placeholder="ERID"
-                value={typedERID}
-              />
-              <div className={s.erid_btn} onClick={handlePasteClick}>
-                {t('paste', { ns: HOME_NAMESPACE })} ERID
-              </div>
-            </div>
-            <div className={s.btn_block}>
-              <Button
-                className={s.submit_btn}
-                onClick={handleSubmitPublication}
-              >
-                {t('submit_publication', { ns: HOME_NAMESPACE })}
-              </Button>
-            </div>
-          </div>
-        )
+    if (currentProposal?.status.value) {
+      return (
+        <Step3
+          onNextStep={onNextStep}
+          onPreviousStep={handlePreviousStep}
+          projectReward={projectReward}
+          status={currentProposal?.status.value}
+        />
+      )
     }
+
+    if (step === 1) {
+      return (
+        <Step1
+          channels={userInfo?.channels || []}
+          onChannelSelect={setSelectedChannel}
+          onNextStep={onNextStep}
+          selectedChannel={selectedChannel}
+        />
+      )
+    }
+
+    return (
+      <Step2
+        onERIDChange={setTypedERID}
+        onSubmit={handleSubmitPublication}
+        typedERID={typedERID}
+      />
+    )
   }, [
     currentProposal?.status.value,
-    handlePasteClick,
     handleSubmitPublication,
     projectReward,
-    selectedChannel?._id,
+    selectedChannel,
     step,
-    t,
     typedERID,
-    userInfo,
+    userInfo?.channels,
   ])
 
   return (

@@ -31,7 +31,7 @@
   border-radius: 12px;
   padding: 12px;
   overflow: hidden;
-  background-color: $BG_SECONDARY_COLOR;
+  background-color: $BG_COLOR;
 }
 
 .title {
@@ -40,16 +40,17 @@
   font-family: SfPro;
   line-height: 28px;
   color: var(--tg-theme-text-color);
-  padding-top: 16px;
+  // padding-top: 16px;
 }
 
 .sub_title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 400;
   font-family: SfPro;
-  line-height: 22px;
+  line-height: 20px;
   color: var(--tg-theme-text-color);
-  padding-bottom: 16px;
+
+  padding: 4px 0 16px;
 }
 
 .attachments_block {
