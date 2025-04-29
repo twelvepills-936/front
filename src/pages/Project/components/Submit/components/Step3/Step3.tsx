@@ -14,78 +14,30 @@ interface Step3Props {
   onNextStep: () => void
 }
 
-export const Step3: FC<Step3Props> = ({
-  status,
-  projectReward,
-  onPreviousStep,
-  onNextStep,
-}) => {
+export const Step3: FC<Step3Props> = (props) => {
+  const { status, projectReward, onPreviousStep, onNextStep } = props
+
   const { t } = useTranslation(HOME_NAMESPACE)
-
-  if (status === 'waiting_approval') {
-    return (
-      <div className={s.step_content}>
-        <h2 className={s.title}>Waiting...</h2>
-        <p className={s.sub_title}>We are checking your application</p>
-        <Loader />
-        <div className={s.btn_block}>
-          <Button className={s.cancel_btn} onClick={onPreviousStep}>
-            {t('cancel', { ns: HOME_NAMESPACE })}
-          </Button>
-        </div>
-      </div>
-    )
-  }
-
-  if (status === 'approved') {
-    return (
-      <div className={s.step_content}>
-        <h2 className={s.title}>
-          {t('approved_submission', { ns: HOME_NAMESPACE })}
-        </h2>
-        <p className={s.sub_title}>{t('thank_you', { ns: HOME_NAMESPACE })}!</p>
-        <div className={s.reward}>
-          <div className={s.reward_left}>
-            <Ton />
-            <div className={s.reward_info}>
-              <span className={s.reward_name}>
-                {t('webflow_clone', { ns: HOME_NAMESPACE })}...
-              </span>
-              <span className={s.reward_date}>01.01.24</span>
-            </div>
-          </div>
-          <div className={s.reward_right}>
-            <span className={s.price}>{projectReward} ₽</span>
-            <span className={s.status}>
-              {t('received', { ns: HOME_NAMESPACE })}
-            </span>
-          </div>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div className={s.step_content}>
-      <h2 className={s.title}>
-        {t('declined_submission', { ns: HOME_NAMESPACE })}
-      </h2>
-      <p className={s.sub_title}>
-        {t('declined_reason', { ns: HOME_NAMESPACE })}
-      </p>
-      <div className={s.errors}>
-        <span className={s.error}>
-          <Cancel /> {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
-        </span>
-        <div className={s.errors_line}></div>
-        <span className={s.error}>
-          <Cancel /> {t('post_missing_screenshare', { ns: HOME_NAMESPACE })}
-        </span>
+      <div className={s.info_wrapper}>
+        <h2 className={s.title}>Выполни публикацию</h2>
+        <p className={s.sub_title}>
+          И размести Erid в конце текстового и медиа содержимого интеграции
+        </p>
+      </div>
+      <div className={s.erid_wrapper}>
+        <div className={s.erid_block}>1239EJMASELM</div>
+        <button className={s.erid_btn}>Скопировать</button>
       </div>
       <div className={s.btn_block}>
         <Button className={s.try_btn} onClick={onNextStep}>
-          {t('try_again', { ns: HOME_NAMESPACE })}
+          Уведомить о публикации
         </Button>
+        <span className={s.deadline_message}>
+          Выполни текущий этап задания до 10.05.25
+        </span>
       </div>
     </div>
   )

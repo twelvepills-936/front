@@ -136,5 +136,18 @@
   "channel_verification_description": "To verify compliance with advertising task requirements",
   "select_channel_button": "Select channel",
   "create_new_channel": "Create new channel",
-  "new_channel": "+ New channel"
+  "new_channel": "+ New channel",
+  "steps": {
+    "channel": "Channel",
+    "integration": "Integration",
+    "publication": "Publication"
+  },
+  "step2": {
+    "title": "Upload integration",
+    "subtitle": "To verify compliance with ORD registration rules",
+    "inputPlaceholder": "Enter text",
+    "uploadButton": "+ Upload video / image",
+    "submitButton": "Upload integration",
+    "deadlineMessage": "Complete the current task stage by 05.05.25"
+  }
 }

@@ -1,7 +1,15 @@
+@import '@scss/variables';
+
 .step_content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
+}
+
+.info_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .title {
@@ -92,10 +100,54 @@
 }
 
 .btn_block {
-  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.erid_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-height: 44px;
+}
+
+.erid_block {
+  border-radius: 10px;
+  padding: 11px 16px;
+  background-color: $BG_SECONDARY_COLOR;
+  font-size: 17px;
+  font-weight: 400;
+  color: $HINT_COLOR;
+  width: 70%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.erid_btn {
+  border: none;
+  outline: none;
+  background: $BUTTON_COLOR;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 590;
+  color: $BUTTON_TEXT_COLOR;
+  padding: 11px 12px;
+  border-radius: 12px;
+  height: 44px;
 }
 
 .cancel_btn,
 .try_btn {
   width: 100%;
+  padding: 14px;
+}
+
+.deadline_message {
+  font-size: 13px;
+  font-weight: 400;
+  color: $HINT_COLOR;
+  margin: 0 auto;
 }

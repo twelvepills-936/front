@@ -173,5 +173,18 @@
   "channel_verification_description": "Для проверки на соответствие требованиям рекламного задания",
   "select_channel_button": "Выбрать канал",
   "create_new_channel": "Создать новый канал",
-  "new_channel": "+ Новый канал"
+  "new_channel": "+ Новый канал",
+  "steps": {
+    "channel": "Канал",
+    "integration": "Интеграция",
+    "publication": "Публикация"
+  },
+  "step2": {
+    "title": "Загрузи интеграцию",
+    "subtitle": "Для проверки на соответствие правилам регистрации в ОРД",
+    "inputPlaceholder": "Введите текст",
+    "uploadButton": "+ Загрузить видео / изображение",
+    "submitButton": "Загрузить интеграцию",
+    "deadlineMessage": "Выполни текущий этап задания до 05.05.25"
+  }
 }

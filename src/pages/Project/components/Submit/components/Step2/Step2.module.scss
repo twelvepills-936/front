@@ -1,7 +1,15 @@
+@import '@scss/variables';
+
 .step_content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
+}
+
+.info_wrapper {
+  gap: 4px;
+  display: flex;
+  flex-direction: column;
 }
 
 .title {
@@ -30,10 +38,10 @@
     font-size: 16px;
     line-height: 24px;
     color: var(--text-primary);
-    background: var(--bg-primary);
+    background: $BG_SECONDARY_COLOR;
 
     &::placeholder {
-      color: var(--text-secondary);
+      color: $HINT_COLOR;
     }
   }
 }
@@ -55,9 +63,48 @@
 }
 
 .btn_block {
-  margin-top: 24px;
 }
 
 .submit_btn {
   width: 100%;
+  padding: 14px 16px;
+}
+
+.upload_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upload_btn {
+  border: none;
+  outline: none;
+  background: $BUTTON_COLOR;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 590;
+  color: $BUTTON_TEXT_COLOR;
+  border-radius: 9px;
+  padding: 5px 12px;
+  width: max-content;
+}
+
+.uploaded_items_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.uploaded_item {
+  font-size: 16px;
+  font-weight: 510;
+  color: $HINT_COLOR;
+  cursor: pointer;
+}
+
+.deadline_message {
+  font-size: 13px;
+  font-weight: 400;
+  color: $HINT_COLOR;
+  margin: 0 auto;
 }

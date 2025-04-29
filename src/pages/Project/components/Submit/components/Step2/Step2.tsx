@@ -1,6 +1,7 @@
 import { FC, useCallback } from 'react'
-import { readTextFromClipboard } from '@telegram-apps/sdk-react'
+// import { readTextFromClipboard } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
+import CrossIcon from '@/shared/assets/icons/cross.svg'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import s from './Step2.module.scss'
@@ -11,19 +12,17 @@ interface Step2Props {
   onSubmit: (erid: string) => void
 }
 
-export const Step2: FC<Step2Props> = ({
-  typedERID,
-  onERIDChange,
-  onSubmit,
-}) => {
+export const Step2: FC<Step2Props> = (props) => {
+  const { typedERID, onERIDChange, onSubmit } = props
+
   const { t } = useTranslation(HOME_NAMESPACE)
 
-  const handlePasteClick = useCallback(async () => {
-    const pastedText = await readTextFromClipboard()
-    if (pastedText) {
-      onERIDChange(pastedText)
-    }
-  }, [onERIDChange])
+  // const handlePasteClick = useCallback(async () => {
+  //   const pastedText = await readTextFromClipboard()
+  //   if (pastedText) {
+  //     onERIDChange(pastedText)
+  //   }
+  // }, [onERIDChange])
 
   const handleSubmit = useCallback(() => {
     if (typedERID) {
@@ -33,24 +32,33 @@ export const Step2: FC<Step2Props> = ({
 
   return (
     <div className={s.step_content}>
-      <h2 className={s.title}>
-        2. {t('сomplete_publication', { ns: HOME_NAMESPACE })}
-      </h2>
-      <p className={s.sub_title}>{t('insert_erid', { ns: HOME_NAMESPACE })}</p>
+      <div className={s.info_wrapper}>
+        <h2 className={s.title}>{t('step2.title')}</h2>
+        <p className={s.sub_title}>{t('step2.subtitle')}</p>
+      </div>
       <div className={s.erid}>
         <input
           onChange={(evt) => onERIDChange(evt.target.value)}
-          placeholder="ERID"
+          placeholder={t('step2.inputPlaceholder')}
           value={typedERID}
         />
-        <div className={s.erid_btn} onClick={handlePasteClick}>
-          {t('paste', { ns: HOME_NAMESPACE })} ERID
+      </div>
+      <div className={s.upload_wrapper}>
+        <button className={s.upload_btn}>{t('step2.uploadButton')}</button>
+        <div className={s.uploaded_items_wrapper}>
+          <div className={s.uploaded_item}>
+            Image.png <CrossIcon />
+          </div>
+          <div className={s.uploaded_item}>
+            Video.mp4 <CrossIcon />
+          </div>
         </div>
       </div>
-      <div className={s.btn_block}>
+      <div className={s.upload_wrapper}>
         <Button className={s.submit_btn} onClick={handleSubmit}>
-          {t('submit_publication', { ns: HOME_NAMESPACE })}
+          {t('step2.submitButton')}
         </Button>
+        <span className={s.deadline_message}>{t('step2.deadlineMessage')}</span>
       </div>
     </div>
   )
