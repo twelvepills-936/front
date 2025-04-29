@@ -25,7 +25,16 @@ export interface IProject {
 export interface IProposal {
   _id: string
   status: {
-    value: string
+    value:
+      | 'waiting_approval'
+      | 'waiting_channel_approval'
+      | 'waiting_attachments_approval'
+      | 'approved'
+      | 'rejected'
+      | 'channel_approved'
+      | 'channel_rejected'
+      | 'attachments_rejected'
+      | 'attachments_approved'
     details: string[]
   }
   channelId: string

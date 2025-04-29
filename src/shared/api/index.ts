@@ -85,7 +85,7 @@ export const getProposalById = async (id: string) => {
 }
 
 export const createProposal = async (
-  proposalBody: Omit<IProposal, '_id' | 'status' | 'submitAt'>
+  proposalBody: Omit<IProposal, '_id' | 'status' | 'submitAt' | 'erid'>
 ) => {
   const { data } = await $api.post(ApiRoutes.Proposals, proposalBody)
 

@@ -1,0 +1,38 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 24px;
+  color: $TEXT_COLOR;
+}
+
+.description {
+  font-size: 16px;
+  color: $TEXT_COLOR;
+  font-weight: 600;
+}
+
+.try_again_button {
+  border: none;
+  outline: none;
+  background: $BUTTON_COLOR;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 590;
+  color: $BUTTON_TEXT_COLOR;
+  border-radius: 9px;
+  padding: 5px 12px;
+  width: max-content;
+}

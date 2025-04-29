@@ -6,7 +6,7 @@ import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { createProposal } from '@/shared/api'
 import { IChannel } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
-import { Step1, Step2, Step3 } from './components'
+import { RejectedStep, Step1, Step2, Step3, WaitingStep } from './components'
 import s from './Submit.module.scss'
 import { StepTabs } from '../StepTabs/StepTabs'
 
@@ -33,6 +33,18 @@ const getCurrentStep = (status?: string) => {
       return 1
   }
 }
+
+const waiting_statuses = [
+  'waiting_approval',
+  'waiting_channel_approval',
+  'waiting_attachments_approval',
+]
+
+const rejected_statuses = [
+  'rejected',
+  'channel_rejected',
+  'attachments_rejected',
+]
 
 interface SubmitProps {
   onClick?: () => void
@@ -77,8 +89,8 @@ export const Submit: FC<SubmitProps> = (props) => {
   const handlePreviousStep = () =>
     setStep((prevStep) => Math.max(prevStep - 1, 1))
 
-  const handleSubmitPublication = useCallback(() => {
-    if (!selectedChannel || !userInfo || !typedERID) {
+  const handleCreateProposal = useCallback(() => {
+    if (!selectedChannel || !userInfo) {
       return
     }
 
@@ -86,13 +98,28 @@ export const Submit: FC<SubmitProps> = (props) => {
       projectId,
       channelId: selectedChannel._id,
       initiatorId: userInfo?._id,
-      erid: typedERID,
       attachments: '',
     })
-  }, [createProposalMutate, projectId, selectedChannel, typedERID, userInfo])
+  }, [createProposalMutate, projectId, selectedChannel, userInfo])
 
   const currentStepContent = useMemo(() => {
     if (currentProposal?.status.value) {
+      if (waiting_statuses.includes(currentProposal?.status.value)) {
+        return (
+          <WaitingStep
+            message={currentProposal?.status.details.join(', ') || ''}
+          />
+        )
+      }
+
+      if (rejected_statuses.includes(currentProposal?.status.value)) {
+        return (
+          <RejectedStep
+            message={currentProposal?.status.details.join(', ') || ''}
+          />
+        )
+      }
+
       return (
         <Step3
           onNextStep={onNextStep}
@@ -108,7 +135,7 @@ export const Submit: FC<SubmitProps> = (props) => {
         <Step1
           channels={userInfo?.channels || []}
           onChannelSelect={setSelectedChannel}
-          onNextStep={onNextStep}
+          onNextStep={handleCreateProposal}
           selectedChannel={selectedChannel}
         />
       )
@@ -117,13 +144,14 @@ export const Submit: FC<SubmitProps> = (props) => {
     return (
       <Step2
         onERIDChange={setTypedERID}
-        onSubmit={handleSubmitPublication}
+        onSubmit={() => {}}
         typedERID={typedERID}
       />
     )
   }, [
+    currentProposal?.status.details,
     currentProposal?.status.value,
-    handleSubmitPublication,
+    handleCreateProposal,
     projectReward,
     selectedChannel,
     step,
