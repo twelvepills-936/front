@@ -55,6 +55,7 @@ export const Submit: FC<SubmitProps> = (props) => {
 
   const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
   const [typedERID, setTypedERID] = useState<string>('')
+  const [isTryedAgain, setIsTryedAgain] = useState<boolean>(false)
 
   const { user: userInfo, refetchUserInfo } = useUserContext()
 
@@ -134,12 +135,14 @@ export const Submit: FC<SubmitProps> = (props) => {
       )
     }
 
-    if (rejected_statuses.includes(currentProposal?.status.value)) {
+    if (
+      rejected_statuses.includes(currentProposal?.status.value) &&
+      !isTryedAgain
+    ) {
       return (
         <RejectedStep
           message={currentProposal?.status.details.join(', ') || ''}
-          proposalId={currentProposal?._id}
-          status={currentProposal.status.value}
+          onTryAgain={() => setIsTryedAgain(true)}
         />
       )
     }
@@ -148,6 +151,7 @@ export const Submit: FC<SubmitProps> = (props) => {
       case 2:
         return (
           <Step2
+            deadline={currentProposal?.deadline}
             onERIDChange={setTypedERID}
             proposalId={currentProposal?._id}
             typedERID={typedERID}
@@ -174,9 +178,13 @@ export const Submit: FC<SubmitProps> = (props) => {
         )
     }
   }, [
-    currentProposal,
+    currentProposal?._id,
+    currentProposal?.deadline,
+    currentProposal?.status.details,
+    currentProposal?.status.value,
     currentStep,
     handleCreateProposal,
+    isTryedAgain,
     projectReward,
     selectedChannel,
     typedERID,

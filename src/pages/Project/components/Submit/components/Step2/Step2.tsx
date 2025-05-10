@@ -1,6 +1,7 @@
 import { FC, useCallback } from 'react'
 // import { readTextFromClipboard } from '@telegram-apps/sdk-react'
 import { useMutation } from '@tanstack/react-query'
+import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { updateProposalAttachments } from '@/shared/api'
@@ -8,27 +9,30 @@ import CrossIcon from '@/shared/assets/icons/cross.svg'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import s from './Step2.module.scss'
+
 interface Step2Props {
   typedERID: string
   onERIDChange: (erid: string) => void
   proposalId: string
+  deadline?: Date
 }
 
 export const Step2: FC<Step2Props> = (props) => {
-  const { typedERID, onERIDChange, proposalId } = props
+  const { typedERID, onERIDChange, proposalId, deadline } = props
 
   const { t } = useTranslation(HOME_NAMESPACE)
 
   const { refetchUserInfo } = useUserContext()
 
-  const { mutate: updateAttachments } = useMutation({
-    mutationKey: ['updateProposalAttachments'],
-    mutationFn: (attachments: string) =>
-      updateProposalAttachments(proposalId, attachments),
-    onSuccess: () => {
-      refetchUserInfo()
-    },
-  })
+  const { mutate: updateAttachments, isPending: isUpdatingAttachments } =
+    useMutation({
+      mutationKey: ['updateProposalAttachments'],
+      mutationFn: (attachments: string) =>
+        updateProposalAttachments(proposalId, attachments),
+      onSuccess: () => {
+        refetchUserInfo()
+      },
+    })
 
   // const handlePasteClick = useCallback(async () => {
   //   const pastedText = await readTextFromClipboard()
@@ -66,10 +70,18 @@ export const Step2: FC<Step2Props> = (props) => {
         </div>
       </div>
       <div className={s.upload_wrapper}>
-        <Button className={s.submit_btn} onClick={handleSubmit}>
+        <Button
+          className={s.submit_btn}
+          isLoading={isUpdatingAttachments}
+          onClick={handleSubmit}
+        >
           {t('step2.submitButton')}
         </Button>
-        <span className={s.deadline_message}>{t('step2.deadlineMessage')}</span>
+        {deadline && (
+          <span className={s.deadline_message}>
+            {t('step2.deadlineMessage')} {dayjs(deadline).format('DD.MM.YY')}
+          </span>
+        )}
       </div>
     </div>
   )

@@ -2,6 +2,7 @@ import { FC, useState } from 'react'
 import { viewport, openLink } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/features/LanguagesSwitcher/LanguagesSwitcher'
+import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import BtlLogo from '@/shared/assets/icons/btl_logo.svg'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
@@ -10,11 +11,12 @@ import { NotVerifiedBlock } from '@/shared/ui/NotVerifiedBlock/NotVerifiedBlock'
 import ToggleSwitch from '@/shared/ui/ToggleSwith/ToggleSwith'
 import { PromoBlock } from './components'
 import s from './Settings.module.scss'
-
 const BTL_LINK = 'https://btl-point.com'
 
 export const Settings: FC = () => {
   const [proposals, setProposals] = useState(true)
+
+  const { user } = useUserContext()
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
@@ -35,7 +37,9 @@ export const Settings: FC = () => {
             {t('settings', { ns: HOME_NAMESPACE })}
           </span>
         </div>
-        <NotVerifiedBlock className={s.not_verified_block} />
+        {!user?.verified && (
+          <NotVerifiedBlock className={s.not_verified_block} />
+        )}
 
         <div className={s.language_block}>
           <span className={s.sub_title}>

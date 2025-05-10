@@ -11,7 +11,6 @@ import { useSettingsButton } from '@/shared/hooks/useSettingsButton'
 import { Container } from '@/shared/ui/Container/Container'
 import { ProjectCard } from '@/shared/ui/ProjectCard/ProjectCard'
 import { Option, Select } from '@/shared/ui/Select/Select'
-import { SortType } from '@/shared/ui/SortType/SortType'
 import CloseIcon from '@images/icons/close.svg'
 import { StoriesBlock } from './components'
 import { InfoBlock } from './components/InfoBlock/InfoBlock'
@@ -39,9 +38,7 @@ export const Home: FC = () => {
 
   const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null)
 
-  const [selectedSort, setSelectedSort] = useState<string | null>(null)
-
-  const [openSortType, setOpenSortType] = useState<string | null>(null)
+  const [selectedSort, setSelectedSort] = useState<Option | null>(null)
 
   const { startParam } = retrieveLaunchParams()
 
@@ -54,7 +51,7 @@ export const Home: FC = () => {
       selectedSort,
     ],
     queryFn: () => {
-      const sortParams = selectedSort?.split('_')
+      const sortParams = selectedSort?.value?.split('_')
 
       return getProjects({
         theme: selectedTheme?.value || undefined,
@@ -118,16 +115,12 @@ export const Home: FC = () => {
 
   const infoBlockData = useInfoBlockData(userInfo, wallet)
 
-  const handleToggle = (sortType: string) => {
-    setOpenSortType(openSortType === sortType ? null : sortType)
-  }
-
   const selectedSortInfo = useMemo(() => {
     if (!selectedSort) {
       return null
     }
 
-    return sortOptions.find(({ value }) => value === selectedSort)
+    return sortOptions.find(({ value }) => value === selectedSort.value)
   }, [selectedSort, sortOptions])
 
   return (
@@ -221,18 +214,15 @@ export const Home: FC = () => {
                       options={optionsLocation}
                     /> */}
                     </div>
-                    <SortType
-                      activeOption={
-                        selectedSortInfo?.label ||
-                        t('sort', { ns: HOME_NAMESPACE })
-                      }
-                      isOpen={openSortType === 'sort'}
-                      onChange={(value) => {
-                        setSelectedSort(value)
-                        setOpenSortType(null)
-                      }}
-                      onToggle={() => handleToggle('sort')}
+
+                    <Select
+                      onChange={(value) => setSelectedSort(value)}
                       options={sortOptions}
+                      placeholder={t('sort_placeholder', {
+                        ns: HOME_NAMESPACE,
+                      })}
+                      value={selectedSort}
+                      variant="max-content"
                     />
                   </div>
                 )}

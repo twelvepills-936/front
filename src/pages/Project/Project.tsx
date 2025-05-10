@@ -4,6 +4,7 @@ import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
+import { Markdown } from '@/features/Markdown/Markdown'
 import { Submit } from '@/pages/Project/components/Submit/Submit'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { getProject, saveProject, unSaveProject } from '@/shared/api'
@@ -161,9 +162,7 @@ export const Project: FC = () => {
                 </div>
                 <div className={s.info_contents}>
                   <div className={s.info_content}>
-                    <p className={s.info_content_label}>
-                      {projectData?.briefing}
-                    </p>
+                    <Markdown content={projectData.briefing} />
                   </div>
                 </div>
               </>

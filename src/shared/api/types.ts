@@ -43,6 +43,7 @@ export interface IProposal {
   projectId: string
   erid: string
   attachments: string
+  deadline: Date
 }
 
 export interface IChannel {

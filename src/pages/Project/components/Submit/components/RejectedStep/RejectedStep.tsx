@@ -1,37 +1,14 @@
-import { FC, useCallback } from 'react'
-import { useMutation } from '@tanstack/react-query'
-import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { updateProposalAttachments } from '@/shared/api'
+import { FC } from 'react'
 import s from './RejectedStep.module.scss'
+
 interface RejectedStepProps {
   message: string
-  status: string
-  proposalId: string
+
+  onTryAgain: () => void
 }
 
 export const RejectedStep: FC<RejectedStepProps> = (props) => {
-  const { proposalId, message, status } = props
-
-  const { refetchUserInfo } = useUserContext()
-
-  const { mutate: updateAttachments } = useMutation({
-    mutationKey: ['updateProposalAttachments'],
-    mutationFn: (attachments: string) =>
-      updateProposalAttachments(proposalId, attachments),
-    onSuccess: () => {
-      refetchUserInfo()
-    },
-  })
-
-  // const handleTryAgain = useCallback(() => {
-  //   switch (status) {
-  //     case 'attachments_rejected':
-  //       updateAttachments('testAttachment')
-  //       break
-  //     default:
-  //       break
-  //   }
-  // }, [updateAttachments, status])
+  const { message, onTryAgain } = props
 
   return (
     <div className={s.wrapper}>
@@ -39,7 +16,9 @@ export const RejectedStep: FC<RejectedStepProps> = (props) => {
         <h2 className={s.title}>Заявка отклонена</h2>
         <p className={s.description}>Причина: {message}</p>
       </div>
-      <button className={s.try_again_button}>Try again</button>
+      <button className={s.try_again_button} onClick={onTryAgain}>
+        Try again
+      </button>
     </div>
   )
 }
