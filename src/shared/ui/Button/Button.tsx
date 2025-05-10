@@ -18,17 +18,18 @@ export const Button: FCWithChildren<ButtonProps> = (props) => {
     children,
     type = 'button',
     form,
+    isLoading,
   } = props
 
   return (
     <button
       className={`${s.button} ${className}`}
-      disabled={isDisabled}
+      disabled={isDisabled || isLoading}
       form={form}
       onClick={onClick}
       type={type}
     >
-      {children}
+      {isLoading ? 'Отправляем...' : children}
     </button>
   )
 }

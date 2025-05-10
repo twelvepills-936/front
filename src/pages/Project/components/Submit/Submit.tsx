@@ -74,7 +74,7 @@ export const Submit: FC<SubmitProps> = (props) => {
 
   const [step, setStep] = useState(1)
 
-  const onNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
+  // const onNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
 
   const { mutate: createProposalMutate } = useMutation({
     mutationKey: ['createProposal'],
@@ -138,6 +138,8 @@ export const Submit: FC<SubmitProps> = (props) => {
       return (
         <RejectedStep
           message={currentProposal?.status.details.join(', ') || ''}
+          proposalId={currentProposal?._id}
+          status={currentProposal.status.value}
         />
       )
     }
@@ -147,16 +149,16 @@ export const Submit: FC<SubmitProps> = (props) => {
         return (
           <Step2
             onERIDChange={setTypedERID}
-            onSubmit={() => {}}
+            proposalId={currentProposal?._id}
             typedERID={typedERID}
           />
         )
       case 3:
         return (
           <Step3
-            onNextStep={onNextStep}
             onPreviousStep={handlePreviousStep}
             projectReward={projectReward}
+            proposalId={currentProposal?._id}
             status={currentProposal?.status.value}
           />
         )

@@ -1,21 +1,34 @@
 import { FC, useCallback } from 'react'
 // import { readTextFromClipboard } from '@telegram-apps/sdk-react'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { useUserContext } from '@/providers/UserProvider/UserProvider'
+import { updateProposalAttachments } from '@/shared/api'
 import CrossIcon from '@/shared/assets/icons/cross.svg'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import s from './Step2.module.scss'
-
 interface Step2Props {
   typedERID: string
   onERIDChange: (erid: string) => void
-  onSubmit: (erid: string) => void
+  proposalId: string
 }
 
 export const Step2: FC<Step2Props> = (props) => {
-  const { typedERID, onERIDChange, onSubmit } = props
+  const { typedERID, onERIDChange, proposalId } = props
 
   const { t } = useTranslation(HOME_NAMESPACE)
+
+  const { refetchUserInfo } = useUserContext()
+
+  const { mutate: updateAttachments } = useMutation({
+    mutationKey: ['updateProposalAttachments'],
+    mutationFn: (attachments: string) =>
+      updateProposalAttachments(proposalId, attachments),
+    onSuccess: () => {
+      refetchUserInfo()
+    },
+  })
 
   // const handlePasteClick = useCallback(async () => {
   //   const pastedText = await readTextFromClipboard()
@@ -25,10 +38,8 @@ export const Step2: FC<Step2Props> = (props) => {
   // }, [onERIDChange])
 
   const handleSubmit = useCallback(() => {
-    if (typedERID) {
-      onSubmit(typedERID)
-    }
-  }, [onSubmit, typedERID])
+    updateAttachments('testAttachment')
+  }, [updateAttachments])
 
   return (
     <div className={s.step_content}>

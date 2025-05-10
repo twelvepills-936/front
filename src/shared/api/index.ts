@@ -92,6 +92,26 @@ export const createProposal = async (
   return data
 }
 
+export const updateProposalAttachments = async (
+  id: string,
+  attachments: string
+) => {
+  const { data } = await $api.post(
+    ApiRoutes.ProposalAttachments.replace(':id', id),
+    {
+      attachments,
+    }
+  )
+
+  return data
+}
+
+export const publishProposal = async (id: string) => {
+  const { data } = await $api.post(ApiRoutes.ProposalPublish.replace(':id', id))
+
+  return data
+}
+
 export const saveProject = async (projectId: string) => {
   const { data } = await $api.post(
     ApiRoutes.SaveProject.replace(':id', projectId)

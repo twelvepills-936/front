@@ -5,6 +5,8 @@ export enum ApiRoutes {
   Channels = '/channels',
   Wallet = '/wallet/',
   Proposals = '/proposals',
+  ProposalAttachments = '/proposals/:id/attachments',
+  ProposalPublish = '/proposals/:id/publish',
   SaveProject = '/projects/:id/save',
   UnSaveProject = '/projects/:id/unsave',
 }
