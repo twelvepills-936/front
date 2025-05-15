@@ -99,7 +99,6 @@ export const Submit: FC<SubmitProps> = (props) => {
       projectId,
       channelId: selectedChannel._id,
       initiatorId: userInfo?._id,
-      attachments: '',
     })
   }, [createProposalMutate, projectId, selectedChannel, userInfo])
 
