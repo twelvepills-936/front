@@ -22,7 +22,7 @@
   font-size: 24px;
   font-weight: 400;
   line-height: 28px;
-  font-family: SfPro;
+  font-family: 'TT Norms Pro';
   letter-spacing: -0.26px;
   color: var(--tg-theme-text-color);
   padding-bottom: 12px;
@@ -32,7 +32,7 @@
   font-size: 24px;
   font-weight: 400;
   line-height: 28px;
-  font-family: SfPro;
+  font-family: 'TT Norms Pro';
   letter-spacing: -0.26px;
   color: var(--tg-theme-text-color);
   padding-top: 24px;
@@ -56,14 +56,14 @@
       padding: 11px 16px;
 
       .title_item {
-        font-family: SfPro;
+        font-family: 'TT Norms Pro';
         color: var(--tg-theme-text-color);
         font-size: 17px;
         font-weight: 300;
       }
 
       .login {
-        font-family: SfPro;
+        font-family: 'TT Norms Pro';
         color: var(--tg-theme-hint-color);
         font-size: 17px;
         font-weight: 300;
@@ -101,7 +101,7 @@
   border: none;
   outline: none;
   background: none;
-  font-family: SfPro;
+  font-family: 'TT Norms Pro';
   color: $BUTTON_COLOR;
   font-size: 17px;
   font-weight: 300;

@@ -1,9 +1,7 @@
-import { FC, useCallback, useMemo, useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { FC, useMemo, useState } from 'react'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { createProposal } from '@/shared/api'
 import { IChannel } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import {
@@ -54,10 +52,9 @@ export const Submit: FC<SubmitProps> = (props) => {
   const { projectId, projectReward } = props
 
   const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
-  const [typedERID, setTypedERID] = useState<string>('')
   const [isTryedAgain, setIsTryedAgain] = useState<boolean>(false)
 
-  const { user: userInfo, refetchUserInfo } = useUserContext()
+  const { user: userInfo } = useUserContext()
 
   const translatedSteps = useTranslatedSteps()
 
@@ -75,32 +72,8 @@ export const Submit: FC<SubmitProps> = (props) => {
 
   const [step, setStep] = useState(1)
 
-  // const onNextStep = () => setStep((prevStep) => Math.min(prevStep + 1, 4))
-
-  const { mutate: createProposalMutate } = useMutation({
-    mutationKey: ['createProposal'],
-    mutationFn: createProposal,
-    onSuccess: () => {
-      refetchUserInfo()
-    },
-  })
-
-  // console.log(userInfo)
-
   const handlePreviousStep = () =>
     setStep((prevStep) => Math.max(prevStep - 1, 1))
-
-  const handleCreateProposal = useCallback(() => {
-    if (!selectedChannel || !userInfo) {
-      return
-    }
-
-    createProposalMutate({
-      projectId,
-      channelId: selectedChannel._id,
-      initiatorId: userInfo?._id,
-    })
-  }, [createProposalMutate, projectId, selectedChannel, userInfo])
 
   const currentStep = useMemo(() => {
     if (!currentProposal?.status.value) {
@@ -116,7 +89,6 @@ export const Submit: FC<SubmitProps> = (props) => {
         <Step1
           channels={userInfo?.channels || []}
           onChannelSelect={setSelectedChannel}
-          onNextStep={handleCreateProposal}
           selectedChannel={selectedChannel}
         />
       )
@@ -130,6 +102,7 @@ export const Submit: FC<SubmitProps> = (props) => {
       return (
         <WaitingStep
           message={currentProposal?.status.details.join(', ') || ''}
+          proposalId={currentProposal?._id}
         />
       )
     }
@@ -151,14 +124,14 @@ export const Submit: FC<SubmitProps> = (props) => {
         return (
           <Step2
             deadline={currentProposal?.deadline}
-            onERIDChange={setTypedERID}
             proposalId={currentProposal?._id}
-            typedERID={typedERID}
           />
         )
       case 3:
         return (
           <Step3
+            deadline={currentProposal?.deadline}
+            erid={currentProposal?.erid}
             onPreviousStep={handlePreviousStep}
             projectReward={projectReward}
             proposalId={currentProposal?._id}
@@ -171,22 +144,16 @@ export const Submit: FC<SubmitProps> = (props) => {
           <Step1
             channels={userInfo?.channels || []}
             onChannelSelect={setSelectedChannel}
-            onNextStep={handleCreateProposal}
             selectedChannel={selectedChannel}
           />
         )
     }
   }, [
-    currentProposal?._id,
-    currentProposal?.deadline,
-    currentProposal?.status.details,
-    currentProposal?.status.value,
+    currentProposal,
     currentStep,
-    handleCreateProposal,
     isTryedAgain,
     projectReward,
     selectedChannel,
-    typedERID,
     userInfo?.channels,
   ])
 

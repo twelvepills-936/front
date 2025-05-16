@@ -35,4 +35,8 @@
   border-radius: 9px;
   padding: 5px 12px;
   width: max-content;
+
+  &:disabled {
+    opacity: 0.5;
+  }
 }

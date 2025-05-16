@@ -6,6 +6,7 @@ import {
   WithdrawParams,
   IProposal,
   UpdateChannelParams,
+  UpdateProposalAttachmentsParams,
 } from './types'
 import { ApiRoutes } from '../constants/api'
 
@@ -97,12 +98,23 @@ export const createProposal = async (
 
 export const updateProposalAttachments = async (
   id: string,
-  attachments: string
+  attachments: UpdateProposalAttachmentsParams
 ) => {
+  const formData = new FormData()
+
+  formData.append('text', attachments.text)
+
+  attachments.files.forEach((file) => {
+    formData.append('files', file)
+  })
+
   const { data } = await $api.post(
     ApiRoutes.ProposalAttachments.replace(':id', id),
+    formData,
     {
-      attachments,
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
     }
   )
 
@@ -111,6 +123,14 @@ export const updateProposalAttachments = async (
 
 export const publishProposal = async (id: string) => {
   const { data } = await $api.post(ApiRoutes.ProposalPublish.replace(':id', id))
+
+  return data
+}
+
+export const cancelProposalStep = async (id: string) => {
+  const { data } = await $api.post(
+    ApiRoutes.ProposalCancelStep.replace(':id', id)
+  )
 
   return data
 }

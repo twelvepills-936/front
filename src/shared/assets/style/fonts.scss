@@ -1,23 +1,11 @@
 @font-face {
-  font-family: SfPro;
-  src: url('@fonts/sf-pro/SF-Pro-Text-Heavy.otf');
-  font-weight: 800;
-}
-
-@font-face {
-  font-family: SfPro;
-  src: url('@fonts/sf-pro/SF-Pro-Text-Black.otf');
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: SfPro;
-  src: url('@fonts/sf-pro/SF-Pro-Text-Medium.otf');
+  font-family: 'TT Norms Pro';
+  src: url('@fonts/TT_Norms_Pro_Normal.otf');
   font-weight: 400;
 }
 
 @font-face {
-  font-family: SfPro;
-  src: url('@fonts/sf-pro/SF-Pro-Text-Light.otf');
-  font-weight: 300;
+  font-family: 'TT Norms Pro';
+  src: url('@fonts/TT_Norms_Pro_Bold.otf');
+  font-weight: 700;
 }

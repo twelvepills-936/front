@@ -139,3 +139,8 @@ export type UpdateChannelParams = Pick<
   IChannel,
   'interests' | 'type' | 'location' | '_id'
 >
+
+export type UpdateProposalAttachmentsParams = {
+  text: string
+  files: File[]
+}

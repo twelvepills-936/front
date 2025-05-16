@@ -1,5 +1,6 @@
 import { FC, useCallback } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { publishProposal } from '@/shared/api'
@@ -13,12 +14,12 @@ interface Step3Props {
   projectReward: number
   onPreviousStep: () => void
   proposalId: string
+  erid?: string
+  deadline?: Date
 }
 
-const ERID = '1239EJMASELM'
-
 export const Step3: FC<Step3Props> = (props) => {
-  const { proposalId } = props
+  const { proposalId, erid, deadline } = props
 
   const { t } = useTranslation(HOME_NAMESPACE)
 
@@ -34,7 +35,12 @@ export const Step3: FC<Step3Props> = (props) => {
   })
 
   const handleCopyClick = () => {
-    clipboard.copyToClipboard(ERID, () => alert('ERID copied'))
+    if (!erid) {
+      alert('ERID not found')
+      return
+    }
+
+    clipboard.copyToClipboard(erid, () => alert('ERID copied'))
   }
 
   const handleSubmit = useCallback(() => {
@@ -48,7 +54,7 @@ export const Step3: FC<Step3Props> = (props) => {
         <p className={s.sub_title}>{t('step3.subtitle')}</p>
       </div>
       <div className={s.erid_wrapper}>
-        <div className={s.erid_block}>{ERID}</div>
+        <div className={s.erid_block}>{erid}</div>
         <button className={s.erid_btn} onClick={handleCopyClick}>
           {t('step3.copy')}
         </button>
@@ -61,7 +67,11 @@ export const Step3: FC<Step3Props> = (props) => {
         >
           {t('step3.notify')}
         </Button>
-        <span className={s.deadline_message}>{t('step3.deadline')}</span>
+        {deadline && (
+          <span className={s.deadline_message}>
+            {t('step3.deadline')} {dayjs(deadline).format('DD.MM.YY')}
+          </span>
+        )}
       </div>
     </div>
   )
