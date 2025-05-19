@@ -21,7 +21,7 @@ const IS_PROMOTED = true
 // const IS_SAVED = true
 
 export const ProjectCard: FC<IProject> = (props) => {
-  const { description, title, reward, _id } = props
+  const { description, title, reward, _id, image } = props
 
   // const [saveed, setSaved] = useState(true)
 
@@ -74,7 +74,12 @@ export const ProjectCard: FC<IProject> = (props) => {
           <span className={s.title}>{title}</span>
         </div>
         <div className={s.icon}>
-          <img alt="icon" height={48} src={TestIcon} width={48} />
+          <img
+            alt="icon"
+            height={48}
+            src={image ? image : TestIcon}
+            width={48}
+          />
         </div>
       </div>
       <div className={s.description}>{description}</div>
