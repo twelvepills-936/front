@@ -19,10 +19,7 @@ import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
 import { NotVerifiedBlock } from '@/shared/ui/NotVerifiedBlock/NotVerifiedBlock'
 import s from './Project.module.scss'
-import Cancel from '../../shared/assets/icons/cancel.svg'
 import Done from '../../shared/assets/icons/checkmark.svg'
-
-const IS_PROMOTED = true
 
 export const Project: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE])
@@ -127,7 +124,7 @@ export const Project: FC = () => {
                 src={projectData?.image ? projectData?.image : TestIcon}
               />
               <div className={s.achievements}>
-                {IS_PROMOTED && (
+                {projectData?.promoted && (
                   <div className={s.achievement}>
                     <EnergyIcon /> {t('top', { ns: HOME_NAMESPACE })}
                   </div>
@@ -176,7 +173,7 @@ export const Project: FC = () => {
                 <div className={s.info_rules}>
                   {projectData.rules.map((rule, key) => (
                     <div key={key} className={s.info_rule}>
-                      {rule.completed ? <Done /> : <Cancel />}
+                      <Done />
                       <p className={s.info_rule_text}>{rule.text}</p>
                     </div>
                   ))}

@@ -11,14 +11,9 @@ type SortTypeProps = {
   className?: string
 }
 
-export const SortType: FC<SortTypeProps> = ({
-  options,
-  activeOption,
-  onChange,
-  isOpen,
-  onToggle,
-  className,
-}) => {
+export const SortType: FC<SortTypeProps> = (props) => {
+  const { options, activeOption, onChange, isOpen, onToggle, className } = props
+
   const dropdownRef = useRef<HTMLDivElement>(null)
   const [dropdownStyle, setDropdownStyle] = useState<{
     left?: string
@@ -47,9 +42,9 @@ export const SortType: FC<SortTypeProps> = ({
         setDropdownStyle((prev) => ({
           ...prev,
           top: `${-dropdownHeight - 10}px`,
-        })) 
+        }))
       } else {
-        setDropdownStyle((prev) => ({ ...prev, top: '100%' })) 
+        setDropdownStyle((prev) => ({ ...prev, top: '100%' }))
       }
     }
   }, [isOpen])

@@ -3,7 +3,6 @@ import { openTelegramLink } from '@telegram-apps/sdk'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { IUser, IWallet } from '@/shared/api/types'
-// import TestImage from '@/shared/assets/images/stories/test.jpg'
 import { faceBaseSupportLink } from '@/shared/constants'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { AppRoutes } from '@/shared/constants/routes'
@@ -49,22 +48,6 @@ export const useStoriesData = () => {
         },
       ],
     },
-    // {
-    //   id: '2',
-    //   text: t('secondStory', { ns: HOME_NAMESPACE }),
-    //   bg: `url(${Base})`,
-    //   stories: [
-    //     {
-    //       url: TestImage,
-    //       type: 'image',
-    //       header: {
-    //         heading: 'Another Story',
-    //         subheading: 'Just now',
-    //       },
-    //       duration: 5000,
-    //     },
-    //   ],
-    // },
   ]
 }
 
@@ -85,7 +68,6 @@ export const useInfoBlockData = (
       onClick: () => {
         navigate(AppRoutes.Profile)
       },
-      icon: Arrow,
     },
     {
       id: '2',
@@ -93,7 +75,6 @@ export const useInfoBlockData = (
       subtitle: t('earn', { ns: HOME_NAMESPACE }),
       bg: 'linear-gradient(135deg, #CE9FFC 0%, #7367F0 100%)',
       onClick: () => navigate(AppRoutes.Wallet),
-      icon: Arrow,
     },
     {
       id: '3',
@@ -101,7 +82,6 @@ export const useInfoBlockData = (
       subtitle: t('invited', { ns: HOME_NAMESPACE }),
       bg: 'linear-gradient(135deg, #04CE9B 0%, #64E408 100%)',
       onClick: () => navigate(AppRoutes.Referral),
-      icon: Arrow,
     },
   ]
 
@@ -139,15 +119,8 @@ export const locationOptions = [
 export const platformOptions = [
   { label: 'Telegram', value: 'Telegram' },
   { label: 'Instagram', value: 'Instagram' },
-  // { label: 'Facebook', value: 'Facebook' },
-  // { label: 'TikTok', value: 'TikTok' },
-  // { label: 'Twitch', value: 'Twitch' },
-  // { label: 'ВКонтакте', value: 'Vkontakte' },
-  // { label: 'Rutube', value: 'Rutube' },
   { label: 'YouTube', value: 'YouTube' },
   { label: 'X', value: 'X' },
-  // { label: 'Dzen', value: 'Dzen' },
-  // { label: 'LinkedIn', value: 'LinkedIn' },
 ]
 
 export const useSortOptions = () => {
@@ -215,23 +188,23 @@ export const useOptionsLocation = () => {
 
   return useMemo(
     () => [
-      { label: t('international'), value: t('international') },
-      { label: t('moscow'), value: t('moscow') },
-      { label: t('sankt_peterburg'), value: t('sankt_peterburg') },
-      { label: t('ekaterinburg'), value: t('ekaterinburg') },
-      { label: t('novosibirsk'), value: t('novosibirsk') },
-      { label: t('kazan'), value: t('kazan') },
-      { label: t('krasnoyarsk'), value: t('krasnoyarsk') },
-      { label: t('nizhny_novgorod'), value: t('nizhny_novgorod') },
-      { label: t('chelyabinsk'), value: t('chelyabinsk') },
-      { label: t('ufa'), value: t('ufa') },
-      { label: t('samara'), value: t('samara') },
-      { label: t('rostov_na_donu'), value: t('rostov_na_donu') },
-      { label: t('krasnodar'), value: t('krasnodar') },
-      { label: t('omsk'), value: t('omsk') },
-      { label: t('voronezh'), value: t('voronezh') },
-      { label: t('perm'), value: t('perm') },
-      { label: t('volgograd'), value: t('volgograd') },
+      { label: t('international'), value: 'international' },
+      { label: t('moscow'), value: 'moscow' },
+      { label: t('sankt_peterburg'), value: 'sankt_peterburg' },
+      { label: t('ekaterinburg'), value: 'ekaterinburg' },
+      { label: t('novosibirsk'), value: 'novosibirsk' },
+      { label: t('kazan'), value: 'kazan' },
+      { label: t('krasnoyarsk'), value: 'krasnoyarsk' },
+      { label: t('nizhny_novgorod'), value: 'nizhny_novgorod' },
+      { label: t('chelyabinsk'), value: 'chelyabinsk' },
+      { label: t('ufa'), value: 'ufa' },
+      { label: t('samara'), value: 'samara' },
+      { label: t('rostov_na_donu'), value: 'rostov_na_donu' },
+      { label: t('krasnodar'), value: 'krasnodar' },
+      { label: t('omsk'), value: 'omsk' },
+      { label: t('voronezh'), value: 'voronezh' },
+      { label: t('perm'), value: 'perm' },
+      { label: t('volgograd'), value: 'volgograd' },
     ],
     [t]
   )

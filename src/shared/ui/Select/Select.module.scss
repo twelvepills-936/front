@@ -49,8 +49,20 @@
 .max_content_wrapper {
   .select {
     // background-color: red;
-    max-width: 145px;
-    width: 100%;
+    width: max-content;
+    max-width: none;
     direction: ltr;
   }
+}
+
+.hidden_measure {
+  position: absolute;
+  visibility: hidden;
+  height: auto;
+  width: auto;
+  white-space: nowrap;
+  font-size: 16px;
+  font-family: 'TT Norms Pro';
+  font-weight: 200;
+  pointer-events: none;
 }

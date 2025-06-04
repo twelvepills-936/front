@@ -60,19 +60,23 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
     platform,
   } = props
 
+  const optionsInterest = useOptionsInterest()
+
+  const optionsLocation = useOptionsLocation()
+
+  console.log(location)
+
   const [selectedType, setSelectedType] = useState<string>(type)
-  const [selectedLocation, setSelectedLocation] = useState<string>(location)
-  const [selectedInterest, setSelectedInterest] = useState<string>(
-    interests[0] || ''
+  const [selectedLocation, setSelectedLocation] = useState(() =>
+    optionsLocation.find((option) => option.value === location)
+  )
+  const [selectedInterest, setSelectedInterest] = useState(() =>
+    optionsInterest.find((option) => option.value === interests[0])
   )
 
   const { t } = useTranslation([HOME_NAMESPACE])
 
   const [openSortType, setOpenSortType] = useState<string | null>(null)
-
-  const optionsInterest = useOptionsInterest()
-
-  const optionsLocation = useOptionsLocation()
 
   const handleToggle = (sortType: string) => {
     setOpenSortType(openSortType === sortType ? null : sortType)
@@ -81,8 +85,9 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
   const isFormChanged = useMemo(() => {
     switch (true) {
       case selectedType !== type:
-      case selectedLocation !== location:
-      case JSON.stringify([selectedInterest]) !== JSON.stringify(interests):
+      case selectedLocation?.value !== location:
+      case JSON.stringify([selectedInterest?.value]) !==
+        JSON.stringify(interests):
         return true
     }
   }, [
@@ -95,14 +100,17 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
   ])
 
   const handleUpdateClick = () => {
-    if (!isFormChanged) {
+    if (!isFormChanged || !selectedLocation || !selectedInterest) {
+      console.log('isFormChanged', isFormChanged)
+      console.log('selectedLocation', selectedLocation)
+      console.log('selectedInterest', selectedInterest)
       return
     }
 
     onUpdate({
       type: selectedType,
-      location: selectedLocation,
-      interests: [selectedInterest],
+      location: selectedLocation.value,
+      interests: [selectedInterest.value],
       _id,
     })
   }
@@ -138,11 +146,13 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
           <p>{t('theme', { ns: HOME_NAMESPACE })}</p>
           <SortType
             activeOption={
-              selectedInterest || t('theme', { ns: HOME_NAMESPACE })
+              selectedInterest?.label || t('theme', { ns: HOME_NAMESPACE })
             }
             isOpen={openSortType === 'theme'}
             onChange={(value) => {
-              setSelectedInterest(value)
+              setSelectedInterest(
+                optionsInterest.find((option) => option.value === value)
+              )
               setOpenSortType(null)
             }}
             onToggle={() => handleToggle('theme')}
@@ -153,11 +163,13 @@ export const ChannelBlock: FC<ChannelBlockProps> = (props) => {
           <p>{t('location', { ns: HOME_NAMESPACE })}</p>
           <SortType
             activeOption={
-              selectedLocation || t('location', { ns: HOME_NAMESPACE })
+              selectedLocation?.label || t('location', { ns: HOME_NAMESPACE })
             }
             isOpen={openSortType === 'location'}
             onChange={(value) => {
-              setSelectedLocation(value)
+              setSelectedLocation(
+                optionsLocation.find((option) => option.value === value)
+              )
               setOpenSortType(null)
             }}
             onToggle={() => handleToggle('location')}

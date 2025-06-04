@@ -1,7 +1,5 @@
 export interface IRule {
   text: string
-  required: boolean
-  completed: boolean
 }
 
 export interface IProject {
@@ -20,6 +18,7 @@ export interface IProject {
   proposals: IProposal[]
   createdAt: Date
   updatedAt: Date
+  promoted: boolean
 }
 
 export interface IProposal {

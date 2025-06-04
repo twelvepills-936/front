@@ -11,7 +11,7 @@ import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvid
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { deleteChannel, updateChannel } from '@/shared/api'
 import { UpdateChannelParams } from '@/shared/api/types'
-import animationData from '@/shared/assets/images/lottie/walletLottie.json'
+import ChannelsLottieAnimation from '@/shared/assets/images/lottie/channelsLottie.json'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useSettingsButton } from '@/shared/hooks/useSettingsButton'
 import BackButton from '@/shared/ui/BackButton/BackButton'
@@ -88,7 +88,7 @@ export const Profile = () => {
 
       <div className={s.header_wrapper}>
         <Lottie
-          animationData={animationData}
+          animationData={ChannelsLottieAnimation}
           autoplay={true}
           loop={true}
           style={{ width: 80, height: 80 }}
