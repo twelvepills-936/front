@@ -43,7 +43,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
     mutationKey: ['addChannel'],
     mutationFn: createChannel,
     onSuccess: () => {
-      alert('Your channel successfully added !')
+      alert(t('channelSuccessfullyAdded', { ns: HOME_NAMESPACE }))
 
       onAdd()
 
@@ -87,22 +87,26 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
     >
       <div className={s.wrapper}>
         <div className={s.content}>
-          <p className={s.title}>About</p>
+          <p className={s.title}>{t('about', { ns: HOME_NAMESPACE })}</p>
         </div>
         <div className={s.types}>
           <div className={s.card}>
             <div className={s.type_item}>
-              <span className={s.title_item}>Channel</span>
+              <span className={s.title_item}>
+                {t('channelSingle', { ns: HOME_NAMESPACE })}
+              </span>
               <input
                 className={s.form_input}
                 onChange={(evt) => setChannelName(evt.target.value)}
-                placeholder="Name"
+                placeholder={t('name', { ns: HOME_NAMESPACE })}
                 value={channelName}
               />
             </div>
             <div className={s.line} />
             <div className={s.type_item}>
-              <span className={s.title_item}>Platform</span>
+              <span className={s.title_item}>
+                {t('platform', { ns: HOME_NAMESPACE })}
+              </span>
               <Select
                 onChange={(value) => setPlatformType(value)}
                 options={platformOptions}
@@ -112,7 +116,9 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
             </div>
             <div className={s.line} />
             <div className={s.type_item}>
-              <span className={s.title_item}>Link</span>
+              <span className={s.title_item}>
+                {t('link', { ns: HOME_NAMESPACE })}
+              </span>
               <input
                 className={s.form_input}
                 onChange={(evt) => setLinkValue(evt.target.value)}
@@ -122,11 +128,13 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
             </div>
           </div>
         </div>
-        <p className={s.sub_title}>Settings</p>
+        <p className={s.sub_title}>{t('settings', { ns: HOME_NAMESPACE })}</p>
         <div className={s.types}>
           <div className={s.card}>
             <div className={s.type_item}>
-              <span className={s.title_item}>Theme</span>
+              <span className={s.title_item}>
+                {t('theme', { ns: HOME_NAMESPACE })}
+              </span>
               <Select
                 onChange={(value) => setTheme(value)}
                 options={optionsInterest}
@@ -136,7 +144,9 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
             </div>
             <div className={s.line} />
             <div className={s.type_item}>
-              <span className={s.title_item}>Location</span>
+              <span className={s.title_item}>
+                {t('location', { ns: HOME_NAMESPACE })}
+              </span>
               <Select
                 onChange={(value) => setLocation(value)}
                 options={optionsLocation}
@@ -147,7 +157,9 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
           </div>
         </div>
         <Button className={s.add_btn} onClick={addChannelClick}>
-          {isChannelAdding ? 'Loading...' : 'Add channel'}
+          {isChannelAdding
+            ? t('loading', { ns: HOME_NAMESPACE })
+            : t('addChannel', { ns: HOME_NAMESPACE })}
         </Button>
         <div
           className={s.close_btn}

@@ -88,14 +88,8 @@ export interface IUser {
   telegramInitData: string
   username: string
   referrals: IReferral[]
-  proposals: IProposal[]
   createdAt: string
   verified: boolean
-  proposaledProjects?: {
-    approved: ProposaledUserProject[]
-    rejected: ProposaledUserProject[]
-    waiting_approval: ProposaledUserProject[]
-  }
   saved_projects: IProject[]
   __v: number
 }
@@ -142,4 +136,31 @@ export type UpdateChannelParams = Pick<
 export type UpdateProposalAttachmentsParams = {
   text: string
   files: File[]
+}
+
+export type ProposalRes = {
+  status: {
+    value:
+      | 'waiting_approval'
+      | 'waiting_channel_approval'
+      | 'waiting_attachments_approval'
+      | 'approved'
+      | 'rejected'
+      | 'channel_approved'
+      | 'channel_rejected'
+  }
+  attachments: {
+    text?: string
+    files: string[]
+  }
+  _id: string
+  channelId: string
+  initiatorId: string
+  projectId: {
+    _id: string
+    title: string
+    image: string
+  }
+  submitAt: string
+  __v: 0
 }

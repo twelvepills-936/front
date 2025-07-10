@@ -2,7 +2,6 @@ import { FC, useCallback } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
-import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { publishProposal } from '@/shared/api'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useClipboard } from '@/shared/hooks/useClipboard'
@@ -16,21 +15,21 @@ interface Step3Props {
   proposalId: string
   erid?: string
   deadline?: Date
+  onPublish: () => void
 }
 
 export const Step3: FC<Step3Props> = (props) => {
-  const { proposalId, erid, deadline } = props
+  const { proposalId, erid, deadline, onPublish } = props
 
   const { t } = useTranslation(HOME_NAMESPACE)
 
   const clipboard = useClipboard()
-  const { refetchUserInfo } = useUserContext()
 
   const { mutate: publish, isPending: isPublishing } = useMutation({
     mutationKey: ['publishProposal'],
     mutationFn: () => publishProposal(proposalId),
     onSuccess: () => {
-      refetchUserInfo()
+      onPublish()
     },
   })
 

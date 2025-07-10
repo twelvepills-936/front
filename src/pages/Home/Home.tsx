@@ -4,7 +4,7 @@ import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { getProjects } from '@/shared/api'
+import { getProjects, getSubmittedProposals } from '@/shared/api'
 import TestIcon from '@/shared/assets/images/test-project-icon.webp'
 import { AppRoutes } from '@/shared/constants/routes'
 import { useSettingsButton } from '@/shared/hooks/useSettingsButton'
@@ -60,6 +60,18 @@ export const Home: FC = () => {
         sortBy: sortParams ? sortParams[0] : undefined,
         sortOrder: sortParams ? sortParams[1] : undefined,
       })
+    },
+  })
+
+  const { data: submittedProposals } = useQuery({
+    queryKey: ['submittedProposals'],
+    queryFn: getSubmittedProposals,
+    select: (data) => {
+      return {
+        waiting: data.filter((item) => item.status.value.includes('waiting')),
+        approved: data.filter((item) => item.status.value.includes('approved')),
+        rejected: data.filter((item) => item.status.value.includes('rejected')),
+      }
     },
   })
 
@@ -290,53 +302,51 @@ export const Home: FC = () => {
         <div className={s.submitted}>
           <div>
             <p className={s.submitted_header}>WAITING</p>
-            {userInfo?.proposaledProjects?.waiting_approval.map(
-              ({ _id, title }) => (
-                <div
-                  key={_id}
-                  className={s.submitted_wrapper}
-                  onClick={() =>
-                    navigate(AppRoutes.Project.replace(':id', _id))
-                  }
-                >
-                  <img alt="icon" height={48} src={TestIcon} />
-                  <p>{title}</p>
-                </div>
-              )
-            )}
-            {!userInfo?.proposaledProjects?.waiting_approval.length && (
+            {submittedProposals?.waiting.map(({ _id, projectId }) => (
+              <div
+                key={_id}
+                className={s.submitted_wrapper}
+                onClick={() =>
+                  navigate(AppRoutes.Project.replace(':id', projectId._id))
+                }
+              >
+                <img alt="icon" height={48} src={TestIcon} />
+                <p>{projectId.title}</p>
+              </div>
+            ))}
+            {!submittedProposals?.waiting.length && (
               <div className={s.submitted_form}></div>
             )}
           </div>
           <div>
             <p className={s.submitted_header}>APPROVED</p>
-            {userInfo?.proposaledProjects?.approved.map(({ _id, title }) => (
+            {submittedProposals?.approved.map(({ _id, projectId }) => (
               <div
                 key={_id}
                 className={s.submitted_wrapper}
                 onClick={() => navigate(AppRoutes.Project.replace(':id', _id))}
               >
                 <img alt="icon" height={48} src={TestIcon} />
-                <p>{title}</p>
+                <p>{projectId.title}</p>
               </div>
             ))}
-            {!userInfo?.proposaledProjects?.approved.length && (
+            {!submittedProposals?.approved.length && (
               <div className={s.submitted_form}></div>
             )}
           </div>
           <div>
             <p className={s.submitted_header}>DECLINED</p>
-            {userInfo?.proposaledProjects?.rejected.map(({ _id, title }) => (
+            {submittedProposals?.rejected.map(({ _id, projectId }) => (
               <div
                 key={_id}
                 className={s.submitted_wrapper}
                 onClick={() => navigate(AppRoutes.Project.replace(':id', _id))}
               >
                 <img alt="icon" height={48} src={TestIcon} />
-                <p>{title}</p>
+                <p>{projectId.title}</p>
               </div>
             ))}
-            {!userInfo?.proposaledProjects?.rejected.length && (
+            {!submittedProposals?.rejected.length && (
               <div className={s.submitted_form}></div>
             )}
           </div>

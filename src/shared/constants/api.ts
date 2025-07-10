@@ -10,4 +10,7 @@ export enum ApiRoutes {
   ProposalCancelStep = '/proposals/:id/cancel-step',
   SaveProject = '/projects/:id/save',
   UnSaveProject = '/projects/:id/unsave',
+  SubmittedProposals = '/proposals/submitted',
+  ProposalByProjectId = '/proposals/project/:id',
+  UpdateProposalChannel = '/proposals/:id/channel',
 }

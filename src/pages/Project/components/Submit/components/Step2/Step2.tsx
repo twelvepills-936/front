@@ -1,9 +1,7 @@
 import { ChangeEvent, FC, useCallback, useRef, useState } from 'react'
-// import { readTextFromClipboard } from '@telegram-apps/sdk-react'
 import { useMutation } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
-import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { updateProposalAttachments } from '@/shared/api'
 import { UpdateProposalAttachmentsParams } from '@/shared/api/types'
 import CrossIcon from '@/shared/assets/icons/cross.svg'
@@ -14,10 +12,11 @@ import s from './Step2.module.scss'
 interface Step2Props {
   proposalId: string
   deadline?: Date
+  onUpdateAttachments: () => void
 }
 
 export const Step2: FC<Step2Props> = (props) => {
-  const { proposalId, deadline } = props
+  const { proposalId, deadline, onUpdateAttachments } = props
 
   const { t } = useTranslation(HOME_NAMESPACE)
 
@@ -26,15 +25,13 @@ export const Step2: FC<Step2Props> = (props) => {
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const { refetchUserInfo } = useUserContext()
-
   const { mutate: updateAttachments, isPending: isUpdatingAttachments } =
     useMutation({
       mutationKey: ['updateProposalAttachments'],
       mutationFn: (attachments: UpdateProposalAttachmentsParams) =>
         updateProposalAttachments(proposalId, attachments),
       onSuccess: () => {
-        refetchUserInfo()
+        onUpdateAttachments()
       },
     })
 

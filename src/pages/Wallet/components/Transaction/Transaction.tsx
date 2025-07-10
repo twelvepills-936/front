@@ -1,17 +1,17 @@
 import { FC } from 'react'
 import classNames from 'classnames'
 import dayjs from 'dayjs'
-// import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { ITransaction } from '@/shared/api/types'
-// import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import InfoIcon from '@/shared/assets/icons/info.svg'
+import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { capitalize } from '@/shared/utils/capitalize'
 import s from './Transaction.module.scss'
 
 export const Transaction: FC<ITransaction> = (props) => {
   const { type, status, date, amount, description } = props
 
-  // const { t } = useTranslation([HOME_NAMESPACE])
+  const { t } = useTranslation([HOME_NAMESPACE])
 
   return (
     <div className={s.transaction_item}>
@@ -36,7 +36,10 @@ export const Transaction: FC<ITransaction> = (props) => {
         })}
       >
         <p className={s.transaction_item_status_money}>{amount} ₽</p>
-        <p className={s.transaction_item_status_info}>{capitalize(status)}</p>
+        <p className={s.transaction_item_status_info}>
+          {t(`wallet.transactionStatus.${status}`, { ns: HOME_NAMESPACE }) ||
+            capitalize(status)}
+        </p>
       </div>
     </div>
   )

@@ -1,7 +1,9 @@
 import { FC, useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
+import { getProposalByProjectId } from '@/shared/api'
 import { IChannel } from '@/shared/api/types'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import {
@@ -58,17 +60,11 @@ export const Submit: FC<SubmitProps> = (props) => {
 
   const translatedSteps = useTranslatedSteps()
 
-  const currentProposal = useMemo(() => {
-    if (!userInfo) {
-      return null
-    }
-
-    const proposalByProjectId = userInfo?.proposals.find(
-      (proposal) => proposal.projectId === projectId
-    )
-
-    return proposalByProjectId
-  }, [projectId, userInfo])
+  const { data: currentProposal, refetch: refetchProposal } = useQuery({
+    queryKey: ['proposal', projectId],
+    queryFn: () => getProposalByProjectId(projectId),
+    enabled: !!projectId,
+  })
 
   const [step, setStep] = useState(1)
 
@@ -88,7 +84,10 @@ export const Submit: FC<SubmitProps> = (props) => {
       return (
         <Step1
           channels={userInfo?.channels || []}
+          isTryedAgain={isTryedAgain}
           onChannelSelect={setSelectedChannel}
+          onCreate={refetchProposal}
+          proposalId={currentProposal?._id}
           selectedChannel={selectedChannel}
         />
       )
@@ -124,6 +123,7 @@ export const Submit: FC<SubmitProps> = (props) => {
         return (
           <Step2
             deadline={currentProposal?.deadline}
+            onUpdateAttachments={refetchProposal}
             proposalId={currentProposal?._id}
           />
         )
@@ -133,6 +133,7 @@ export const Submit: FC<SubmitProps> = (props) => {
             deadline={currentProposal?.deadline}
             erid={currentProposal?.erid}
             onPreviousStep={handlePreviousStep}
+            onPublish={refetchProposal}
             projectReward={projectReward}
             proposalId={currentProposal?._id}
             status={currentProposal?.status.value}
@@ -143,7 +144,10 @@ export const Submit: FC<SubmitProps> = (props) => {
         return (
           <Step1
             channels={userInfo?.channels || []}
+            isTryedAgain={isTryedAgain}
             onChannelSelect={setSelectedChannel}
+            onCreate={refetchProposal}
+            proposalId={currentProposal?._id}
             selectedChannel={selectedChannel}
           />
         )
@@ -153,6 +157,7 @@ export const Submit: FC<SubmitProps> = (props) => {
     currentStep,
     isTryedAgain,
     projectReward,
+    refetchProposal,
     selectedChannel,
     userInfo?.channels,
   ])

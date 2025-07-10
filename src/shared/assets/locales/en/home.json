@@ -42,7 +42,6 @@
     "byRegistrationDate": "By registration date",
     "byRewardAmount": "By reward amount"
   },
-  "wallet": "My wallet",
   "receive_rewards": "Receive your rewards on RUB TON address",
   "connect_wallet": "Connect wallet",
   "to_receive_rewards": "To receive FaceBase rewards",
@@ -120,7 +119,24 @@
   "profile": {
     "channels": "Channels",
     "channelsDescription": "Add channels to complete advertising tasks",
-    "myChannels": "My Channels"
+    "myChannels": "My Channels",
+    "noChannelsMessage": "No channels, add your first channel to start earning"
+  },
+  "wallet": {
+    "myWallet": "My wallet",
+    "noTransactionsMessage": "No transactions yet, complete tasks to start earning",
+    "balance": "Balance",
+    "totalEarned": "Total earned",
+    "readyToWithdraw": "Ready to withdraw",
+    "withdrawMessageLine1": "Withdrawal of rewards is carried out",
+    "withdrawMessageLine2": "through support @facebasesupport",
+    "withdrawalSuccessMessage": "Your withdrawal request has been successfully accepted. The average time to receive funds is from 1 to 24 hours.",
+    "transactionStatus": {
+      "approved": "Approved",
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "pending": "Pending"
+    }
   },
   "referral": {
     "sort": {
@@ -199,5 +215,13 @@
   "sort_by_alphabet": "Sort alphabetically",
   "sort_by_reward_asc": "Sort by reward (ascending)",
   "sort_by_reward_desc": "Sort by reward (descending)",
-  "sort_by_rating": "Sort by rating"
+  "sort_by_rating": "Sort by rating",
+  "successCopy": "Link copied successfully",
+  "referralLink": "Join FaceBase and earn with us!",
+  "channelSuccessfullyAdded": "Your channel successfully added!",
+  "loading": "Loading...",
+  "about": "About",
+  "channelSingle": "Channel",
+  "name": "Name",
+  "link": "Link"
 }

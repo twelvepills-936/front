@@ -82,7 +82,6 @@
   "sort_by_reward_asc": "Сортировка по награде (возрастание)",
   "sort_by_reward_desc": "Сортировка по награде (убывание)",
   "sort_by_rating": "Сортировка по рейтингу",
-  "wallet": "Мой кошелек",
   "receive_rewards": "Получите свои награды на адрес RUB TON",
   "connect_wallet": "Подключить кошелек",
   "to_receive_rewards": "Чтобы получить награды FaceBase",
@@ -157,7 +156,24 @@
   "profile": {
     "channels": "Каналы",
     "channelsDescription": "Добавляйте каналы для выполнения рекламных заданий",
-    "myChannels": "Мои каналы"
+    "myChannels": "Мои каналы",
+    "noChannelsMessage": "Нет каналов, добавьте свой первый канал, чтобы начать зарабатывать"
+  },
+  "wallet": {
+    "myWallet": "Мой кошелек",
+    "noTransactionsMessage": "Пока нет транзакций, выполните задания, чтобы начать зарабатывать",
+    "balance": "Баланс",
+    "totalEarned": "Всего заработано",
+    "readyToWithdraw": "Готово к выводу",
+    "withdrawMessageLine1": "Вывод вознаграждений осуществляется",
+    "withdrawMessageLine2": "через поддержку @facebasesupport",
+    "withdrawalSuccessMessage": "Ваш запрос на вывод средств был успешно принят. Среднее время получения средств составляет от 1 до 24 часов.",
+    "transactionStatus": {
+      "approved": "Одобрено",
+      "completed": "Завершено",
+      "rejected": "Отклонено",
+      "pending": "Ожидает"
+    }
   },
   "referral": {
     "sort": {
@@ -194,5 +210,13 @@
     "copy": "Скопировать",
     "notify": "Уведомить о публикации",
     "deadline": "Выполни текущий этап задания до"
-  }
+  },
+  "successCopy": "Ссылка успешно скопирована",
+  "referralLink": "Присоеденяйся к FaceBase и зарабатывай с нами!",
+  "channelSuccessfullyAdded": "Ваш канал успешно добавлен!",
+  "loading": "Загрузка...",
+  "about": "О канале",
+  "channelSingle": "Канал",
+  "name": "Название",
+  "link": "Ссылка"
 }

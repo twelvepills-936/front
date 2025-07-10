@@ -8,7 +8,7 @@ import {
 } from '@/features/Modals/ConnectModal/AddChannelModal'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { createProposal } from '@/shared/api'
+import { createProposal, updateProposalChannel } from '@/shared/api'
 import { IChannel } from '@/shared/api/types'
 import TestAvatar from '@/shared/assets/images/test-avatar.png'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
@@ -20,16 +20,26 @@ interface Step1Props {
   channels: IChannel[]
   selectedChannel: IChannel | null
   onChannelSelect: (channel: IChannel) => void
+  onCreate: () => void
+  isTryedAgain: boolean
+  proposalId?: string
 }
 
 export const Step1: FC<Step1Props> = (props) => {
-  const { channels, selectedChannel, onChannelSelect } = props
+  const {
+    channels,
+    selectedChannel,
+    onChannelSelect,
+    onCreate,
+    isTryedAgain,
+    proposalId,
+  } = props
 
   const { t } = useTranslation(HOME_NAMESPACE)
 
   const { id: projectId } = useParams()
 
-  const { refetchUserInfo, user } = useUserContext()
+  const { user } = useUserContext()
 
   const { openModal } = useModalQueue()
 
@@ -38,9 +48,20 @@ export const Step1: FC<Step1Props> = (props) => {
       mutationKey: ['createProposal'],
       mutationFn: createProposal,
       onSuccess: () => {
-        refetchUserInfo()
+        onCreate()
       },
     })
+
+  const {
+    mutate: updateProposalChannelMutate,
+    isPending: isUpdatingProposalChannel,
+  } = useMutation({
+    mutationKey: ['updateProposalChannel'],
+    mutationFn: updateProposalChannel,
+    onSuccess: () => {
+      onCreate()
+    },
+  })
 
   const handleCreateNewChannel = () => {
     openModal(ADD_CHANNEL_MODAL)
@@ -51,12 +72,29 @@ export const Step1: FC<Step1Props> = (props) => {
       return
     }
 
+    if (proposalId && isTryedAgain) {
+      updateProposalChannelMutate({
+        id: proposalId,
+        channelId: selectedChannel._id,
+      })
+
+      return
+    }
+
     createProposalMutate({
       projectId,
       channelId: selectedChannel._id,
       initiatorId: user?._id,
     })
-  }, [createProposalMutate, projectId, selectedChannel, user])
+  }, [
+    createProposalMutate,
+    isTryedAgain,
+    projectId,
+    proposalId,
+    selectedChannel,
+    updateProposalChannelMutate,
+    user,
+  ])
 
   return (
     <div className={s.step_content}>
@@ -84,14 +122,14 @@ export const Step1: FC<Step1Props> = (props) => {
         <div className={s.btn_block}>
           <Button
             className={s.send_btn}
-            isLoading={isCreatingProposal}
+            isLoading={isCreatingProposal || isUpdatingProposalChannel}
             onClick={handleCreateProposal}
           >
             {t('select_channel_button', { ns: HOME_NAMESPACE })}
           </Button>
         </div>
       )}
-      <AddChannelModal onAdd={refetchUserInfo} />
+      <AddChannelModal onAdd={onCreate} />
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { FC, useMemo } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { Markdown } from '@/features/Markdown/Markdown'
@@ -17,6 +18,7 @@ import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Container } from '@/shared/ui/Container/Container'
+import { Loader } from '@/shared/ui/Loader/Loader'
 import { NotVerifiedBlock } from '@/shared/ui/NotVerifiedBlock/NotVerifiedBlock'
 import s from './Project.module.scss'
 import Done from '../../shared/assets/icons/checkmark.svg'
@@ -34,8 +36,12 @@ export const Project: FC = () => {
 
   const { user, refetchUserInfo } = useUserContext()
 
-  const { data: projectData, isSuccess: isProjectDataLoaded } = useQuery({
-    queryKey: ['project'],
+  const {
+    data: projectData,
+    isLoading: isProjectDataLoading,
+    isSuccess: isProjectDataLoaded,
+  } = useQuery({
+    queryKey: ['project', id],
     queryFn: () => getProject(id!),
     enabled: !!id,
   })
@@ -104,6 +110,18 @@ export const Project: FC = () => {
     <div
       className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
     >
+      <AnimatePresence>
+        {isProjectDataLoading && (
+          <motion.div
+            animate={{ opacity: 1 }}
+            className={s.loader_wrapper}
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+          >
+            <Loader />
+          </motion.div>
+        )}
+      </AnimatePresence>
       <BackButton />
       {isProjectDataLoaded && (
         <div className={s.bg}>

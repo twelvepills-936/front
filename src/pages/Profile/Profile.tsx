@@ -11,6 +11,7 @@ import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvid
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { deleteChannel, updateChannel } from '@/shared/api'
 import { UpdateChannelParams } from '@/shared/api/types'
+import FaceBasePlaceholder from '@/shared/assets/icons/facebase_placeholder.svg'
 import ChannelsLottieAnimation from '@/shared/assets/images/lottie/channelsLottie.json'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useSettingsButton } from '@/shared/hooks/useSettingsButton'
@@ -107,19 +108,30 @@ export const Profile = () => {
         </Button>
       </div>
 
-      <div className={s.title} style={{ fontSize: '24px' }}>
-        {t('profile.myChannels', { ns: HOME_NAMESPACE })}
-      </div>
-      <div className={s.channel_wrapper}>
-        {userInfo?.channels.map((channel) => (
-          <ChannelBlock
-            onDelete={() => handleDeleteChannelClick(channel._id)}
-            onUpdate={handleUpdateChanneClick}
-            {...channel}
-            key={channel._id}
-          />
-        ))}
-      </div>
+      {userInfo && userInfo.channels.length > 0 ? (
+        <>
+          <div className={s.title} style={{ fontSize: '24px' }}>
+            {t('profile.myChannels', { ns: HOME_NAMESPACE })}
+          </div>
+          <div className={s.channel_wrapper}>
+            {userInfo?.channels.map((channel) => (
+              <ChannelBlock
+                onDelete={() => handleDeleteChannelClick(channel._id)}
+                onUpdate={handleUpdateChanneClick}
+                {...channel}
+                key={channel._id}
+              />
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className={s.empty_channels}>
+          <FaceBasePlaceholder />
+          <p className={s.empty_channels_description}>
+            {t('profile.noChannelsMessage', { ns: HOME_NAMESPACE })}
+          </p>
+        </div>
+      )}
 
       <AddChannelModal onAdd={refetchUserInfo} />
     </div>

@@ -30,7 +30,7 @@
   }
   &_info {
     font-size: 28px;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 34px;
     font-family: 'TT Norms Pro';
   }
@@ -160,4 +160,18 @@
   text-align: center;
   color: $HINT_COLOR;
   margin: 16px 0 40px;
+}
+
+.empty_transactions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.empty_transactions_description {
+  text-align: center;
+  max-width: 200px;
 }

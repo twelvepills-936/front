@@ -77,7 +77,10 @@ export const ProjectCard: FC<IProject> = (props) => {
   }
 
   const handleCopyReferralLinkClick = () => {
-    const referralLink = 'referralLink'
+    const decodedShareCode = btoa(`projectId|${_id}`)
+
+    const referralLink =
+      import.meta.env.VITE_TG_APP_LINK + `?startapp=${decodedShareCode}`
 
     const isMobile =
       launchParams?.platform === 'ios' || launchParams?.platform === 'android'
@@ -85,7 +88,7 @@ export const ProjectCard: FC<IProject> = (props) => {
     if (isMobile && navigator?.share) {
       navigator.share({
         title: 'FaceBase Referral!',
-        text: t('referralLink', { ns: referralLink }),
+        text: t('referralLink'),
         url: referralLink,
       })
 
@@ -94,8 +97,8 @@ export const ProjectCard: FC<IProject> = (props) => {
 
     copyToClipboard(referralLink, () =>
       popup.open({
-        title: 'Referral link copied!',
-        message: t('successCopy', { ns: referralLink }),
+        title: 'Success!',
+        message: t('successCopy'),
       })
     )
   }

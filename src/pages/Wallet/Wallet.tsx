@@ -11,6 +11,7 @@ import {
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { createWithdrawal } from '@/shared/api'
+import FaceBasePlaceholder from '@/shared/assets/icons/facebase_placeholder.svg'
 import animationData from '@/shared/assets/images/lottie/walletLottie.json'
 import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import BackButton from '@/shared/ui/BackButton/BackButton'
@@ -54,9 +55,7 @@ export const Wallet = () => {
     mutationKey: ['createWithdrawal'],
     mutationFn: createWithdrawal,
     onSuccess: () => {
-      alert(
-        'Your withdrawal request has been successfully accepted. the average time to receive funds is from 1 to 24 hours.'
-      )
+      alert(t('wallet.withdrawalSuccessMessage', { ns: HOME_NAMESPACE }))
       refetchWalletInfo()
       closeModal(WITHDRAW_MODAL)
     },
@@ -118,22 +117,30 @@ export const Wallet = () => {
           loop={true}
           style={{ width: 80, height: 80 }}
         />
-        <p className={s.header_info}>{t('wallet', { ns: HOME_NAMESPACE })}</p>
-        <span>{t('receive_rewards', { ns: HOME_NAMESPACE })}</span>
+        <p className={s.header_info}>
+          {t('wallet.myWallet', { ns: HOME_NAMESPACE })}
+        </p>
+        {/* <span>{t('receive_rewards', { ns: HOME_NAMESPACE })}</span> */}
       </div>
       <div className={s.connect_wrapper}>
         <div className={s.balance_info} style={{ marginBottom: '6px' }}>
           <p className={s.balance_count}> {wallet?.balance.toFixed(2)} ₽</p>
-          <p className={s.balance_description}>Balance</p>
+          <p className={s.balance_description}>
+            {t('wallet.balance', { ns: HOME_NAMESPACE })}
+          </p>
         </div>
         <div className={s.balance}>
           <div className={s.balance_info}>
             <p className={s.balance_count}> {wallet?.total_earned} ₽</p>
-            <p className={s.balance_description}>Total earned</p>
+            <p className={s.balance_description}>
+              {t('wallet.totalEarned', { ns: HOME_NAMESPACE })}
+            </p>
           </div>
           <div className={s.balance_info}>
             <p className={s.balance_count}>{wallet?.balance_available} ₽</p>
-            <p className={s.balance_description}>Ready to withdraw</p>
+            <p className={s.balance_description}>
+              {t('wallet.readyToWithdraw', { ns: HOME_NAMESPACE })}
+            </p>
           </div>
         </div>
 
@@ -216,22 +223,34 @@ export const Wallet = () => {
           {t('withdraw', { ns: HOME_NAMESPACE })}
         </Button>
         <p className={s.withdraw_message}>
-          Вывод вознаграждений осуществляется
-          <br /> через поддержку @facebasesupport
+          {t('wallet.withdrawMessageLine1', { ns: HOME_NAMESPACE })}
+          <br />
+          {t('wallet.withdrawMessageLine2', { ns: HOME_NAMESPACE })}
         </p>
       </div>
-      <div className={s.transaction}>
-        <p className={s.transaction_title}>
-          {t('transaction', { ns: HOME_NAMESPACE })}{' '}
-        </p>
-        <div className={s.transaction_items}>
-          {wallet?.transactions
-            .map((transaction) => (
-              <Transaction key={transaction._id} {...transaction} />
-            ))
-            .reverse()}
+
+      {wallet?.transactions && wallet.transactions.length > 0 ? (
+        <div className={s.transaction}>
+          <p className={s.transaction_title}>
+            {t('transaction', { ns: HOME_NAMESPACE })}{' '}
+          </p>
+          <div className={s.transaction_items}>
+            {wallet.transactions
+              .map((transaction) => (
+                <Transaction key={transaction._id} {...transaction} />
+              ))
+              .reverse()}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className={s.empty_transactions}>
+          <FaceBasePlaceholder />
+          <p className={s.empty_transactions_description}>
+            {t('wallet.noTransactionsMessage', { ns: HOME_NAMESPACE })}
+          </p>
+        </div>
+      )}
+
       <WithdrawModal
         amount={wallet?.balance_available || 0}
         details={

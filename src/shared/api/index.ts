@@ -7,6 +7,7 @@ import {
   IProposal,
   UpdateChannelParams,
   UpdateProposalAttachmentsParams,
+  ProposalRes,
 } from './types'
 import { ApiRoutes } from '../constants/api'
 
@@ -146,6 +147,36 @@ export const saveProject = async (projectId: string) => {
 export const unSaveProject = async (projectId: string) => {
   const { data } = await $api.post(
     ApiRoutes.UnSaveProject.replace(':id', projectId)
+  )
+
+  return data
+}
+
+export const getSubmittedProposals = async () => {
+  const { data } = await $api.get<ProposalRes[]>(ApiRoutes.SubmittedProposals)
+
+  return data
+}
+
+export const getProposalByProjectId = async (projectId: string) => {
+  const { data } = await $api.get<IProposal>(
+    ApiRoutes.ProposalByProjectId.replace(':id', projectId)
+  )
+
+  return data
+}
+
+export const updateProposalChannel = async (params: {
+  id: string
+  channelId: string
+}) => {
+  const { id, channelId } = params
+
+  const { data } = await $api.put(
+    ApiRoutes.UpdateProposalChannel.replace(':id', id),
+    {
+      channelId,
+    }
   )
 
   return data

@@ -36,7 +36,7 @@ export const UserProvider: FC<PropsWithChildren> = (props) => {
   useQuery({
     queryKey: ['registration'],
     queryFn: checkUserRegistration,
-    // enabled: !localStorage.getItem('isRegistered'),
+    enabled: !localStorage.getItem('isRegistered'),
   })
 
   const { data: userData, refetch: refetchUserInfo } = useQuery({
