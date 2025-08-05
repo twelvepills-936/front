@@ -53,8 +53,8 @@ export const StoriesViewer: FC<StoriesViewerProps> = (props) => {
     >
       <Stories
         defaultInterval={5000}
-        height={'90vh'}
-        isPaused={false}
+        height={viewport.isFullscreen() ? '90vh' : '100vh'}
+        isPaused={true}
         onAllStoriesEnd={onClose}
         preloadCount={2}
         stories={stories}
