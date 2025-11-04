@@ -1,0 +1,14 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-top: 16px;
+  gap: 8px;
+
+  .small_blocks_wrapper {
+    width: calc(50% - 4px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}

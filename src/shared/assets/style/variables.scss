@@ -10,6 +10,7 @@
   --button-text-color: var(--tg-theme-button-text-color);
   --text-green: #34c759;
   --text-red: #ff3b30;
+  --destructive-text-color: var(--tg-theme-destructive-text-color);
 }
 
 $BG_COLOR: var(--bg-color);
@@ -23,3 +24,5 @@ $BUTTON_COLOR: var(--button-color);
 $BUTTON_TEXT_COLOR: var(--button-text-color);
 $TEXT-GREEN: var(--text-green);
 $TEXT-RED: var(--text-red);
+$BG_SECTION_COLOR: var(--bg-section-color);
+$DESTRUCTIVE_TEXT_COLOR: var(--destructive-text-color);

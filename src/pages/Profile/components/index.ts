@@ -1,1 +1,2 @@
-export { ChannelBlock } from './ChannelBlock/ChannelBlock'
+export { SocialItem } from './SocialItem/SocialItem'
+export { RewardsHistory } from './RewardsHistory/RewardsHistory'

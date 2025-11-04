@@ -1,0 +1,32 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+
+  .stats_item {
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-direction: column;
+    padding: 8px;
+    background-color: $BG_COLOR;
+    width: calc(50% - 8px);
+
+    &__value {
+      font-size: 16px;
+      color: $TEXT_COLOR;
+      font-weight: 700;
+    }
+
+    &__label {
+      font-weight: 450;
+      color: $TEXT_COLOR;
+      font-size: 12px;
+    }
+  }
+}

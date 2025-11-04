@@ -7,24 +7,26 @@ import FaceBaseIcon from '@/shared/assets/icons/face-base-icon.svg'
 import NotVerifiedIcon from '@/shared/assets/icons/not-verified.svg'
 import VerifiedIcon from '@/shared/assets/icons/verified.svg'
 import { faceBaseVerificationLink } from '@/shared/constants'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { HOME_NAMESPACE, COMMON_NAMESPACE } from '@/shared/constants/namespaces'
 import { AppRoutes } from '@/shared/constants/routes'
 import s from './ProfileBlock.module.scss'
 
 export const ProfileBlock: FC = () => {
   const navigate = useNavigate()
-  const { t } = useTranslation([HOME_NAMESPACE])
+  const { t } = useTranslation([HOME_NAMESPACE, COMMON_NAMESPACE])
   const { initData } = retrieveLaunchParams()
   const { user: userInfo } = useUserContext()
 
   const handleNotVerifiedClick = () => {
     popup
       .open({
-        title: t('verifyAccount.title', { ns: HOME_NAMESPACE }),
-        message: t('verifyAccount.message', { ns: HOME_NAMESPACE }),
+        title: t('verification.account.title', { ns: COMMON_NAMESPACE }),
+        message: t('verification.account.message', { ns: COMMON_NAMESPACE }),
         buttons: [
           {
-            text: t('verifyAccount.submitButton', { ns: HOME_NAMESPACE }),
+            text: t('verification.account.submitButton', {
+              ns: COMMON_NAMESPACE,
+            }),
             type: 'default',
           },
         ],
@@ -45,7 +47,7 @@ export const ProfileBlock: FC = () => {
         ) : (
           <div
             className={s.default_avatar}
-            onClick={() => navigate(AppRoutes.Profile)}
+            onClick={() => navigate(AppRoutes.Channels)}
           >
             <FaceBaseIcon />
           </div>
@@ -65,7 +67,12 @@ export const ProfileBlock: FC = () => {
               </div>
             )}
           </div>
-          <span className={s.channel_count}>@{userInfo?.username}</span>
+          <span
+            className={s.channels_bage}
+            onClick={() => navigate(AppRoutes.Channels)}
+          >
+            {t('common.channelSingle', { ns: COMMON_NAMESPACE })} ›
+          </span>
         </div>
       </div>
     </div>

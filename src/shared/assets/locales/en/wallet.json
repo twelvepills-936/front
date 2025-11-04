@@ -1,0 +1,36 @@
+{
+  "title": "Wallet",
+  "myWallet": "My wallet",
+  "balance": "Balance",
+  "totalBalance": "Total balance",
+  "totalEarned": "Total earned",
+  "readyToWithdraw": "Ready to withdraw",
+  "withdraw": "Withdraw",
+  "transaction": "Transaction",
+  "transactions": "Transactions",
+  "noTransactionsMessage": "No transactions yet, complete tasks to start earning",
+  "withdrawMessageLine1": "Withdrawal of rewards is carried out",
+  "withdrawMessageLine2": "through support @facebasesupport",
+  "withdrawalSuccessMessage": "Your withdrawal request has been successfully accepted. The average time to receive funds is from 1 to 24 hours.",
+  "transactionStatus": {
+    "approved": "Approved",
+    "completed": "Completed",
+    "rejected": "Rejected",
+    "pending": "Pending"
+  },
+  "tabs": {
+    "cryptoWallet": "Crypto wallet",
+    "bankAccount": "Bank account"
+  },
+  "withdrawModal": {
+    "title": "Receive your rewards",
+    "cryptoSubtitle": "on ₽ TRC-20 address",
+    "receiveButton": "Receive",
+    "bankAccount": {
+      "inn": "INN",
+      "bank": "Bank",
+      "accountNumber": "Account number"
+    }
+  }
+}
+

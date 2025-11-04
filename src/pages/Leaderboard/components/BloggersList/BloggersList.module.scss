@@ -1,0 +1,86 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .title {
+    font-size: 24px;
+    color: $TEXT_COLOR;
+    font-weight: 700;
+  }
+
+  .blogger_list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background-color: $BG_COLOR;
+
+    .divider {
+      width: calc(100% - 66px);
+      height: 1px;
+      background-color: $BG_SECONDARY_COLOR;
+    }
+
+    &__item {
+      width: 100%;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: $BG_COLOR;
+      cursor: pointer;
+
+      .left_side_wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .mock_avatar {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: #e1ff00;
+        }
+
+        .info_wrapper {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+
+          .username_label {
+            font-weight: 700;
+            font-size: 16px;
+            color: $TEXT_COLOR;
+          }
+
+          .place_label {
+            font-weight: 450;
+            font-size: 14px;
+            color: $HINT_COLOR;
+          }
+        }
+      }
+
+      .right_side_wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .xp_label {
+          font-size: 16px;
+          color: $HINT_COLOR;
+          font-weight: 450;
+        }
+
+        svg {
+          path {
+            stroke: $HINT_COLOR;
+          }
+        }
+      }
+    }
+  }
+}

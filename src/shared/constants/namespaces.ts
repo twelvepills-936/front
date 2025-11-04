@@ -1,2 +1,5 @@
 export const HOME_NAMESPACE = 'home'
 export const COMMON_NAMESPACE = 'common'
+export const SETTINGS_NAMESPACE = 'settings'
+export const TASK_NAMESPACE = 'task'
+export const WALLET_NAMESPACE = 'wallet'

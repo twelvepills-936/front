@@ -1,0 +1,13 @@
+{
+  "title": "Settings",
+  "language": "Language",
+  "notifications": "Notifications",
+  "proposals": "New proposals",
+  "approves": "Proposal approves",
+  "privacyPolicy": "Privacy Policy",
+  "promo": {
+    "title": "Task publication",
+    "description": "Fill out the brief to receive a consultation from a project manager",
+    "button": "Submit application"
+  }
+}

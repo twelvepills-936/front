@@ -1,32 +1,32 @@
-import { FC, useMemo } from 'react'
-import classNames from 'classnames'
-import { ITab } from '@/shared/ui/Tab/Tabs'
+import { FC } from 'react'
+import cx from 'classnames'
 import s from './Tabs.module.scss'
-import { Tab } from '../Tab/Tab'
+
+type Tab = {
+  label: string
+  value: string
+}
 
 type TabsProps = {
-  tabsData: ITab[]
-  activeTab: ITab
-  setActiveTab: (tab: ITab) => void
-  className?: string
+  tabs: Tab[]
+  activeTab: Tab
+  onChange: (tab: Tab) => void
 }
 
 export const Tabs: FC<TabsProps> = (props) => {
-  const { tabsData, activeTab, setActiveTab, className } = props
-
-  const isOn = useMemo(() => {
-    return tabsData.findIndex((e) => e.value === activeTab.value) > 0
-  }, [activeTab, tabsData])
+  const { activeTab, tabs, onChange } = props
 
   return (
-    <div className={classNames(s.tabs_wrapper, className)} data-isOn={isOn}>
-      {tabsData.map((item) => (
-        <Tab
-          key={item.value}
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          tabData={item}
-        />
+    <div className={s.wrapper}>
+      {tabs.map((tab) => (
+        <div
+          className={cx(s.tab, {
+            [s.active]: activeTab.value === tab.value,
+          })}
+          onClick={() => onChange(tab)}
+        >
+          {tab.label}
+        </div>
       ))}
     </div>
   )

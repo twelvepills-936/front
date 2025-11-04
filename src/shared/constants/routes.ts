@@ -3,6 +3,10 @@ export const AppRoutes = {
   Referral: '/referral',
   Settings: '/settings',
   Wallet: '/wallet',
-  Profile: '/profile',
-  Project: '/project/:id',
+  Channels: '/channels',
+  Leaderboard: '/leaderboard',
+  Profile: '/profile/:id',
+  UserTasks: '/tasks/user',
+  Campaign: '/campaign/:id',
+  Task: '/task/:id',
 } as const

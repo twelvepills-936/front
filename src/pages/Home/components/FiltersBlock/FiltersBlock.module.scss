@@ -1,0 +1,61 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 29px;
+}
+
+.tabs_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .project_tab {
+    font-family: 'TT Norms Pro';
+    font-size: 28px;
+    font-weight: 600;
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+    flex-wrap: wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+
+    &.active {
+      color: $TEXT_COLOR;
+    }
+
+    &.inactive {
+      color: $HINT_COLOR;
+    }
+  }
+}
+
+.platforms_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .platform_tab {
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: $HINT_COLOR;
+    font-size: 14px;
+    background-color: $BG_COLOR;
+    cursor: pointer;
+
+    &.active {
+      color: $TEXT_COLOR;
+      background-color: $BG_SECTION_COLOR;
+      border: 1px solid $BG_COLOR;
+      cursor: auto;
+    }
+  }
+}

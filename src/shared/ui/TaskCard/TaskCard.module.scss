@@ -1,0 +1,76 @@
+@import '@scss/variables';
+
+.wrapper {
+  width: 100%;
+  border-radius: 8px;
+  background-color: $BG_COLOR;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+
+  .left_side_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .task_image {
+      width: 40px;
+      height: 40px;
+      background-color: $BG_SECONDARY_COLOR;
+      border-radius: 50%;
+    }
+
+    .info_wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .title {
+        font-size: 16px;
+        font-weight: 700;
+        color: $TEXT_COLOR;
+      }
+
+      .platform_label {
+        font-size: 14px;
+        font-weight: 400;
+        color: $HINT_COLOR;
+      }
+    }
+  }
+
+  .right_side_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .rewards_wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .reward_label {
+      font-size: 16px;
+      font-weight: 450;
+      color: $HINT_COLOR;
+      white-space: nowrap;
+    }
+
+    .xp_label {
+      font-size: 14px;
+      font-weight: 450;
+      color: $HINT_COLOR;
+      white-space: nowrap;
+    }
+
+    svg {
+      path {
+        stroke: $HINT_COLOR;
+      }
+    }
+  }
+}

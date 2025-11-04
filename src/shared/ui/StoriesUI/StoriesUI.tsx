@@ -1,10 +1,10 @@
 import { FC } from 'react'
-import { IStories } from '@/shared/models/Stories'
-// import Arrow from '@images/icons/arrow.svg'
 import s from './StoriesUI.module.scss'
+import { UIStoryBlock } from './types'
+// import Arrow from '@images/icons/arrow.svg'
 
 type StoriesProps = {
-  storiesData: IStories
+  storiesData: UIStoryBlock
   onClick?: () => void
 }
 

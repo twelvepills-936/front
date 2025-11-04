@@ -1,3 +1,4 @@
+import cx from 'classnames'
 import { FCWithChildren } from '@/types/app'
 import s from './Button.module.scss'
 
@@ -23,7 +24,9 @@ export const Button: FCWithChildren<ButtonProps> = (props) => {
 
   return (
     <button
-      className={`${s.button} ${className}`}
+      className={cx(s.wrapper, className, {
+        [s.submit]: type === 'submit',
+      })}
       disabled={isDisabled || isLoading}
       form={form}
       onClick={onClick}

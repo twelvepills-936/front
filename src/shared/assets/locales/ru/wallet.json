@@ -1,0 +1,36 @@
+{
+  "title": "Кошелек",
+  "myWallet": "Мой кошелек",
+  "balance": "Баланс",
+  "totalBalance": "Общий баланс",
+  "totalEarned": "Всего заработано",
+  "readyToWithdraw": "Готово к выводу",
+  "withdraw": "Запросить вывод",
+  "transaction": "Транзакция",
+  "transactions": "Транзакции",
+  "noTransactionsMessage": "Пока нет транзакций, выполните задания, чтобы начать зарабатывать",
+  "withdrawMessageLine1": "Вывод вознаграждений осуществляется",
+  "withdrawMessageLine2": "через поддержку @facebasesupport",
+  "withdrawalSuccessMessage": "Ваш запрос на вывод средств был успешно принят. Среднее время получения средств составляет от 1 до 24 часов.",
+  "transactionStatus": {
+    "approved": "Одобрено",
+    "completed": "Завершено",
+    "rejected": "Отклонено",
+    "pending": "Ожидает"
+  },
+  "tabs": {
+    "cryptoWallet": "Криптокошелек",
+    "bankAccount": "Банковский счет"
+  },
+  "withdrawModal": {
+    "title": "Получить вознаграждение",
+    "cryptoSubtitle": "на адрес ₽ TRC-20",
+    "receiveButton": "Получить",
+    "bankAccount": {
+      "inn": "ИНН",
+      "bank": "Банк",
+      "accountNumber": "Номер счета"
+    }
+  }
+}
+

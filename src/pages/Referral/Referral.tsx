@@ -1,4 +1,4 @@
-import { FC, Fragment, useMemo, useState } from 'react'
+import { FC, Fragment } from 'react'
 import {
   initData as initDataSignal,
   openPopup,
@@ -11,13 +11,11 @@ import { useTranslation } from 'react-i18next'
 import { RefModal } from '@/features/Modals/RefModal/RefModal'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import animationData from '@/shared/assets/images/lottie/referralLottie.json'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { HOME_NAMESPACE, COMMON_NAMESPACE } from '@/shared/constants/namespaces'
+import { useBackButton } from '@/shared/hooks/useBackButton'
 import { useClipboard } from '@/shared/hooks/useClipboard'
-import BackButton from '@/shared/ui/BackButton/BackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
-import { Select } from '@/shared/ui/Select/Select'
-import { useSortOptions } from './components/hooks/useSortOptions'
 import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
 
@@ -26,15 +24,12 @@ const referralRulesLink = 'https://www.face-base.ru/refferal-program'
 const BASE_APP_LINK = import.meta.env.VITE_TG_APP_LINK + '?startapp='
 
 export const Referral: FC = () => {
-  const sortOptions = useSortOptions()
-
-  const [currentSortOption, setCurrentSortOption] = useState(sortOptions[0])
-
+  useBackButton()
   const { user } = useUserContext()
 
   const initData = useSignal(initDataSignal.user)
 
-  const { t } = useTranslation([HOME_NAMESPACE])
+  const { t } = useTranslation([HOME_NAMESPACE, COMMON_NAMESPACE])
 
   const { copyToClipboard } = useClipboard()
 
@@ -53,40 +48,10 @@ export const Referral: FC = () => {
     )
   }
 
-  const totalEarnedFromReferrals = useMemo(() => {
-    if (!user) {
-      return null
-    }
-
-    return user.referrals.reduce(
-      (acc, curr) => (acc += curr.referral_stats.earnings),
-      0
-    )
-  }, [user])
-
-  const sortedReferrals = useMemo(() => {
-    if (!user) {
-      return []
-    }
-
-    return user.referrals.sort((a, b) => {
-      if (currentSortOption.value === 'reward_desc') {
-        return b.referral_stats.earnings - a.referral_stats.earnings
-      }
-
-      if (currentSortOption.value === 'date') {
-        return dayjs(b.profile.createdAt).diff(dayjs(a.profile.createdAt))
-      }
-
-      return 0
-    })
-  }, [user, currentSortOption])
-
   return (
     <div
       className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
     >
-      <BackButton />
       <div className={s.top_block}>
         <Lottie
           animationData={animationData}
@@ -94,29 +59,12 @@ export const Referral: FC = () => {
           loop={true}
           style={{ width: 80, height: 80 }}
         />
-        <h1>{t('referral_program', { ns: HOME_NAMESPACE })}</h1>
-        <span>{t('referral_description', { ns: HOME_NAMESPACE })}</span>
+        <h1>{t('referral.program', { ns: COMMON_NAMESPACE })}</h1>
+        <span>{t('referral.description', { ns: COMMON_NAMESPACE })}</span>
       </div>
       <Container>
-        <div className={s.stats_block}>
-          <div className={s.stats_item}>
-            <span className={s.count}>
-              {user?.referrals.length || 0}{' '}
-              {t('bloggers', { ns: HOME_NAMESPACE })}
-            </span>
-            <span className={s.desc}>
-              {t('invited', { ns: HOME_NAMESPACE })}
-            </span>
-          </div>
-          <div className={s.stats_item}>
-            <span className={s.count}>{totalEarnedFromReferrals || 0} ₽</span>
-            <span className={s.desc}>
-              {t('stats_total_earned', { ns: HOME_NAMESPACE })}
-            </span>
-          </div>
-        </div>
         <Button className={s.copy_btn} onClick={handleCopyClick}>
-          {t('copy_link', { ns: HOME_NAMESPACE })}
+          {t('referral.copyLink', { ns: COMMON_NAMESPACE })}
         </Button>
         <a
           className={s.rules_link}
@@ -132,18 +80,13 @@ export const Referral: FC = () => {
           <div className={s.flex_wrapper}>
             <div className={s.title_block}>
               <span className={s.title}>
-                {t('referrals', { ns: HOME_NAMESPACE })}
+                {t('referral.referrals', { ns: COMMON_NAMESPACE })}
               </span>
-              <Select
-                onChange={setCurrentSortOption}
-                options={sortOptions}
-                value={currentSortOption}
-              />
             </div>
           </div>
         </Container>
         <div className={s.ref_items_wrapper}>
-          {sortedReferrals.map(({ profile, referral_stats }, idx) => {
+          {user?.referrals.map(({ profile, referral_stats }, idx) => {
             const { telegram_id, avatar, name, createdAt } = profile
 
             return (
@@ -155,7 +98,7 @@ export const Referral: FC = () => {
                   date={dayjs(createdAt).format('DD.MM.YYYY')}
                   username={name}
                 />
-                {idx !== sortedReferrals.length - 1 && (
+                {idx !== user?.referrals.length - 1 && (
                   <div className={s.line} />
                 )}
               </Fragment>

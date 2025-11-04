@@ -132,6 +132,10 @@ table {
 * {
   box-sizing: border-box;
   font-family: 'TT Norms Pro', sans-serif;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .currentColor-svg *[fill] {
@@ -154,9 +158,6 @@ body {
   font-family: 'TT Norms Pro', sans-serif;
   font-weight: 400;
   max-height: 100vh;
-  overflow: hidden;
-
-  &::-webkit-scrollbar {
-    width: 0;
-  }
+  // overflow: hidden;
+  background-color: $BG_SECONDARY_COLOR;
 }

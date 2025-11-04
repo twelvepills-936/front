@@ -1,1 +1,6 @@
 export { StoriesBlock } from './StoriesBlock/StoriesBlock'
+export { ProfileActions } from './ProfileActions/ProfileActions'
+export { ProfileBlock } from './ProfileBlock/ProfileBlock'
+export { SubmittedProposals } from './SubmittedProposals/SubmittedProposals'
+export { FiltersBlock, projectTypeTabs } from './FiltersBlock'
+export { CampaignCard } from './CampaignCard/CampaignCard'

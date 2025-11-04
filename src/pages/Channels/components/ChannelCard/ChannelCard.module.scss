@@ -1,0 +1,40 @@
+@import '@scss/variables';
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: $BG_COLOR;
+  padding: 10px 16px;
+  border-radius: 8px;
+
+  .info_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      color: $TEXT_COLOR;
+      cursor: pointer;
+    }
+
+    .platform_label {
+      font-weight: 450;
+      color: $HINT_COLOR;
+      font-size: 14px;
+    }
+  }
+
+  .remove_btn {
+    border: none;
+    outline: none;
+    background: none;
+    color: $DESTRUCTIVE_TEXT_COLOR;
+    font-size: 16px;
+    font-weight: 450;
+    cursor: pointer;
+  }
+}

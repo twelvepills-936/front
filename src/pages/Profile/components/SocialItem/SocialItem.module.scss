@@ -1,0 +1,33 @@
+@import '@scss/variables';
+
+.wrapper {
+  width: 100%;
+  border-radius: 8px;
+  background-color: $BG_COLOR;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .info_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .title {
+      font-weight: 700;
+      font-size: 16px;
+      color: $TEXT_COLOR;
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: 450;
+      color: $HINT_COLOR;
+    }
+  }
+  .url_btn {
+    padding: 5px 12px;
+    width: max-content;
+  }
+}

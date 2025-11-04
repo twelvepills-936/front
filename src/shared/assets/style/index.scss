@@ -16,7 +16,11 @@
 
 body {
   touch-action: none;
-  overflow: hidden !important;
+  // overflow: hidden !important;
   height: 100%;
   font-family: 'TT Norms Pro';
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

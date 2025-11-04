@@ -1,0 +1,20 @@
+@import '@scss/variables';
+
+.wrapper {
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .title {
+    font-size: 28px;
+    font-weight: 700;
+    color: $TEXT_COLOR;
+  }
+
+  .tasks_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

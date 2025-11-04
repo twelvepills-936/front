@@ -1,0 +1,69 @@
+{
+  "briefing": "Briefing",
+  "rules": "Rules",
+  "step1": {
+    "title": "Select channel",
+    "description": "To verify compliance with advertising task requirements",
+    "newChannel": "+ New channel",
+    "selectChannelButton": "Select channel"
+  },
+  "steps": {
+    "channel": "Channel",
+    "integration": "Integration",
+    "publication": "Publication"
+  },
+  "step2": {
+    "title": "Upload integration",
+    "subtitle": "To verify compliance with ORD registration rules",
+    "inputPlaceholder": "Enter text",
+    "uploadButton": "+ Upload video / image",
+    "submitButton": "Upload integration",
+    "deadlineMessage": "Complete the current task stage by"
+  },
+  "step3": {
+    "title": "Complete publication",
+    "subtitle": "And place Erid at the end of the text and media content of the integration",
+    "copy": "Copy",
+    "notify": "Notify about publication",
+    "deadline": "Complete the current task stage by",
+    "eridNotFound": "ERID not found",
+    "eridCopied": "ERID copied"
+  },
+  "approvedStep": {
+    "title": "Publication approved",
+    "description": "Keep the publication for 30 days",
+    "briefing": "The manager will contact you at the end of the integration period to confirm the deletion of the publication, signing the work acceptance certificate and accruing the reward"
+  },
+  "rejectedStep": {
+    "title": "Submission declined",
+    "reason": "Reason:",
+    "tryAgain": "Try again"
+  },
+  "waitingStep": {
+    "title": "Checking ...",
+    "cancel": "Cancel",
+    "cancelling": "Cancelling..."
+  },
+  "selectChannel": "Select channel",
+  "selectAttachments": "Select attachments",
+  "sendResponse": "Send response",
+  "paste": "Paste",
+  "submitPublication": "Submit publication",
+  "waitingResult": "Waiting...",
+  "completePublication": "Complete publication",
+  "insertErid": "Insert Erid to your publication and complete the publication.",
+  "checkChannel": "We'll check your channel and create ERID",
+  "declinedSubmission": "Your submission is declined",
+  "declinedReason": "And here's the reason",
+  "postMissingScreenshare": "Post doesn't include a screenshare",
+  "approvedSubmission": "Your submission is approved",
+  "thankYou": "Thank you for your attention!",
+  "webflowClone": "Webflow Clone",
+  "received": "Received",
+  "tryAgain": "Try again",
+  "cancel": "Cancel",
+  "response": "1. Response",
+  "proposal": "2. Publication",
+  "result": "3. Confirmation"
+}
+

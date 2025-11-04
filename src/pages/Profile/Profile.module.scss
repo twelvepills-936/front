@@ -1,74 +1,45 @@
 @import '@scss/variables';
 
 .wrapper {
-  position: relative;
-  height: 100vh;
-  width: 100vw;
-  overflow-y: scroll;
-  background-color: $BG_SECONDARY_COLOR;
-  color: $TEXT_COLOR;
-  padding: 0 16px 40px 16px;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 
-  &.full_screen {
-    padding-top: 80px;
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      &__title {
+        font-size: 28px;
+        font-weight: 700;
+        color: $TEXT_COLOR;
+      }
+
+      &__xp_balance {
+        font-weight: 700;
+        color: $TEXT_COLOR;
+        font-size: 20px;
+      }
+
+      &__mock_avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background-color: #e1ff00;
+      }
+    }
   }
-}
 
-.title {
-  font-family: 'TT Norms Pro';
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 700;
-  letter-spacing: 0.3799999952316284px;
-  color: $TEXT_COLOR;
-}
-
-.channel_wrapper {
-  display: flex;
-  position: relative;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.add_btn {
-  background-color: $BUTTON_COLOR;
-  color: $BUTTON_TEXT_COLOR;
-}
-
-.header_wrapper {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 16px;
-  margin: 24px 0 40px;
-}
-
-.header_info_wrapper {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.description {
-  font-family: 'TT Norms Pro';
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 20px;
-  color: $TEXT_COLOR;
-  text-align: center;
-}
-
-.empty_channels {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  gap: 16px;
-}
-
-.empty_channels_description {
-  text-align: center;
-  max-width: 200px;
+  .socials_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 }

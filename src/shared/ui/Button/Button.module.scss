@@ -1,9 +1,11 @@
-.button {
+@import '@scss/variables';
+
+.wrapper {
   border: none;
   outline: none;
   border-radius: 12px;
   padding: 12px 24px;
-  background-color: rgba(52, 199, 89, 1);
+  background-color: $BUTTON_COLOR;
   font-weight: 600;
   font-size: 16px;
   line-height: 19px;
@@ -11,6 +13,10 @@
   transition: 0.3s;
   cursor: pointer;
   width: 100%;
+
+  &.submit {
+    background-color: rgba(52, 199, 89, 1);
+  }
 
   &:disabled {
     cursor: not-allowed;

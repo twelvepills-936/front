@@ -1,0 +1,19 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+
+  .title {
+    font-size: 24px;
+    font-weight: 700;
+    color: $TEXT_COLOR;
+  }
+
+  .markdown_wrapper {
+    padding: 10px 16px;
+    background-color: $BG_COLOR;
+  }
+}

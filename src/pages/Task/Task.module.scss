@@ -1,0 +1,83 @@
+@import '@scss/variables';
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    .info_wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .title {
+        font-size: 28px;
+        font-weight: 700;
+        color: $TEXT_COLOR;
+      }
+
+      .rewards_wrapper {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        .reward_label {
+          font-size: 20px;
+          font-weight: 700;
+          color: $TEXT_COLOR;
+        }
+
+        .xp_label {
+          font-size: 20px;
+          font-weight: 700;
+          color: $HINT_COLOR;
+        }
+      }
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+    }
+  }
+
+  .rules_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .label {
+      font-size: 12px;
+      font-weight: 450;
+      color: $HINT_COLOR;
+      text-transform: uppercase;
+    }
+
+    .rules_list {
+      display: flex;
+      flex-direction: column;
+
+      .rule_item {
+        padding: 8px 16px;
+        background-color: $BG_COLOR;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &__label {
+          font-size: 16px;
+          font-weight: 450;
+          color: $TEXT_COLOR;
+        }
+      }
+    }
+  }
+}

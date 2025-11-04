@@ -13,8 +13,8 @@ import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { createWithdrawal } from '@/shared/api'
 import FaceBasePlaceholder from '@/shared/assets/icons/facebase_placeholder.svg'
 import animationData from '@/shared/assets/images/lottie/walletLottie.json'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
-import BackButton from '@/shared/ui/BackButton/BackButton'
+import { WALLET_NAMESPACE } from '@/shared/constants/namespaces'
+import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Button } from '@/shared/ui/Button/Button'
 // import { Tabs } from '@/shared/ui/Tabs/Tabs'
 import { Transaction } from './components/Transaction/Transaction'
@@ -28,16 +28,16 @@ export type BankAccountInfo = {
   accountNumber: string
 }
 
-const tabs = [
-  { label: 'Crypto wallet', value: 'crypto_wallet' },
-  { label: 'Bank account', value: 'bank_account' },
-]
-
 const SUPPORT_LINK = 'https://t.me/facebasesupport'
 
 export const Wallet = () => {
-  const { t } = useTranslation([HOME_NAMESPACE])
+  useBackButton()
+  const { t } = useTranslation([WALLET_NAMESPACE])
 
+  const tabs = [
+    { label: t('tabs.cryptoWallet'), value: 'crypto_wallet' },
+    { label: t('tabs.bankAccount'), value: 'bank_account' },
+  ]
   const [activeTab] = useState(tabs[0])
 
   const { closeModal } = useModalQueue()
@@ -55,7 +55,7 @@ export const Wallet = () => {
     mutationKey: ['createWithdrawal'],
     mutationFn: createWithdrawal,
     onSuccess: () => {
-      alert(t('wallet.withdrawalSuccessMessage', { ns: HOME_NAMESPACE }))
+      alert(t('withdrawalSuccessMessage'))
       refetchWalletInfo()
       closeModal(WITHDRAW_MODAL)
     },
@@ -109,7 +109,6 @@ export const Wallet = () => {
     <div
       className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
     >
-      <BackButton />
       <div className={s.header}>
         <Lottie
           animationData={animationData}
@@ -117,30 +116,18 @@ export const Wallet = () => {
           loop={true}
           style={{ width: 80, height: 80 }}
         />
-        <p className={s.header_info}>
-          {t('wallet.myWallet', { ns: HOME_NAMESPACE })}
-        </p>
+        <p className={s.header_info}>{t('myWallet')}</p>
         {/* <span>{t('receive_rewards', { ns: HOME_NAMESPACE })}</span> */}
       </div>
       <div className={s.connect_wrapper}>
-        <div className={s.balance_info} style={{ marginBottom: '6px' }}>
-          <p className={s.balance_count}> {wallet?.balance.toFixed(2)} ₽</p>
-          <p className={s.balance_description}>
-            {t('wallet.balance', { ns: HOME_NAMESPACE })}
-          </p>
-        </div>
         <div className={s.balance}>
           <div className={s.balance_info}>
             <p className={s.balance_count}> {wallet?.total_earned} ₽</p>
-            <p className={s.balance_description}>
-              {t('wallet.totalEarned', { ns: HOME_NAMESPACE })}
-            </p>
+            <p className={s.balance_description}>{t('totalEarned')}</p>
           </div>
           <div className={s.balance_info}>
-            <p className={s.balance_count}>{wallet?.balance_available} ₽</p>
-            <p className={s.balance_description}>
-              {t('wallet.readyToWithdraw', { ns: HOME_NAMESPACE })}
-            </p>
+            <p className={s.balance_count}>{wallet?.balance.toFixed(2)} ₽</p>
+            <p className={s.balance_description}>{t('totalBalance')}</p>
           </div>
         </div>
 
@@ -213,27 +200,20 @@ export const Wallet = () => {
             )}
           </AnimatePresence>
           <Button className={s.receive_btn} onClick={handleMainButtonClick}>
-            {t('withdraw', { ns: HOME_NAMESPACE })} {wallet?.balance_available}{' '}
+            {t('wallet.withdraw', { ns: COMMON_NAMESPACE })} {wallet?.balance_available}{' '}
             ₽
           </Button>
         </div> */}
       </div>
       <div className={s.container}>
         <Button className={s.receive_btn} onClick={handleMainButtonClick}>
-          {t('withdraw', { ns: HOME_NAMESPACE })}
+          {t('withdraw')}
         </Button>
-        <p className={s.withdraw_message}>
-          {t('wallet.withdrawMessageLine1', { ns: HOME_NAMESPACE })}
-          <br />
-          {t('wallet.withdrawMessageLine2', { ns: HOME_NAMESPACE })}
-        </p>
       </div>
 
       {wallet?.transactions && wallet.transactions.length > 0 ? (
         <div className={s.transaction}>
-          <p className={s.transaction_title}>
-            {t('transaction', { ns: HOME_NAMESPACE })}{' '}
-          </p>
+          <p className={s.transaction_title}>{t('transactions')}</p>
           <div className={s.transaction_items}>
             {wallet.transactions
               .map((transaction) => (
@@ -246,7 +226,7 @@ export const Wallet = () => {
         <div className={s.empty_transactions}>
           <FaceBasePlaceholder />
           <p className={s.empty_transactions_description}>
-            {t('wallet.noTransactionsMessage', { ns: HOME_NAMESPACE })}
+            {t('noTransactionsMessage')}
           </p>
         </div>
       )}

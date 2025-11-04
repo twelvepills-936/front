@@ -1,7 +1,9 @@
 import { FC, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { BankAccountInfo, TabValue } from '@/pages/Wallet/Wallet'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
+import { WALLET_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import s from './WithdrawModal.module.scss'
@@ -17,6 +19,7 @@ interface WithdrawModalProps {
 
 export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
   const { onClick, details, amount, type } = props
+  const { t } = useTranslation([WALLET_NAMESPACE])
 
   const { closeModal } = useModalQueue()
 
@@ -40,22 +43,28 @@ export const WithdrawModal: FC<WithdrawModalProps> = (props) => {
       <div className={s.wrapper}>
         {type === 'crypto_wallet' ? (
           <div className={s.content}>
-            <p className={s.title}>Receive your rewards </p>
-            <span className={s.sub_title}>on ₽ TRC-20 address</span>
+            <p className={s.title}>{t('withdrawModal.title')}</p>
+            <span className={s.sub_title}>{t('withdrawModal.cryptoSubtitle')}</span>
             <span className={s.adress}>{details}</span>
-            <Button onClick={onClick}>Receive {amount}₽</Button>
+            <Button onClick={onClick}>
+              {t('withdrawModal.receiveButton')} {amount}₽
+            </Button>
           </div>
         ) : (
           <div className={s.content}>
-            <p className={s.title}>Receive your rewards </p>
+            <p className={s.title}>{t('withdrawModal.title')}</p>
             <span className={s.sub_title} style={{ marginTop: '12px' }}>
-              INN: {bankAccountDetails.inn}
+              {t('withdrawModal.bankAccount.inn')}: {bankAccountDetails.inn}
             </span>
-            <span className={s.sub_title}>Bank: {bankAccountDetails.bank}</span>
+            <span className={s.sub_title}>
+              {t('withdrawModal.bankAccount.bank')}: {bankAccountDetails.bank}
+            </span>
             <span className={s.sub_title} style={{ marginBottom: '12px' }}>
-              Account number: {bankAccountDetails.accountNumber}
+              {t('withdrawModal.bankAccount.accountNumber')}: {bankAccountDetails.accountNumber}
             </span>
-            <Button onClick={onClick}>Receive {amount} ₽</Button>
+            <Button onClick={onClick}>
+              {t('withdrawModal.receiveButton')} {amount} ₽
+            </Button>
           </div>
         )}
 

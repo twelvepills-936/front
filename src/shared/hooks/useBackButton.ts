@@ -1,37 +1,50 @@
 import { useEffect } from 'react'
-import { backButton, useSignal } from '@telegram-apps/sdk-react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { backButton, useSignal, hapticFeedback } from '@telegram-apps/sdk-react'
+import { useNavigate, To } from 'react-router-dom'
 
 type BackButtonParams = {
-  url?: string
+  url?: To
   shouldDisplay?: boolean
   onClick?: () => void
+  withNavigate?: boolean
 }
 
 export const useBackButton = (params?: BackButtonParams) => {
   const isMounted = useSignal(backButton.isMounted)
   const navigate = useNavigate()
-  const location = useLocation()
+
+  useEffect(() => {
+    if (isMounted) {
+      const listener = () => {
+        if (params?.url) {
+          navigate(params.url)
+          hapticFeedback.impactOccurred('light')
+          return
+        }
+        if (params?.onClick) {
+          params.onClick?.()
+
+          hapticFeedback.impactOccurred('light')
+        }
+
+        hapticFeedback.impactOccurred('light')
+        if (params?.withNavigate === undefined || params.withNavigate === true)
+          navigate(-1)
+      }
+
+      backButton.onClick(listener)
+      return () => {
+        backButton.offClick(listener)
+      }
+    }
+  }, [isMounted, navigate, params])
 
   useEffect(() => {
     if (isMounted) {
       backButton.show()
-      const listener = () => {
-        if (params?.url) {
-          navigate(params.url)
-          return
-        }
-        if (params?.onClick) {
-          params.onClick()
-        }
-
-        navigate(-1)
-      }
-      backButton.onClick(listener)
-      return () => {
-        backButton.hide()
-        backButton.offClick(listener)
-      }
     }
-  }, [isMounted, location.state?.from])
+    return () => {
+      backButton.hide()
+    }
+  }, [isMounted])
 }

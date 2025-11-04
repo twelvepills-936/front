@@ -1,20 +1,33 @@
 @import '@scss/variables';
 
-.tabs_wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  border-radius: 9px;
-  padding: 9px 1px;
+.wrapper {
+  padding: 2px 3px;
+  border-radius: 8px;
   background-color: $BG_SECONDARY_COLOR;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+  border: 1px solid $BG_COLOR;
   width: 100%;
-  z-index: 50;
-  position: relative;
-}
+  display: flex;
 
-.tabs_wrapper[data-isOn='true'] {
-  justify-content: flex-end;
+  .tab {
+    padding: 5px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: $TEXT_COLOR;
+    font-weight: 550;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+
+    &.active {
+      cursor: auto;
+      background-color: $BG_COLOR;
+      box-shadow:
+        0 3px 1px 0 rgba(0, 0, 0, 0.04),
+        0 3px 8px 0 rgba(0, 0, 0, 0.12);
+    }
+  }
 }
