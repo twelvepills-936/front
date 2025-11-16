@@ -11,6 +11,8 @@ import {
 } from './types'
 import { ApiRoutes } from '../constants/api'
 
+export * from './brands'
+
 export const getProjects = async (params?: {
   theme?: string
   location?: string

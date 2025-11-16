@@ -3,8 +3,8 @@ import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { CampaignCard } from '@/pages/Home/components/CampaignCard/CampaignCard'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
+import { getBrands, IBrand } from '@/shared/api/brands'
 import { AppRoutes } from '@/shared/constants/routes'
-import { CAMPAIGNS_LIST } from '@/shared/mock/campaign'
 import { Container } from '@/shared/ui/Container/Container'
 import {
   FiltersBlock,
@@ -24,20 +24,41 @@ export const Home: FC = () => {
   )
 
   const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null)
+  const [brands, setBrands] = useState<IBrand[]>([])
+  const [loading, setLoading] = useState(true)
 
   const { startParam } = retrieveLaunchParams()
 
   const { isStartParamNavigateDone, updateStartParamNavigateDone } =
     useUserContext()
 
+  // Загрузка брендов
+  useEffect(() => {
+    loadBrands()
+  }, [selectedPlatform])
+
+  const loadBrands = async () => {
+    try {
+      setLoading(true)
+      const response = await getBrands({
+        platform: selectedPlatform || undefined,
+      })
+      setBrands(response.data)
+    } catch (error) {
+      console.error('Error loading brands:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   useEffect(() => {
     if (startParam && !isStartParamNavigateDone) {
       const [type, value] = atob(startParam).split('|')
 
-      if (type === 'projectId') {
+      if (type === 'projectId' || type === 'brandId') {
         updateStartParamNavigateDone(true)
 
-        navigate(AppRoutes.Task.replace(':id', value))
+        navigate(AppRoutes.Campaign.replace(':id', value))
       }
     }
   }, [
@@ -69,9 +90,29 @@ export const Home: FC = () => {
 
       <Container>
         <div className={s.projects_wrapper} style={{ paddingTop: 20 }}>
-          {CAMPAIGNS_LIST.map((campaign) => (
-            <CampaignCard key={campaign.id} {...campaign} />
-          ))}
+          {loading ? (
+            <div style={{ textAlign: 'center', padding: '20px' }}>
+              Загрузка...
+            </div>
+          ) : brands.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '20px' }}>
+              Бренды не найдены
+            </div>
+          ) : (
+            brands.map((brand) => (
+              <CampaignCard
+                key={brand._id}
+                id={brand._id}
+                title={brand.title}
+                description={brand.description}
+                reward={0}
+                is_promoted={brand.promoted}
+                platforms={[brand.platform]}
+                image={brand.image}
+                is_saved={brand.is_saved}
+              />
+            ))
+          )}
         </div>
       </Container>
     </div>

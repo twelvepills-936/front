@@ -13,10 +13,8 @@ import { useClipboard } from '@/shared/hooks/useClipboard'
 import { ICampaign } from '@/shared/models/campaign'
 import s from './CampaignCard.module.scss'
 
-const IS_PROJECT_SAVED = false
-
 export const CampaignCard: FC<ICampaign> = (props) => {
-  const { description, title, reward, is_promoted, id, platforms } = props
+  const { description, title, reward, is_promoted, id, platforms, image, is_saved = false } = props
 
   const navigate = useNavigate()
 
@@ -64,7 +62,13 @@ export const CampaignCard: FC<ICampaign> = (props) => {
           <div className={s.description}>{description}</div>
         </div>
         <div className={s.icon}>
-          <img alt="icon" height={48} src={TestIcon} width={48} />
+          <img 
+            alt="icon" 
+            height={48} 
+            src={image || TestIcon} 
+            width={48}
+            style={{ objectFit: 'contain' }}
+          />
         </div>
       </div>
 
@@ -94,10 +98,10 @@ export const CampaignCard: FC<ICampaign> = (props) => {
             onClick={(e) => {
               e.stopPropagation()
 
-              alert('Save click!')
+              alert('Save/Unsave brand - TODO')
             }}
           >
-            {IS_PROJECT_SAVED ? <Saved /> : <NotSaved />}
+            {is_saved ? <Saved /> : <NotSaved />}
           </div>
         </div>
       </div>

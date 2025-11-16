@@ -1,62 +1,78 @@
-import { FC, useMemo } from 'react'
+import { FC, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import cx from 'classnames'
-// import { AnimatePresence, motion } from 'framer-motion'
-// import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
-import { getProjects } from '@/shared/api'
+import { getBrand, getBrandTasks, saveBrand, unsaveBrand } from '@/shared/api/brands'
 import NotSaved from '@/shared/assets/icons/not-saved.svg'
 import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
 import TestIcon from '@/shared/assets/images/test-project-icon.webp'
-// import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { useClipboard } from '@/shared/hooks/useClipboard'
-import { CAMPAIGNS_LIST } from '@/shared/mock/campaign'
 import { Container } from '@/shared/ui/Container/Container'
-// import { Loader } from '@/shared/ui/Loader/Loader'
 import { MDDescriptionBlock } from '@/shared/ui/MDDescriptionBlock/MDDescriptionBlock'
 import { TaskCard } from '@/shared/ui/TaskCard/TaskCard'
 import s from './Campaign.module.scss'
 
-const IS_CAMPAIGN_SAVED = false
-
 export const Campaign: FC = () => {
   useBackButton()
-  // const { t } = useTranslation([HOME_NAMESPACE])
 
   const { id } = useParams()
-
-  // const [isSaved, setIsSaved] = useState<boolean>(false)
+  const [isSaved, setIsSaved] = useState<boolean>(false)
 
   const { platform } = retrieveLaunchParams()
-
   const { copyToClipboard } = useClipboard()
 
-  const campaignData = useMemo(() => {
-    return CAMPAIGNS_LIST.find((campaign) => campaign.id === Number(id))
-  }, [id])
-
-  //TODO: временно, пока не поменяли ручки
-  const { data: projects } = useQuery({
-    queryKey: ['projects'],
-    queryFn: () => {
-      return getProjects()
-    },
+  // Загрузка бренда
+  const { data: brand, isLoading: isBrandLoading } = useQuery({
+    queryKey: ['brand', id],
+    queryFn: () => getBrand(id!),
+    enabled: !!id,
   })
+
+  // Загрузка тасок бренда
+  const { data: tasks, isLoading: isTasksLoading } = useQuery({
+    queryKey: ['brand-tasks', id],
+    queryFn: () => getBrandTasks(id!),
+    enabled: !!id,
+  })
+
+  // Обновляем is_saved из данных бренда
+  useState(() => {
+    if (brand?.data) {
+      setIsSaved(brand.data.is_saved)
+    }
+  })
+
+  const handleSaveClick = async () => {
+    if (!id) return
+
+    try {
+      if (isSaved) {
+        await unsaveBrand(id)
+        setIsSaved(false)
+      } else {
+        await saveBrand(id)
+        setIsSaved(true)
+      }
+    } catch (error) {
+      console.error('Error toggling save:', error)
+      alert('Ошибка при сохранении')
+    }
+  }
 
   const handleShareClick = () => {
     const isMobile = platform === 'ios' || platform === 'android'
 
-    const decodedShareCode = btoa(`projectId|${id}`)
+    const decodedShareCode = btoa(`brandId|${id}`)
 
     const referralLink =
       import.meta.env.VITE_TG_APP_LINK + `?startapp=${decodedShareCode}`
 
     if (isMobile && navigator?.share) {
       navigator.share({
-        title: 'Get your new ad project with FaceBase!',
+        title: 'Посмотри этот бренд в FaceBase!',
         url: referralLink,
       })
 
@@ -64,9 +80,31 @@ export const Campaign: FC = () => {
     }
 
     copyToClipboard(referralLink, () =>
-      alert('You have been successfully copied your FaceBase referral link!')
+      alert('Ссылка скопирована в буфер обмена!')
     )
   }
+
+  if (isBrandLoading || isTasksLoading) {
+    return (
+      <div className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}>
+        <Container>
+          <div style={{ textAlign: 'center', padding: '20px' }}>Загрузка...</div>
+        </Container>
+      </div>
+    )
+  }
+
+  if (!brand?.data) {
+    return (
+      <div className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}>
+        <Container>
+          <div style={{ textAlign: 'center', padding: '20px' }}>Бренд не найден</div>
+        </Container>
+      </div>
+    )
+  }
+
+  const brandData = brand.data
 
   return (
     <div
@@ -74,62 +112,54 @@ export const Campaign: FC = () => {
         [s.full_screen]: viewport.isFullscreen(),
       })}
     >
-      {/* <AnimatePresence>
-        {isProjectDataLoading && (
-          <motion.div
-            animate={{ opacity: 1 }}
-            className={s.loader_wrapper}
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0 }}
-          >
-            <Loader />
-          </motion.div>
-        )}
-      </AnimatePresence> */}
-      {campaignData && (
-        <Container>
-          <div className={s.top_block}>
-            <div className={s.header_actions}>
-              <div className={s.shared} onClick={handleShareClick}>
-                <Share />
-              </div>
-              <div className={s.saved} onClick={() => alert('Save click !')}>
-                {IS_CAMPAIGN_SAVED ? <Saved /> : <NotSaved />}
-              </div>
+      <Container>
+        <div className={s.top_block}>
+          <div className={s.header_actions}>
+            <div className={s.shared} onClick={handleShareClick}>
+              <Share />
             </div>
-
-            <img
-              alt="campaign-image"
-              className={s.campaing_image}
-              src={TestIcon}
-            />
-
-            <div className={s.info_wrapper}>
-              <span className={s.title}>{campaignData.title}</span>
-              <span className={s.description}>{campaignData.description}</span>
-            </div>
-
-            <div className={s.tasks_wrapper}>
-              {projects?.map((project) => (
-                <TaskCard
-                  id={project._id}
-                  platform={project.platform}
-                  reward={project.reward}
-                  title={project.title}
-                  xp_reward={project.reward / 10}
-                />
-              ))}
+            <div className={s.saved} onClick={handleSaveClick}>
+              {isSaved ? <Saved /> : <NotSaved />}
             </div>
           </div>
-        </Container>
-      )}
 
-      {campaignData && (
-        <MDDescriptionBlock
-          content={campaignData.description}
-          title="Описание"
-        />
-      )}
+          <img
+            alt="campaign-image"
+            className={s.campaing_image}
+            src={brandData.image || TestIcon}
+            style={{ objectFit: 'contain' }}
+          />
+
+          <div className={s.info_wrapper}>
+            <span className={s.title}>{brandData.title}</span>
+            <span className={s.description}>{brandData.description}</span>
+          </div>
+
+          <div className={s.tasks_wrapper}>
+            {tasks?.data && tasks.data.length > 0 ? (
+              tasks.data.map((task) => (
+                <TaskCard
+                  key={task._id}
+                  id={task._id}
+                  platform={brandData.platform}
+                  reward={task.reward}
+                  title={task.title}
+                  xp_reward={task.reward / 10}
+                />
+              ))
+            ) : (
+              <div style={{ textAlign: 'center', padding: '20px' }}>
+                У этого бренда пока нет активных задач
+              </div>
+            )}
+          </div>
+        </div>
+      </Container>
+
+      <MDDescriptionBlock
+        content={brandData.description}
+        title="Описание"
+      />
     </div>
   )
 }
