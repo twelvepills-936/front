@@ -12,6 +12,14 @@ RUN npm ci
 # Копируем исходники
 COPY . .
 
+# Аргументы сборки для Vite
+ARG VITE_API_URL
+ARG VITE_TG_APP_LINK
+
+# Устанавливаем переменные окружения для сборки
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_TG_APP_LINK=$VITE_TG_APP_LINK
+
 # Собираем приложение
 RUN npm run build
 
