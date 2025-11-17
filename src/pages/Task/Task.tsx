@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { Submit } from '@/pages/Task/components/Submit/Submit'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { getProject } from '@/shared/api'
+import { getTask } from '@/shared/api/tasks/queries'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Container } from '@/shared/ui/Container/Container'
@@ -25,12 +25,12 @@ export const Task: FC = () => {
   const { user } = useUserContext()
 
   const {
-    data: projectData,
-    isLoading: isProjectDataLoading,
-    isSuccess: isProjectDataLoaded,
+    data: taskData,
+    isLoading: isTaskDataLoading,
+    isSuccess: isTaskDataLoaded,
   } = useQuery({
-    queryKey: ['project', id],
-    queryFn: () => getProject(id!),
+    queryKey: ['task', id],
+    queryFn: () => getTask(id!),
     enabled: !!id,
   })
 
@@ -39,7 +39,7 @@ export const Task: FC = () => {
       className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
     >
       <AnimatePresence>
-        {isProjectDataLoading && (
+        {isTaskDataLoading && (
           <motion.div
             animate={{ opacity: 1 }}
             className={s.loader_wrapper}
@@ -50,24 +50,26 @@ export const Task: FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-      {isProjectDataLoaded && (
+      {isTaskDataLoaded && (
         <>
           <Container>
             <div className={s.header}>
               <div className={s.info_wrapper}>
-                <h4 className={s.title}>{projectData.title}</h4>
+                <h4 className={s.title}>{taskData.task.title}</h4>
                 <div className={s.rewards_wrapper}>
-                  <span className={s.reward_label}>{projectData.reward} ₽</span>
+                  <span className={s.reward_label}>
+                    {taskData.task.reward} ₽
+                  </span>
                   <span className={s.xp_label}>
-                    {projectData.reward / 10} XP
+                    {taskData.task.reward / 10} XP
                   </span>
                 </div>
               </div>
-              <img
-                alt={projectData.title}
+              {/* <img
+                alt={taskData.task.title}
                 className={s.icon}
-                src={projectData.image}
-              />
+                src={taskData.task.image}
+              /> */}
             </div>
           </Container>
 
@@ -76,26 +78,26 @@ export const Task: FC = () => {
               <NotVerifiedBlock />
             ) : (
               <Submit
-                projectId={projectData._id}
-                projectReward={projectData.reward}
+                projectId={taskData.task._id}
+                projectReward={taskData.task.reward}
               />
             )}
           </Container>
 
-          {projectData?.briefing && (
+          {taskData.task?.briefing && (
             <MDDescriptionBlock
-              content={projectData.briefing}
+              content={taskData.task.briefing}
               title={t('briefing')}
             />
           )}
 
-          {projectData.rules.length > 0 && (
+          {taskData.task.rules.length > 0 && (
             <div className={s.rules_wrapper}>
               <Container>
                 <span className={s.label}>{t('rules')}</span>
               </Container>
               <div className={s.rules_list}>
-                {projectData.rules.map((rule, key) => (
+                {taskData.task.rules.map((rule, key) => (
                   <div key={key} className={s.rule_item}>
                     <Done />{' '}
                     <span className={s.rule_item__label}>{rule.text}</span>

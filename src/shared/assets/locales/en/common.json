@@ -1,30 +1,4 @@
 {
-  "channels": {
-    "title": "Channels",
-    "addChannel": "Add Channel",
-    "update": "Update",
-    "disconnect": "Disconnect",
-    "connected": "Connected",
-    "profile": {
-      "channels": "Channels",
-      "channelsDescription": "Add channels to complete advertising tasks",
-      "myChannels": "My Channels",
-      "noChannelsMessage": "No channels, add your first channel to start earning"
-    },
-    "types": {
-      "corporate_blog": "Corporate blog",
-      "community": "Community",
-      "thematic_blog": "Thematic blog",
-      "personal_blog": "Personal blog",
-      "local_blog": "Local blog"
-    },
-    "verification": {
-      "description": "To verify compliance with advertising task requirements",
-      "selectButton": "Select channel",
-      "createNew": "Create new channel",
-      "newChannel": "+ New channel"
-    }
-  },
   "wallet": {
     "title": "Wallet",
     "myWallet": "My wallet",

@@ -1,0 +1,28 @@
+{
+  "title": "Каналы",
+  "addChannel": "Добавить канал",
+  "update": "Обновить",
+  "disconnect": "Отключить",
+  "connected": "Подключено",
+  "deleteConfirm": "Вы уверены, что хотите удалить канал?",
+  "profile": {
+    "channels": "Каналы",
+    "channelsDescription": "Добавляйте каналы для выполнения рекламных заданий",
+    "myChannels": "Мои каналы",
+    "noChannelsMessage": "Нет каналов, добавьте свой первый канал, чтобы начать зарабатывать"
+  },
+  "types": {
+    "corporate_blog": "Корпоративный блог",
+    "community": "Сообщество",
+    "thematic_blog": "Тематический блог",
+    "personal_blog": "Личный блог",
+    "local_blog": "Локальный блог"
+  },
+  "verification": {
+    "description": "Для проверки на соответствие требованиям рекламного задания",
+    "selectButton": "Выбрать канал",
+    "createNew": "Создать новый канал",
+    "newChannel": "+ Новый канал"
+  }
+}
+

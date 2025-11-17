@@ -3,7 +3,7 @@ import { openLink } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import VerifiedIcon from '@/shared/assets/icons/verified.svg'
 import { faceBaseVerificationLink } from '@/shared/constants'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { COMMON_NAMESPACE } from '@/shared/constants/namespaces'
 import s from './NotVerifiedBlock.module.scss'
 
 type NotVerifiedBlockProps = {
@@ -13,7 +13,7 @@ type NotVerifiedBlockProps = {
 export const NotVerifiedBlock: FC<NotVerifiedBlockProps> = (props) => {
   const { className } = props
 
-  const { t } = useTranslation([HOME_NAMESPACE])
+  const { t } = useTranslation(COMMON_NAMESPACE)
 
   const handleSubmitClick = () => {
     openLink(faceBaseVerificationLink)
@@ -22,19 +22,15 @@ export const NotVerifiedBlock: FC<NotVerifiedBlockProps> = (props) => {
   return (
     <div className={`${s.wrapper} ${className}`}>
       <div className={s.flex_wrapper}>
-        <h3 className={s.title}>
-          {t('verifyAccount.title', { ns: HOME_NAMESPACE })}
-        </h3>
+        <h3 className={s.title}>{t('verification.account.title')}</h3>
         <div className={s.verified_icon}>
           <VerifiedIcon />
         </div>
       </div>
 
-      <p className={s.description}>
-        {t('verifyAccount.message', { ns: HOME_NAMESPACE })}
-      </p>
+      <p className={s.description}>{t('verification.account.message')}</p>
       <button className={s.button} onClick={handleSubmitClick}>
-        {t('verifyAccount.submitButton', { ns: HOME_NAMESPACE })}
+        {t('verification.account.submitButton')}
       </button>
     </div>
   )

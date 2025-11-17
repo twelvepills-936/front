@@ -2,7 +2,7 @@ import { FC } from 'react'
 import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { Layout } from '@/features/Layout/Layout'
 import { AppRoutes } from '@/shared/constants/routes'
-import { Campaign } from './Campaign/Campaign'
+import { Brand } from './Brand/Brand'
 import { Channels } from './Channels/Channels'
 import { Home } from './Home/Home'
 import { Leaderboard } from './Leaderboard/Leaderboard'
@@ -90,10 +90,10 @@ const routes = createBrowserRouter([
     ),
   },
   {
-    path: AppRoutes.Campaign,
+    path: AppRoutes.Brand,
     element: (
       <Layout>
-        <Campaign />
+        <Brand />
       </Layout>
     ),
   },

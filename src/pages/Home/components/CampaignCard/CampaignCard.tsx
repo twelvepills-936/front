@@ -14,7 +14,16 @@ import { ICampaign } from '@/shared/models/campaign'
 import s from './CampaignCard.module.scss'
 
 export const CampaignCard: FC<ICampaign> = (props) => {
-  const { description, title, reward, is_promoted, id, platforms, image, is_saved = false } = props
+  const {
+    description,
+    title,
+    reward,
+    is_promoted,
+    id,
+    platforms,
+    image,
+    is_saved = false,
+  } = props
 
   const navigate = useNavigate()
 
@@ -54,7 +63,7 @@ export const CampaignCard: FC<ICampaign> = (props) => {
   return (
     <div
       className={s.wrapper}
-      onClick={() => navigate(AppRoutes.Campaign.replace(':id', id.toString()))}
+      onClick={() => navigate(AppRoutes.Brand.replace(':id', id.toString()))}
     >
       <div className={s.header}>
         <div className={s.left_block}>
@@ -62,12 +71,12 @@ export const CampaignCard: FC<ICampaign> = (props) => {
           <div className={s.description}>{description}</div>
         </div>
         <div className={s.icon}>
-          <img 
-            alt="icon" 
-            height={48} 
-            src={image || TestIcon} 
-            width={48}
+          <img
+            alt="icon"
+            height={48}
+            src={image || TestIcon}
             style={{ objectFit: 'contain' }}
+            width={48}
           />
         </div>
       </div>

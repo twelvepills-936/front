@@ -3,7 +3,7 @@ import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { CampaignCard } from '@/pages/Home/components/CampaignCard/CampaignCard'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { getBrands, IBrand } from '@/shared/api/brands'
+import { getBrands, IBrand } from '@/shared/api/brands/queries'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import {
@@ -58,7 +58,7 @@ export const Home: FC = () => {
       if (type === 'projectId' || type === 'brandId') {
         updateStartParamNavigateDone(true)
 
-        navigate(AppRoutes.Campaign.replace(':id', value))
+        navigate(AppRoutes.Brand.replace(':id', value))
       }
     }
   }, [
@@ -102,14 +102,14 @@ export const Home: FC = () => {
             brands.map((brand) => (
               <CampaignCard
                 key={brand._id}
-                id={brand._id}
-                title={brand.title}
                 description={brand.description}
-                reward={0}
-                is_promoted={brand.promoted}
-                platforms={[brand.platform]}
+                id={brand._id}
                 image={brand.image}
+                is_promoted={brand.promoted}
                 is_saved={brand.is_saved}
+                platforms={[brand.platform]}
+                reward={0}
+                title={brand.title}
               />
             ))
           )}

@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { IChannel } from '@/shared/api/types'
+import { IChannel } from '@/shared/api/channels'
 import { openLink } from '@/shared/utils/openLink'
 import s from './ChannelCard.module.scss'
 

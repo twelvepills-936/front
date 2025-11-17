@@ -1,9 +1,10 @@
 import { FC, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import cx from 'classnames'
 import { useParams } from 'react-router-dom'
-import { getBrand, getBrandTasks, saveBrand, unsaveBrand } from '@/shared/api/brands'
+import { getBrand, saveBrand, unsaveBrand } from '@/shared/api/brands/queries'
+import { getBrandTasks } from '@/shared/api/tasks/queries'
 import NotSaved from '@/shared/assets/icons/not-saved.svg'
 import Saved from '@/shared/assets/icons/saved.svg'
 import Share from '@/shared/assets/icons/shared.svg'
@@ -13,9 +14,9 @@ import { useClipboard } from '@/shared/hooks/useClipboard'
 import { Container } from '@/shared/ui/Container/Container'
 import { MDDescriptionBlock } from '@/shared/ui/MDDescriptionBlock/MDDescriptionBlock'
 import { TaskCard } from '@/shared/ui/TaskCard/TaskCard'
-import s from './Campaign.module.scss'
+import s from './Brand.module.scss'
 
-export const Campaign: FC = () => {
+export const Brand: FC = () => {
   useBackButton()
 
   const { id } = useParams()
@@ -38,22 +39,32 @@ export const Campaign: FC = () => {
     enabled: !!id,
   })
 
+  const { mutate: saveBrandMutation } = useMutation({
+    mutationFn: (id: string) => saveBrand(id),
+  })
+
+  const { mutate: unsaveBrandMutation } = useMutation({
+    mutationFn: (id: string) => unsaveBrand(id),
+  })
+
   // Обновляем is_saved из данных бренда
   useState(() => {
-    if (brand?.data) {
-      setIsSaved(brand.data.is_saved)
+    if (brand) {
+      setIsSaved(brand.is_saved)
     }
   })
 
   const handleSaveClick = async () => {
     if (!id) return
 
+    console.log('id', id)
+
     try {
       if (isSaved) {
-        await unsaveBrand(id)
+        unsaveBrandMutation(id)
         setIsSaved(false)
       } else {
-        await saveBrand(id)
+        saveBrandMutation(id)
         setIsSaved(true)
       }
     } catch (error) {
@@ -86,25 +97,31 @@ export const Campaign: FC = () => {
 
   if (isBrandLoading || isTasksLoading) {
     return (
-      <div className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}>
+      <div
+        className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}
+      >
         <Container>
-          <div style={{ textAlign: 'center', padding: '20px' }}>Загрузка...</div>
+          <div style={{ textAlign: 'center', padding: '20px' }}>
+            Загрузка...
+          </div>
         </Container>
       </div>
     )
   }
 
-  if (!brand?.data) {
+  if (!brand) {
     return (
-      <div className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}>
+      <div
+        className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}
+      >
         <Container>
-          <div style={{ textAlign: 'center', padding: '20px' }}>Бренд не найден</div>
+          <div style={{ textAlign: 'center', padding: '20px' }}>
+            Бренд не найден
+          </div>
         </Container>
       </div>
     )
   }
-
-  const brandData = brand.data
 
   return (
     <div
@@ -126,13 +143,13 @@ export const Campaign: FC = () => {
           <img
             alt="campaign-image"
             className={s.campaing_image}
-            src={brandData.image || TestIcon}
+            src={brand.image || TestIcon}
             style={{ objectFit: 'contain' }}
           />
 
           <div className={s.info_wrapper}>
-            <span className={s.title}>{brandData.title}</span>
-            <span className={s.description}>{brandData.description}</span>
+            <span className={s.title}>{brand.title}</span>
+            <span className={s.description}>{brand.description}</span>
           </div>
 
           <div className={s.tasks_wrapper}>
@@ -141,7 +158,7 @@ export const Campaign: FC = () => {
                 <TaskCard
                   key={task._id}
                   id={task._id}
-                  platform={brandData.platform}
+                  platform={brand.platform}
                   reward={task.reward}
                   title={task.title}
                   xp_reward={task.reward / 10}
@@ -156,10 +173,7 @@ export const Campaign: FC = () => {
         </div>
       </Container>
 
-      <MDDescriptionBlock
-        content={brandData.description}
-        title="Описание"
-      />
+      <MDDescriptionBlock content={brand.description} title="Описание" />
     </div>
   )
 }

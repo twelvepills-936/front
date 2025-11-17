@@ -1,16 +1,15 @@
 import { useCallback, useMemo } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { viewport } from '@telegram-apps/sdk-react'
 import cx from 'classnames'
-// import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import {
   ADD_CHANNEL_MODAL,
   AddChannelModal,
 } from '@/features/Modals/AddChannelModal/AddChannelModal'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
-import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { deleteChannel } from '@/shared/api'
-// import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import { getChannels, deleteChannel } from '@/shared/api/channels'
+import { CHANNELS_NAMESPACE } from '@/shared/constants/namespaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
@@ -22,15 +21,18 @@ export const Channels = () => {
 
   const { openModal, modalsQueue, closeModal } = useModalQueue()
 
-  // const { t } = useTranslation([HOME_NAMESPACE])
+  const { t } = useTranslation([CHANNELS_NAMESPACE])
 
-  const { user: userInfo, refetchUserInfo } = useUserContext()
+  const { data: channels, refetch: refetchChannels } = useQuery({
+    queryKey: ['channels'],
+    queryFn: getChannels,
+  })
 
   const { mutate: deleteChannelMutate } = useMutation({
     mutationKey: ['deleteChannel'],
     mutationFn: deleteChannel,
     onSuccess: () => {
-      refetchUserInfo()
+      refetchChannels()
     },
   })
 
@@ -51,15 +53,13 @@ export const Channels = () => {
   const handleDeleteChannelClick = useCallback(
     (channelId: string) => {
       // eslint-disable-next-line no-restricted-globals
-      const isSureForDelete = confirm(
-        'Are you sure you want to delete the channel?'
-      )
+      const isSureForDelete = confirm(t('deleteConfirm'))
 
       if (isSureForDelete) {
         deleteChannelMutate(channelId)
       }
     },
-    [deleteChannelMutate]
+    [deleteChannelMutate, t]
   )
 
   return (
@@ -69,10 +69,10 @@ export const Channels = () => {
           [s.full_screen]: viewport.isFullscreen(),
         })}
       >
-        <h1 className={s.title}>Каналы</h1>
+        <h1 className={s.title}>{t('title')}</h1>
 
         <div className={s.channels_wrapper}>
-          {userInfo?.channels.map((channel) => (
+          {channels?.map((channel) => (
             <ChannelCard
               key={channel._id}
               {...channel}
@@ -81,9 +81,9 @@ export const Channels = () => {
           ))}
         </div>
 
-        <Button onClick={handleAddChannelClick}>Добавить канал</Button>
+        <Button onClick={handleAddChannelClick}>{t('addChannel')}</Button>
 
-        <AddChannelModal onAdd={refetchUserInfo} />
+        <AddChannelModal onAdd={refetchChannels} />
       </div>
     </Container>
   )

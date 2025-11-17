@@ -7,6 +7,6 @@ export const AppRoutes = {
   Leaderboard: '/leaderboard',
   Profile: '/profile/:id',
   UserTasks: '/tasks/user',
-  Campaign: '/campaign/:id',
+  Brand: '/brand/:id',
   Task: '/task/:id',
 } as const
