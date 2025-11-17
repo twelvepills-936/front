@@ -29,7 +29,7 @@ FROM nginx:alpine
 # Копируем собранные файлы
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Простая nginx конфигурация
+# Простая nginx конфигураци
 RUN echo 'server { \
     listen 80; \
     root /usr/share/nginx/html; \
@@ -42,4 +42,3 @@ RUN echo 'server { \
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
-
