@@ -19,7 +19,9 @@ export const deleteChannel = async (id: string) => {
   return $api.delete(ChannelsApiRoutes.Channel.replace(':id', id))
 }
 
-export const createChannel = async (channelData: IChannel) => {
+export const createChannel = async (
+  channelData: Omit<IChannel, '_id' | '__v'>
+) => {
   const { data } = await $api.post(ChannelsApiRoutes.Channels, channelData)
   return data
 }

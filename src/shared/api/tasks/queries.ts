@@ -1,3 +1,4 @@
+import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { $api } from '../config'
 import * as ApiTypes from './types'
 
@@ -8,6 +9,9 @@ enum TasksApiRoutes {
   StartTask = '/tasks/:id/start',
   SubmitStep = '/tasks/:id/steps/:stepNumber',
 }
+
+const { initData } = retrieveLaunchParams()
+const userId = initData?.user?.id
 
 export const getBrandTasks = (brandId: string) => {
   return $api.get<ApiTypes.ITask[]>(
@@ -30,18 +34,17 @@ export const getUserTasks = (status?: string) => {
   })
 }
 
-export const startTask = (taskId: string) => {
-  return $api.post<ApiTypes.ITaskSubmission>(
-    TasksApiRoutes.StartTask.replace(':id', taskId)
-  )
-}
-
 export const submitStep = (taskId: string, stepNumber: number, data: any) => {
   return $api.post<ApiTypes.ITaskSubmission>(
     TasksApiRoutes.SubmitStep.replace(':id', taskId).replace(
       ':stepNumber',
       stepNumber.toString()
     ),
-    data
+    data,
+    {
+      params: {
+        userId,
+      },
+    }
   )
 }

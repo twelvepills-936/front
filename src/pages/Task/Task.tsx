@@ -78,8 +78,8 @@ export const Task: FC = () => {
               <NotVerifiedBlock />
             ) : (
               <Submit
-                projectId={taskData.task._id}
-                projectReward={taskData.task.reward}
+                taskId={taskData.task._id}
+                taskReward={taskData.task.reward}
               />
             )}
           </Container>

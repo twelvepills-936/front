@@ -1,11 +1,15 @@
 import { FC, useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
-import { createChannel } from '@/shared/api'
+import { createChannel } from '@/shared/api/channels'
 import CloseIcon from '@/shared/assets/icons/ref_modal-icon.svg'
-import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
+import {
+  CHANNELS_NAMESPACE,
+  COMMON_NAMESPACE,
+} from '@/shared/constants/namespaces'
+import { platforms, platformURLs } from '@/shared/constants/platforms'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import { Select, Option } from '@/shared/ui/Select/Select'
@@ -22,34 +26,38 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const { onClick, onAdd } = props
 
   const [channelName, setChannelName] = useState<string>('')
-  const [linkValue, setLinkValue] = useState<string>('')
-  const [platformType, setPlatformType] = useState<Option | null>(null)
+  const [, setLinkValue] = useState<string>('')
+  const [platformType, setPlatformType] = useState<Option | null>(platforms[0])
   const [type, setType] = useState<string>('Personal blog')
-  const [theme, setTheme] = useState<Option | null>(null)
+  const [, setTheme] = useState<Option | null>(null)
   const [location, setLocation] = useState<Option | null>(null)
 
   const { closeModal } = useModalQueue()
 
   const { initData } = retrieveLaunchParams()
 
-  const { t } = useTranslation([HOME_NAMESPACE])
+  const { t } = useTranslation([CHANNELS_NAMESPACE, COMMON_NAMESPACE])
+
+  const queryClient = useQueryClient()
 
   const { mutate: addChannelMutate, isPending: isChannelAdding } = useMutation({
     mutationKey: ['addChannel'],
     mutationFn: createChannel,
     onSuccess: () => {
-      alert(t('channelSuccessfullyAdded', { ns: HOME_NAMESPACE }))
+      alert(t('common.channelSuccessfullyAdded', { ns: COMMON_NAMESPACE }))
 
       onAdd()
 
-      closeModal(ADD_CHANNEL_MODAL)
+      queryClient.invalidateQueries({ queryKey: ['channels'] })
 
       setChannelName('')
       setLinkValue('')
-      setPlatformType(null)
+      setPlatformType(platforms[0])
       setType('Personal blog')
       setTheme(null)
       setLocation(null)
+
+      closeModal(ADD_CHANNEL_MODAL)
     },
   })
 
@@ -58,43 +66,61 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
       return
     }
 
+    const url =
+      platformURLs[platformType?.value as keyof typeof platformURLs] +
+      channelName
+
     addChannelMutate({
       name: channelName,
-      url: linkValue,
+      url,
       platform: platformType?.value || '',
       type,
-      interests: [theme?.value || ''],
+      interests: ['all'],
       location: location?.value || '',
       ownerId: initData.user.id.toString(),
       language: 'en',
     })
   }
 
+  const handleClose = () => {
+    setPlatformType(platforms[0])
+    onClick?.()
+    closeModal(ADD_CHANNEL_MODAL)
+  }
+
   return (
     <Modal hapticOnClose={false} name={ADD_CHANNEL_MODAL} withHapticFeedback>
       <div className={s.wrapper}>
         <div className={s.content}>
-          <p className={s.title}>Новый канал</p>
+          <p className={s.title}>
+            {t('addChannelModal.title', { ns: CHANNELS_NAMESPACE })}
+          </p>
         </div>
         <div className={s.types}>
           <div className={s.card}>
             <div className={s.type_item}>
-              <span className={s.title_item}>Логин</span>
+              <span className={s.title_item}>
+                {t('addChannelModal.socialNetwork', { ns: CHANNELS_NAMESPACE })}
+              </span>
+              <Select
+                onChange={(value) => setPlatformType(value)}
+                options={platforms}
+                placeholder={t('common.platform', { ns: COMMON_NAMESPACE })}
+                value={platformType}
+              />
+            </div>
+
+            <div className={s.line} />
+
+            <div className={s.type_item}>
+              <span className={s.title_item}>
+                {t('addChannelModal.login', { ns: CHANNELS_NAMESPACE })}
+              </span>
               <input
                 className={s.form_input}
                 onChange={(evt) => setChannelName(evt.target.value)}
-                placeholder={t('name', { ns: HOME_NAMESPACE })}
+                placeholder={t('common.name', { ns: COMMON_NAMESPACE })}
                 value={channelName}
-              />
-            </div>
-            <div className={s.line} />
-            <div className={s.type_item}>
-              <span className={s.title_item}>Социальная сеть</span>
-              <Select
-                onChange={(value) => setPlatformType(value)}
-                options={[]}
-                placeholder={t('platform', { ns: HOME_NAMESPACE })}
-                value={platformType}
               />
             </div>
           </div>
@@ -102,16 +128,10 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
 
         <Button className={s.add_btn} onClick={addChannelClick}>
           {isChannelAdding
-            ? t('loading', { ns: HOME_NAMESPACE })
-            : 'Добавить канал'}
+            ? t('common.loading', { ns: COMMON_NAMESPACE })
+            : t('addChannel', { ns: CHANNELS_NAMESPACE })}
         </Button>
-        <div
-          className={s.close_btn}
-          onClick={() => {
-            onClick?.()
-            closeModal(ADD_CHANNEL_MODAL)
-          }}
-        >
+        <div className={s.close_btn} onClick={handleClose}>
           <CloseIcon />
         </div>
       </div>

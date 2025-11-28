@@ -3,7 +3,7 @@ import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
 import { CampaignCard } from '@/pages/Home/components/CampaignCard/CampaignCard'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { getBrands, IBrand } from '@/shared/api/brands/queries'
+import { getBrands, IBrand } from '@/shared/api/brands'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import {

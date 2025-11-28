@@ -23,6 +23,11 @@
     "selectButton": "Select channel",
     "createNew": "Create new channel",
     "newChannel": "+ New channel"
+  },
+  "addChannelModal": {
+    "title": "New Channel",
+    "socialNetwork": "Social Network",
+    "login": "Login"
   }
 }
 

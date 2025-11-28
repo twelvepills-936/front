@@ -1,4 +1,6 @@
 import { FC, useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { getUserTasks } from '@/shared/api/tasks'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Container } from '@/shared/ui/Container/Container'
 import { Tabs } from '@/shared/ui/Tabs/Tabs'
@@ -25,6 +27,13 @@ export const UserTasks: FC = () => {
   useBackButton()
 
   const [activeTab, setActiveTab] = useState(tabsData[0])
+
+  const { data: userTasks } = useQuery({
+    queryKey: ['userTasks', activeTab.value],
+    queryFn: () => getUserTasks(activeTab.value),
+  })
+
+  console.log(userTasks)
 
   const currentTasks = useMemo(() => {
     return USER_TASKS.filter((task) => task.status === activeTab.value)

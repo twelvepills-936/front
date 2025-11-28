@@ -1,11 +1,12 @@
 import { FC } from 'react'
 import classNames from 'classnames'
+import { ITaskStep } from '@/shared/api/tasks'
 import s from './StepTabs.module.scss'
 import { rejected_statuses } from '../Submit/constants'
 
 type StepTabsProps = {
   currentStep: number
-  steps: string[]
+  steps: ITaskStep[]
   setCurrentStep: (step: number) => void
   status: string
 }
@@ -17,7 +18,7 @@ export const StepTabs: FC<StepTabsProps> = (props) => {
 
   return (
     <div className={s.tabsWrapper}>
-      {steps.map((step, idx) => {
+      {steps.map(({ title }, idx) => {
         const isCurrent = currentStep === idx + 1
         const isCompleted = currentStep > idx + 1
         // const isError = currentStep === 3 && index === 2
@@ -32,7 +33,7 @@ export const StepTabs: FC<StepTabsProps> = (props) => {
               [s.success]: isCompleted || status === 'approved',
             })}
           >
-            {idx + 1}. {step}
+            {idx + 1}. {title}
           </div>
         )
       })}

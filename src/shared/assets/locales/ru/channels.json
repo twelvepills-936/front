@@ -23,6 +23,11 @@
     "selectButton": "Выбрать канал",
     "createNew": "Создать новый канал",
     "newChannel": "+ Новый канал"
+  },
+  "addChannelModal": {
+    "title": "Новый канал",
+    "socialNetwork": "Социальная сеть",
+    "login": "Логин"
   }
 }
 

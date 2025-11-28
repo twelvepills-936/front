@@ -42,8 +42,6 @@ export const usePlatforms = () => {
     },
   ]
 }
-
-// Для обратной совместимости
 export const projectTypeTabs = [
   {
     label: 'Brands',

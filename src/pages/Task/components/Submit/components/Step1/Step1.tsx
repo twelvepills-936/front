@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react'
+import { FC, useCallback, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
@@ -8,8 +8,8 @@ import {
 } from '@/features/Modals/AddChannelModal/AddChannelModal'
 import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { createProposal, updateProposalChannel } from '@/shared/api'
-import { IChannel } from '@/shared/api/types'
+import { IChannel } from '@/shared/api/channels'
+import { submitStep } from '@/shared/api/tasks'
 import TestAvatar from '@/shared/assets/images/test-avatar.png'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
@@ -18,96 +18,62 @@ import s from './Step1.module.scss'
 
 interface Step1Props {
   channels: IChannel[]
-  selectedChannel: IChannel | null
-  onChannelSelect: (channel: IChannel) => void
   onCreate: () => void
   isTryedAgain: boolean
   proposalId?: string
 }
 
 export const Step1: FC<Step1Props> = (props) => {
-  const {
-    channels,
-    selectedChannel,
-    onChannelSelect,
-    onCreate,
-    isTryedAgain,
-    proposalId,
-  } = props
+  const { channels, onCreate } = props
+
+  const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
 
   const { t } = useTranslation(TASK_NAMESPACE)
 
-  const { id: projectId } = useParams()
+  const { id: taskId } = useParams()
 
   const { user } = useUserContext()
 
   const { openModal } = useModalQueue()
 
-  const { mutate: createProposalMutate, isPending: isCreatingProposal } =
-    useMutation({
-      mutationKey: ['createProposal'],
-      mutationFn: createProposal,
+  const { mutate: submitStepMutate, isPending: isSubmittingStep } = useMutation(
+    {
+      mutationKey: ['submitStep'],
+      mutationFn: ({ stepNumber, data }: { stepNumber: number; data: any }) =>
+        submitStep(taskId!, stepNumber, data),
       onSuccess: () => {
         onCreate()
       },
-    })
-
-  const {
-    mutate: updateProposalChannelMutate,
-    isPending: isUpdatingProposalChannel,
-  } = useMutation({
-    mutationKey: ['updateProposalChannel'],
-    mutationFn: updateProposalChannel,
-    onSuccess: () => {
-      onCreate()
-    },
-  })
+    }
+  )
 
   const handleCreateNewChannel = () => {
     openModal(ADD_CHANNEL_MODAL)
   }
 
   const handleCreateProposal = useCallback(() => {
-    if (!selectedChannel || !user || !projectId) {
+    if (!selectedChannel || !user || !taskId) {
       return
     }
 
-    if (proposalId && isTryedAgain) {
-      updateProposalChannelMutate({
-        id: proposalId,
-        channelId: selectedChannel._id,
-      })
-
-      return
-    }
-
-    createProposalMutate({
-      projectId,
-      channelId: selectedChannel._id,
-      initiatorId: user?._id,
+    submitStepMutate({
+      stepNumber: 1,
+      data: {
+        channelId: selectedChannel?._id,
+      },
     })
-  }, [
-    createProposalMutate,
-    isTryedAgain,
-    projectId,
-    proposalId,
-    selectedChannel,
-    updateProposalChannelMutate,
-    user,
-  ])
+  }, [selectedChannel, user, taskId, submitStepMutate])
 
   return (
     <div className={s.step_content}>
       <h2 className={s.title}>{t('step1.title')}</h2>
-      <p className={s.sub_title}>
-        {t('step1.description')}
-      </p>
+      <p className={s.sub_title}>{t('step1.description')}</p>
       <div className={s.projects}>
         {channels.map((channel) => (
           <ProjectSelect
             key={channel._id}
             avatar={TestAvatar}
-            onClick={() => onChannelSelect(channel)}
+            onClick={() => setSelectedChannel(channel)}
             platform={channel.platform}
             projectName={channel.name}
             selected={channel._id === selectedChannel?._id}
@@ -122,7 +88,7 @@ export const Step1: FC<Step1Props> = (props) => {
         <div className={s.btn_block}>
           <Button
             className={s.send_btn}
-            isLoading={isCreatingProposal || isUpdatingProposalChannel}
+            isLoading={isSubmittingStep}
             onClick={handleCreateProposal}
           >
             {t('step1.selectChannelButton')}
