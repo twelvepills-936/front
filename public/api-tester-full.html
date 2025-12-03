@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester - All Endpoints</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        textarea {
+            font-family: 'Courier New', monospace;
+            min-height: 100px;
+            resize: vertical;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+        .btn-get {
+            background: #4CAF50;
+            color: white;
+        }
+        .btn-get:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        .btn-post {
+            background: #2196F3;
+            color: white;
+        }
+        .btn-post:hover {
+            background: #0b7dda;
+            transform: translateY(-2px);
+        }
+        .btn-put {
+            background: #FF9800;
+            color: white;
+        }
+        .btn-put:hover {
+            background: #e68900;
+            transform: translateY(-2px);
+        }
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+        }
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        .response-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .error {
+            border-left-color: #f44336;
+        }
+        .success {
+            border-left-color: #4CAF50;
+        }
+        .method-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        .method-get { background: #4CAF50; color: white; }
+        .method-post { background: #2196F3; color: white; }
+        .method-put { background: #FF9800; color: white; }
+        .method-delete { background: #f44336; color: white; }
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #666;
+        }
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        .info-box strong {
+            color: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 API Endpoint Tester</h1>
+        <p class="subtitle">Тестирование всех API эндпоинтов фронтенда</p>
+
+        <div class="info-box">
+            <strong>ℹ️ Информация:</strong><br>
+            API Base URL: <code>http://localhost:8000/api</code><br>
+            Auth Token: <code>Bearer test-admin-token-12345</code><br>
+            User ID (mock): <code id="currentUserId">99281933</code>
+        </div>
+
+        <!-- TASKS -->
+        <div class="section">
+            <div class="section-title">📋 Tasks API</div>
+            
+            <div class="input-group">
+                <label>Task ID:</label>
+                <input type="text" id="taskId" value="692afc885952b6263b30b1b5" placeholder="Task ID">
+            </div>
+            
+            <div class="input-group">
+                <label>Brand ID:</label>
+                <input type="text" id="brandId" value="692afc885952b6263b30b1b3" placeholder="Brand ID">
+            </div>
+            
+            <div class="input-group">
+                <label>User ID:</label>
+                <input type="text" id="userId" value="99281933" placeholder="User ID">
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-get" onclick="testGetTask()">
+                    <span class="method-badge method-get">GET</span>
+                    Get Task
+                </button>
+                <button class="btn-get" onclick="testGetBrandTasks()">
+                    <span class="method-badge method-get">GET</span>
+                    Get Brand Tasks
+                </button>
+                <button class="btn-get" onclick="testGetUserTasks()">
+                    <span class="method-badge method-get">GET</span>
+                    Get User Tasks
+                </button>
+            </div>
+
+            <div class="input-group" style="margin-top: 20px;">
+                <label>Step Number (1-3):</label>
+                <input type="number" id="stepNumber" value="1" min="1" max="3">
+            </div>
+
+            <div class="input-group">
+                <label>Step Data (JSON):</label>
+                <textarea id="stepData" placeholder='{"channelId": "507f1f77bcf86cd799439011"}'>{"channelId": "507f1f77bcf86cd799439011"}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-post" onclick="testSubmitStep()">
+                    <span class="method-badge method-post">POST</span>
+                    Submit Step
+                </button>
+            </div>
+
+            <div id="tasksResponse" class="response" style="display:none;">
+                <div class="response-title">Response:</div>
+                <pre id="tasksResponseContent"></pre>
+            </div>
+        </div>
+
+        <!-- CHANNELS -->
+        <div class="section">
+            <div class="section-title">📺 Channels API</div>
+            
+            <div class="input-group">
+                <label>Channel ID:</label>
+                <input type="text" id="channelId" placeholder="Channel ID">
+            </div>
+
+            <div class="button-group">
+                <button class="btn-get" onclick="testGetChannels()">
+                    <span class="method-badge method-get">GET</span>
+                    Get All Channels
+                </button>
+            </div>
+
+            <div class="input-group" style="margin-top: 20px;">
+                <label>New Channel Data (JSON):</label>
+                <textarea id="channelData" placeholder='{"name": "Test Channel", "platform": "telegram", ...}'>{"name": "Test Channel", "platform": "telegram", "username": "@testchannel", "link": "https://t.me/testchannel", "subscribers": 1000, "verified": true}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-post" onclick="testCreateChannel()">
+                    <span class="method-badge method-post">POST</span>
+                    Create Channel
+                </button>
+                <button class="btn-put" onclick="testUpdateChannel()">
+                    <span class="method-badge method-put">PUT</span>
+                    Update Channel
+                </button>
+                <button class="btn-delete" onclick="testDeleteChannel()">
+                    <span class="method-badge method-delete">DELETE</span>
+                    Delete Channel
+                </button>
+            </div>
+
+            <div id="channelsResponse" class="response" style="display:none;">
+                <div class="response-title">Response:</div>
+                <pre id="channelsResponseContent"></pre>
+            </div>
+        </div>
+
+        <!-- BRANDS -->
+        <div class="section">
+            <div class="section-title">🏢 Brands API</div>
+            
+            <div class="input-group">
+                <label>Brand ID:</label>
+                <input type="text" id="brandIdGet" value="692afc885952b6263b30b1b3" placeholder="Brand ID">
+            </div>
+
+            <div class="input-group">
+                <label>Platform Filter:</label>
+                <select id="brandPlatform">
+                    <option value="">All</option>
+                    <option value="Telegram">Telegram</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="YouTube">YouTube</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-get" onclick="testGetBrands()">
+                    <span class="method-badge method-get">GET</span>
+                    Get All Brands
+                </button>
+                <button class="btn-get" onclick="testGetBrand()">
+                    <span class="method-badge method-get">GET</span>
+                    Get Brand
+                </button>
+                <button class="btn-post" onclick="testSaveBrand()">
+                    <span class="method-badge method-post">POST</span>
+                    Save Brand
+                </button>
+                <button class="btn-post" onclick="testUnsaveBrand()">
+                    <span class="method-badge method-post">POST</span>
+                    Unsave Brand
+                </button>
+            </div>
+
+            <div id="brandsResponse" class="response" style="display:none;">
+                <div class="response-title">Response:</div>
+                <pre id="brandsResponseContent"></pre>
+            </div>
+        </div>
+
+        <!-- USER -->
+        <div class="section">
+            <div class="section-title">👤 User API</div>
+            
+            <div class="button-group">
+                <button class="btn-get" onclick="testGetUser()">
+                    <span class="method-badge method-get">GET</span>
+                    Get User Info
+                </button>
+                <button class="btn-get" onclick="testCheckRegistration()">
+                    <span class="method-badge method-get">GET</span>
+                    Check Registration
+                </button>
+            </div>
+
+            <div id="userResponse" class="response" style="display:none;">
+                <div class="response-title">Response:</div>
+                <pre id="userResponseContent"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        const AUTH_TOKEN = 'Bearer test-admin-token-12345';
+
+        function makeRequest(method, url, body = null, responseElementId) {
+            const options = {
+                method: method,
+                headers: {
+                    'Authorization': AUTH_TOKEN,
+                    'Content-Type': 'application/json'
+                }
+            };
+
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+
+            const responseDiv = document.getElementById(responseElementId);
+            const responseContent = document.getElementById(responseElementId + 'Content');
+            
+            responseDiv.style.display = 'block';
+            responseDiv.className = 'response';
+            responseContent.textContent = 'Loading...';
+
+            console.log(`${method} ${url}`, body || '');
+
+            fetch(url, options)
+                .then(async response => {
+                    const data = await response.json();
+                    responseDiv.className = response.ok ? 'response success' : 'response error';
+                    responseContent.textContent = JSON.stringify(data, null, 2);
+                    console.log('Response:', data);
+                })
+                .catch(error => {
+                    responseDiv.className = 'response error';
+                    responseContent.textContent = `Error: ${error.message}`;
+                    console.error('Error:', error);
+                });
+        }
+
+        // TASKS
+        function testGetTask() {
+            const taskId = document.getElementById('taskId').value;
+            const userId = document.getElementById('userId').value;
+            makeRequest('GET', `${API_BASE}/tasks/${taskId}?userId=${userId}`, null, 'tasksResponse');
+        }
+
+        function testGetBrandTasks() {
+            const brandId = document.getElementById('brandId').value;
+            makeRequest('GET', `${API_BASE}/tasks/brand/${brandId}`, null, 'tasksResponse');
+        }
+
+        function testGetUserTasks() {
+            makeRequest('GET', `${API_BASE}/tasks/user/list`, null, 'tasksResponse');
+        }
+
+        function testSubmitStep() {
+            const taskId = document.getElementById('taskId').value;
+            const userId = document.getElementById('userId').value;
+            const stepNumber = document.getElementById('stepNumber').value;
+            const stepData = JSON.parse(document.getElementById('stepData').value);
+            
+            makeRequest('POST', `${API_BASE}/tasks/${taskId}/steps/${stepNumber}?userId=${userId}`, stepData, 'tasksResponse');
+        }
+
+        // CHANNELS
+        function testGetChannels() {
+            makeRequest('GET', `${API_BASE}/channels`, null, 'channelsResponse');
+        }
+
+        function testCreateChannel() {
+            const channelData = JSON.parse(document.getElementById('channelData').value);
+            makeRequest('POST', `${API_BASE}/channels`, channelData, 'channelsResponse');
+        }
+
+        function testUpdateChannel() {
+            const channelId = document.getElementById('channelId').value;
+            if (!channelId) {
+                alert('Please enter Channel ID');
+                return;
+            }
+            const channelData = JSON.parse(document.getElementById('channelData').value);
+            makeRequest('PUT', `${API_BASE}/channels/${channelId}`, channelData, 'channelsResponse');
+        }
+
+        function testDeleteChannel() {
+            const channelId = document.getElementById('channelId').value;
+            if (!channelId) {
+                alert('Please enter Channel ID');
+                return;
+            }
+            if (confirm('Are you sure you want to delete this channel?')) {
+                makeRequest('DELETE', `${API_BASE}/channels/${channelId}`, null, 'channelsResponse');
+            }
+        }
+
+        // BRANDS
+        function testGetBrands() {
+            const platform = document.getElementById('brandPlatform').value;
+            const params = platform ? `?platform=${platform}` : '';
+            makeRequest('GET', `${API_BASE}/brands${params}`, null, 'brandsResponse');
+        }
+
+        function testGetBrand() {
+            const brandId = document.getElementById('brandIdGet').value;
+            makeRequest('GET', `${API_BASE}/brands/${brandId}`, null, 'brandsResponse');
+        }
+
+        function testSaveBrand() {
+            const brandId = document.getElementById('brandIdGet').value;
+            makeRequest('POST', `${API_BASE}/brands/${brandId}/save`, {}, 'brandsResponse');
+        }
+
+        function testUnsaveBrand() {
+            const brandId = document.getElementById('brandIdGet').value;
+            makeRequest('POST', `${API_BASE}/brands/${brandId}/unsave`, {}, 'brandsResponse');
+        }
+
+        // USER
+        function testGetUser() {
+            makeRequest('GET', `${API_BASE}/general/user`, null, 'userResponse');
+        }
+
+        function testCheckRegistration() {
+            makeRequest('GET', `${API_BASE}/general/checkUserRegistration`, null, 'userResponse');
+        }
+    </script>
+</body>
+</html>
+

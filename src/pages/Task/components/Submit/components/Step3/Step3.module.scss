@@ -1,15 +1,15 @@
-@import '@scss/variables';
+﻿@import '@scss/variables';
 
 .step_content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
 }
 
 .info_wrapper {
+  gap: 4px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 .title {
@@ -25,124 +25,80 @@
   color: var(--text-secondary);
 }
 
-.reward {
+.erid_wrapper {
   display: flex;
-  justify-content: space-between;
+  gap: 12px;
   align-items: center;
-  padding: 16px;
+}
+
+.erid_block {
+  flex: 1;
+  padding: 12px 16px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+  background: $BG_SECONDARY_COLOR;
+  word-break: break-all;
+}
+
+.erid_btn {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+  cursor: pointer;
   background: var(--bg-primary);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--bg-secondary);
+  }
 }
 
-.reward_left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.reward_info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.reward_name {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--text-primary);
-}
-
-.reward_date {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-secondary);
-}
-
-.reward_right {
+.input_wrapper {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-
-.price {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 28px;
-  color: var(--text-primary);
-}
-
-.status {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-secondary);
-}
-
-.errors {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.error {
-  display: flex;
-  align-items: center;
   gap: 8px;
+}
+
+.label {
   font-size: 16px;
+  font-weight: 600;
   line-height: 24px;
   color: var(--text-primary);
 }
 
-.errors_line {
-  height: 1px;
-  background: var(--border-color);
+.input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+  background: $BG_SECONDARY_COLOR;
+  outline: none;
+
+  &::placeholder {
+    color: $HINT_COLOR;
+  }
 }
 
 .btn_block {
   display: flex;
-  align-items: center;
   flex-direction: column;
   gap: 8px;
-}
-
-.erid_wrapper {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-height: 44px;
-}
-
-.erid_block {
-  border-radius: 10px;
-  padding: 11px 16px;
-  background-color: $BG_SECONDARY_COLOR;
-  font-size: 17px;
-  font-weight: 400;
-  color: $HINT_COLOR;
-  width: 70%;
-  height: 44px;
-  display: flex;
   align-items: center;
 }
 
-.erid_btn {
-  border: none;
-  outline: none;
-  background: $BUTTON_COLOR;
-  cursor: pointer;
-  font-size: 17px;
-  font-weight: 590;
-  color: $BUTTON_TEXT_COLOR;
-  padding: 11px 12px;
-  border-radius: 12px;
-  height: 44px;
-}
-
-.cancel_btn,
 .try_btn {
   width: 100%;
-  padding: 14px;
+  padding: 14px 16px;
 }
 
 .deadline_message {

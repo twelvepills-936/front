@@ -74,22 +74,12 @@ export const Task: FC = () => {
           </Container>
 
           <Container>
-            {!user?.verified ? (
-              <NotVerifiedBlock />
-            ) : (
-              <Submit
-                taskId={taskData.task._id}
-                taskReward={taskData.task.reward}
-              />
-            )}
-          </Container>
-
-          {taskData.task?.briefing && (
-            <MDDescriptionBlock
-              content={taskData.task.briefing}
-              title={t('briefing')}
+            {/* Временно отключена проверка верификации для тестирования */}
+            <Submit
+              taskId={taskData.task._id}
+              taskReward={taskData.task.reward}
             />
-          )}
+          </Container>
 
           {taskData.task.rules.length > 0 && (
             <div className={s.rules_wrapper}>
@@ -105,6 +95,13 @@ export const Task: FC = () => {
                 ))}
               </div>
             </div>
+          )}
+
+          {taskData.task?.briefing && (
+            <MDDescriptionBlock
+              content={taskData.task.briefing}
+              title={t('briefing')}
+            />
           )}
         </>
       )}

@@ -99,31 +99,13 @@ export const createProposal = async (
   return data
 }
 
-export const updateProposalAttachments = async (
-  id: string,
-  attachments: UpdateProposalAttachmentsParams
-) => {
-  const formData = new FormData()
+// Deprecated: Use submitStep from tasks API instead
+// export const updateProposalAttachments = async (
+//   id: string,
+//   attachments: UpdateProposalAttachmentsParams
+// ) => { ... }
 
-  formData.append('text', attachments.text)
-
-  attachments.files.forEach((file) => {
-    formData.append('files', file)
-  })
-
-  const { data } = await $api.post(
-    ApiRoutes.ProposalAttachments.replace(':id', id),
-    formData,
-    {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    }
-  )
-
-  return data
-}
-
+// Deprecated: Use submitStep(taskId, 3, { postUrl, notes }) instead
 export const publishProposal = async (id: string) => {
   const { data } = await $api.post(ApiRoutes.ProposalPublish.replace(':id', id))
 

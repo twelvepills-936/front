@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react'
+import { FC, useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import classNames from 'classnames'
 import dayjs from 'dayjs'
@@ -33,6 +33,7 @@ interface SubmitProps {
 
 export const Submit: FC<SubmitProps> = (props) => {
   const { taskId } = props
+  const { t } = useTranslation(TASK_NAMESPACE)
 
   const translatedSteps = useTranslatedSteps()
 
@@ -59,8 +60,14 @@ export const Submit: FC<SubmitProps> = (props) => {
       return 1
     }
 
-    return getCurrentStep(task?.submission?.status)
-  }, [task?.submission?.status])
+    // Use activeStep from submission
+    return task?.submission?.activeStep || 1
+  }, [task?.submission?.status, task?.submission?.activeStep])
+
+  // Sync local step with currentStep from submission
+  useEffect(() => {
+    setStep(currentStep)
+  }, [currentStep])
 
   return (
     <div
@@ -72,20 +79,55 @@ export const Submit: FC<SubmitProps> = (props) => {
     >
       <div className={s.wrapper}>
         <StepTabs
-          currentStep={currentStep}
+          currentStep={step}
           setCurrentStep={setStep}
           status={taskSubmission?.status || ''}
           steps={taskData?.steps || []}
         />
         <div className={s.content}>
-          <Step1
-            channels={channels || []}
-            isTryedAgain={false}
-            onCreate={() => {}}
-            proposalId={undefined}
-          />
+          {step === 1 && (
+            <Step1
+              channels={channels || []}
+              isTryedAgain={false}
+              onCreate={refetchTask}
+              proposalId={taskSubmission?._id}
+            />
+          )}
+          {step === 2 && (
+            <Step2
+              deadline={taskData?.deadline}
+              onUpdateAttachments={refetchTask}
+              proposalId={taskSubmission?._id || ''}
+            />
+          )}
+          {step === 3 && (
+            <Step3
+              deadline={taskData?.deadline}
+              erid={taskSubmission?.steps_data[1]?.data?.erid}
+              onPublish={refetchTask}
+              onPreviousStep={handlePreviousStep}
+              projectReward={taskData?.reward || 0}
+              proposalId={taskSubmission?._id || ''}
+              status={taskSubmission?.status || ''}
+            />
+          )}
+          {taskSubmission?.status === 'pending_review' && (
+            <WaitingStep onCancel={refetchTask} proposalId={taskSubmission?._id} message={t('waitingStep.description')} />
+          )}
+          {taskSubmission?.status === 'rejected' && (
+            <RejectedStep
+              onTryAgain={() => {
+                refetchTask()
+                setStep(1)
+              }}
+              reason={taskSubmission?.steps_data[step - 1]?.rejection_reason}
+            />
+          )}
+          {taskSubmission?.status === 'completed' && <ApprovedStep />}
         </div>
       </div>
     </div>
   )
 }
+
+

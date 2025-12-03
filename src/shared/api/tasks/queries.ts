@@ -1,4 +1,4 @@
-import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
+﻿import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { $api } from '../config'
 import * as ApiTypes from './types'
 
@@ -6,7 +6,6 @@ enum TasksApiRoutes {
   GetBrandTasks = '/tasks/brand/:id',
   GetTask = '/tasks/:id',
   GetUserTasks = '/tasks/user/list',
-  StartTask = '/tasks/:id/start',
   SubmitStep = '/tasks/:id/steps/:stepNumber',
 }
 
@@ -23,7 +22,11 @@ export const getTask = async (taskId: string) => {
   const { data } = await $api.get<{
     task: ApiTypes.ITask
     submission: ApiTypes.ITaskSubmission | null
-  }>(TasksApiRoutes.GetTask.replace(':id', taskId))
+  }>(TasksApiRoutes.GetTask.replace(':id', taskId), {
+    params: {
+      userId,
+    },
+  })
 
   return data
 }
@@ -34,17 +37,46 @@ export const getUserTasks = (status?: string) => {
   })
 }
 
-export const submitStep = (taskId: string, stepNumber: number, data: any) => {
-  return $api.post<ApiTypes.ITaskSubmission>(
+export const submitStep = async (taskId: string, stepNumber: number, data: any) => {
+  const config: any = {
+    params: {
+      userId,
+    },
+  }
+  
+  // If data is FormData, let axios handle Content-Type automatically
+  // Otherwise, ensure JSON content type
+  if (!(data instanceof FormData)) {
+    config.headers = {
+      'Content-Type': 'application/json',
+    }
+  }
+  
+  const { data: response } = await $api.post<ApiTypes.ITaskSubmission>(
     TasksApiRoutes.SubmitStep.replace(':id', taskId).replace(
       ':stepNumber',
       stepNumber.toString()
     ),
     data,
+    config
+  )
+  
+  return response
+}
+
+
+export const cancelStep = async (taskId: string, stepNumber: number) => {
+  const { data: response } = await $api.delete<ApiTypes.ITaskSubmission>(
+    TasksApiRoutes.CancelStep.replace(':id', taskId).replace(
+      ':stepNumber',
+      stepNumber.toString()
+    ),
     {
       params: {
         userId,
       },
     }
   )
+
+  return response
 }

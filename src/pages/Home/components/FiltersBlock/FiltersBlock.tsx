@@ -18,6 +18,7 @@ export const FiltersBlock: FC<FiltersBlockProps> = (props) => {
       <div className={s.tabs_wrapper}>
         {projectTypeTabs.map((tab) => (
           <div
+            key={tab.value}
             className={`${s.project_tab} ${projectType === tab.value ? s.active : s.inactive}`}
             onClick={() => onProjectTypeChange(tab.value)}
           >
@@ -29,6 +30,7 @@ export const FiltersBlock: FC<FiltersBlockProps> = (props) => {
       <div className={s.platforms_wrapper}>
         {platforms.map((platform) => (
           <div
+            key={platform.value}
             className={`${s.platform_tab} ${platform.value === activePlatform ? s.active : s.inactive}`}
             onClick={() => {
               onPlatformChange(

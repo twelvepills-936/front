@@ -12,15 +12,21 @@ type StepTabsProps = {
 }
 
 export const StepTabs: FC<StepTabsProps> = (props) => {
-  const { currentStep, steps, status } = props
+  const { currentStep, steps, status, setCurrentStep } = props
 
   const isRejectedStatus = rejected_statuses.includes(status)
+
+  const handleTabClick = (stepNumber: number) => {
+    // Allow switching between steps
+    setCurrentStep(stepNumber)
+  }
 
   return (
     <div className={s.tabsWrapper}>
       {steps.map(({ title }, idx) => {
-        const isCurrent = currentStep === idx + 1
-        const isCompleted = currentStep > idx + 1
+        const stepNumber = idx + 1
+        const isCurrent = currentStep === stepNumber
+        const isCompleted = currentStep > stepNumber
         // const isError = currentStep === 3 && index === 2
         // const isSuccess = currentStep === 4
 
@@ -32,8 +38,10 @@ export const StepTabs: FC<StepTabsProps> = (props) => {
               [s.error]: isCurrent && isRejectedStatus,
               [s.success]: isCompleted || status === 'approved',
             })}
+            onClick={() => handleTabClick(stepNumber)}
+            style={{ cursor: 'pointer' }}
           >
-            {idx + 1}. {title}
+            {stepNumber}. {title}
           </div>
         )
       })}

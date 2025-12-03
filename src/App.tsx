@@ -37,8 +37,9 @@ export function App() {
             <I18nextProvider
               defaultNS={COMMON_NAMESPACE}
               i18n={i18n}
-            ></I18nextProvider>
+            >
             <RoutesConfig />
+            </I18nextProvider>
           </ModalQueueProvider>
         </UserProvider>
       </QueryClientProvider>

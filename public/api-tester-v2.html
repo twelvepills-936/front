@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Получение тестовых данных</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        .success-box {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+        }
+        .warning-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .data-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #dee2e6;
+        }
+        .data-card h3 {
+            margin-top: 0;
+            color: #333;
+            font-size: 16px;
+        }
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .data-item:last-child {
+            border-bottom: none;
+        }
+        .data-label {
+            font-weight: bold;
+            color: #666;
+        }
+        .data-value {
+            font-family: monospace;
+            color: #333;
+            word-break: break-all;
+        }
+        .copy-btn {
+            background: #28a745;
+            padding: 5px 15px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .copy-btn:hover {
+            background: #218838;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            border: 1px solid #dee2e6;
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0,0,0,.1);
+            border-radius: 50%;
+            border-top-color: #007bff;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Получение тестовых данных</h1>
+        <p style="color: #666;">Этот инструмент поможет вам получить taskId, userId и другие данные для тестирования API</p>
+        
+        <div class="success-box">
+            <h3 style="margin-top:0;">✅ Известные данные из кода:</h3>
+            <div class="data-item">
+                <span class="data-label">User ID (mock):</span>
+                <span class="data-value">
+                    99281932
+                    <button class="copy-btn" onclick="copyToClipboard('99281932')">Копировать</button>
+                </span>
+            </div>
+            <div class="data-item">
+                <span class="data-label">Auth Token (dev):</span>
+                <span class="data-value">
+                    Bearer test-admin-token-12345
+                    <button class="copy-btn" onclick="copyToClipboard('Bearer test-admin-token-12345')">Копировать</button>
+                </span>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <strong>ℹ️ Аутентификация:</strong><br>
+            Все запросы автоматически отправляются с тестовым токеном <code>Bearer test-admin-token-12345</code><br>
+            <small>(проверка signature отключена на бэкенде для тестирования)</small>
+        </div>
+
+        <div class="form-group">
+            <label for="apiUrl">API Base URL:</label>
+            <input type="text" id="apiUrl" value="http://localhost:8000/api" placeholder="http://localhost:8000/api">
+        </div>
+
+        <div class="form-group">
+            <label for="userId">User ID (для запросов):</label>
+            <input type="text" id="userId" value="99281932" placeholder="99281932">
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>1️⃣ Получить список брендов</h2>
+        <button onclick="getBrands()">🏢 Загрузить бренды</button>
+        <div id="brandsResult"></div>
+    </div>
+
+    <div class="container">
+        <h2>2️⃣ Получить задачи бренда</h2>
+        <div class="form-group">
+            <label for="brandId">Brand ID:</label>
+            <input type="text" id="brandId" placeholder="Вставьте ID бренда из списка выше">
+        </div>
+        <button onclick="getBrandTasks()">📋 Загрузить задачи бренда</button>
+        <div id="tasksResult"></div>
+    </div>
+
+    <div class="container">
+        <h2>3️⃣ Получить задачи пользователя</h2>
+        <button onclick="getUserTasks()">👤 Мои задачи</button>
+        <div id="userTasksResult"></div>
+    </div>
+
+    <div class="container">
+        <h2>4️⃣ Получить детали задачи</h2>
+        <div class="form-group">
+            <label for="taskId">Task ID:</label>
+            <input type="text" id="taskId" placeholder="Вставьте ID задачи">
+        </div>
+        <button onclick="getTaskDetails()">📝 Получить детали</button>
+        <div id="taskDetailsResult"></div>
+    </div>
+
+    <div class="container">
+        <h2>5️⃣ Получить каналы пользователя</h2>
+        <button onclick="getUserChannels()">📢 Мои каналы</button>
+        <div id="channelsResult"></div>
+    </div>
+
+    <script>
+        function getApiUrl() {
+            return document.getElementById('apiUrl').value;
+        }
+
+        function getUserId() {
+            return document.getElementById('userId').value;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Скопировано: ' + text);
+            });
+        }
+
+        function showLoading(elementId) {
+            document.getElementById(elementId).innerHTML = '<div class="loading"></div> Загрузка...';
+        }
+
+        function showError(elementId, error) {
+            document.getElementById(elementId).innerHTML = `
+                <div class="warning-box">
+                    <strong>❌ Ошибка:</strong><br>
+                    ${error.message || error}
+                    <br><br>
+                    <small>Проверьте, что бэкенд запущен на ${getApiUrl()}</small>
+                </div>
+            `;
+        }
+
+        async function getBrands() {
+            const resultDiv = document.getElementById('brandsResult');
+            showLoading('brandsResult');
+
+            try {
+                const response = await fetch(`${getApiUrl()}/brands`, {
+                    headers: {
+                        'Authorization': 'Bearer test-admin-token-12345'
+                    }
+                });
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.message || 'Ошибка загрузки');
+
+                if (!data || data.length === 0) {
+                    resultDiv.innerHTML = '<div class="warning-box">📭 Брендов не найдено</div>';
+                    return;
+                }
+
+                let html = '<div class="grid">';
+                data.forEach(brand => {
+                    html += `
+                        <div class="data-card">
+                            <h3>🏢 ${brand.name || 'Без названия'}</h3>
+                            <div class="data-item">
+                                <span class="data-label">ID:</span>
+                                <span class="data-value">
+                                    ${brand._id}
+                                    <button class="copy-btn" onclick="copyToClipboard('${brand._id}'); document.getElementById('brandId').value='${brand._id}'">Использовать</button>
+                                </span>
+                            </div>
+                            ${brand.description ? `<div class="data-item"><span class="data-label">Описание:</span><span class="data-value">${brand.description}</span></div>` : ''}
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                showError('brandsResult', error);
+            }
+        }
+
+        async function getBrandTasks() {
+            const brandId = document.getElementById('brandId').value;
+            if (!brandId) {
+                alert('Введите Brand ID');
+                return;
+            }
+
+            const resultDiv = document.getElementById('tasksResult');
+            showLoading('tasksResult');
+
+            try {
+                const response = await fetch(`${getApiUrl()}/tasks/brand/${brandId}`, {
+                    headers: {
+                        'Authorization': 'Bearer test-admin-token-12345'
+                    }
+                });
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.message || 'Ошибка загрузки');
+
+                if (!data || data.length === 0) {
+                    resultDiv.innerHTML = '<div class="warning-box">📭 Задач не найдено для этого бренда</div>';
+                    return;
+                }
+
+                let html = '<div class="success-box"><strong>✅ Найдено задач: ' + data.length + '</strong></div>';
+                html += '<div class="grid">';
+                data.forEach(task => {
+                    html += `
+                        <div class="data-card">
+                            <h3>📋 ${task.title || 'Без названия'}</h3>
+                            <div class="data-item">
+                                <span class="data-label">Task ID:</span>
+                                <span class="data-value">
+                                    ${task._id}
+                                    <button class="copy-btn" onclick="copyToClipboard('${task._id}'); document.getElementById('taskId').value='${task._id}'">Использовать</button>
+                                </span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Награда:</span>
+                                <span class="data-value">${task.reward || 0} ₽</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Шагов:</span>
+                                <span class="data-value">${task.steps?.length || 0}</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Статус:</span>
+                                <span class="data-value">${task.status || 'unknown'}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                showError('tasksResult', error);
+            }
+        }
+
+        async function getUserTasks() {
+            const resultDiv = document.getElementById('userTasksResult');
+            showLoading('userTasksResult');
+
+            try {
+                const response = await fetch(`${getApiUrl()}/tasks/user/list`, {
+                    headers: {
+                        'Authorization': 'Bearer test-admin-token-12345'
+                    }
+                });
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.message || 'Ошибка загрузки');
+
+                if (!data || data.length === 0) {
+                    resultDiv.innerHTML = '<div class="warning-box">📭 У вас нет начатых задач</div>';
+                    return;
+                }
+
+                let html = '<div class="success-box"><strong>✅ Найдено задач: ' + data.length + '</strong></div>';
+                html += '<div class="grid">';
+                data.forEach(submission => {
+                    html += `
+                        <div class="data-card">
+                            <h3>📝 Submission</h3>
+                            <div class="data-item">
+                                <span class="data-label">Task ID:</span>
+                                <span class="data-value">
+                                    ${submission.task}
+                                    <button class="copy-btn" onclick="copyToClipboard('${submission.task}')">Копировать</button>
+                                </span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Submission ID:</span>
+                                <span class="data-value">${submission._id}</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Статус:</span>
+                                <span class="data-value">${submission.status}</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Шагов выполнено:</span>
+                                <span class="data-value">${submission.steps_data?.length || 0}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                showError('userTasksResult', error);
+            }
+        }
+
+        async function getTaskDetails() {
+            const taskId = document.getElementById('taskId').value;
+            if (!taskId) {
+                alert('Введите Task ID');
+                return;
+            }
+
+            const resultDiv = document.getElementById('taskDetailsResult');
+            showLoading('taskDetailsResult');
+
+            try {
+                const response = await fetch(`${getApiUrl()}/tasks/${taskId}`, {
+                    headers: {
+                        'Authorization': 'Bearer test-admin-token-12345'
+                    }
+                });
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.message || 'Ошибка загрузки');
+
+                let html = '<div class="success-box"><strong>✅ Задача загружена</strong></div>';
+                
+                html += '<div class="data-card">';
+                html += '<h3>📋 ' + (data.task?.title || 'Задача') + '</h3>';
+                html += `<div class="data-item"><span class="data-label">ID:</span><span class="data-value">${data.task?._id}</span></div>`;
+                html += `<div class="data-item"><span class="data-label">Описание:</span><span class="data-value">${data.task?.description || '-'}</span></div>`;
+                html += `<div class="data-item"><span class="data-label">Награда:</span><span class="data-value">${data.task?.reward || 0} ₽</span></div>`;
+                html += `<div class="data-item"><span class="data-label">Дедлайн:</span><span class="data-value">${data.task?.deadline || '-'}</span></div>`;
+                html += '</div>';
+
+                if (data.task?.steps && data.task.steps.length > 0) {
+                    html += '<h3>Шаги задачи:</h3>';
+                    data.task.steps.forEach(step => {
+                        html += `
+                            <div class="data-card">
+                                <h3>Шаг ${step.step_number}: ${step.title}</h3>
+                                <div class="data-item"><span class="data-label">Тип:</span><span class="data-value">${step.type}</span></div>
+                                <div class="data-item"><span class="data-label">Описание:</span><span class="data-value">${step.description}</span></div>
+                                <div class="data-item"><span class="data-label">Обязательный:</span><span class="data-value">${step.required ? 'Да' : 'Нет'}</span></div>
+                            </div>
+                        `;
+                    });
+                }
+
+                if (data.submission) {
+                    html += '<h3>Ваш прогресс:</h3>';
+                    html += `<div class="data-card">`;
+                    html += `<div class="data-item"><span class="data-label">Статус:</span><span class="data-value">${data.submission.status}</span></div>`;
+                    html += `<div class="data-item"><span class="data-label">Начато:</span><span class="data-value">${data.submission.started_at}</span></div>`;
+                    html += `<div class="data-item"><span class="data-label">Шагов выполнено:</span><span class="data-value">${data.submission.steps_data?.length || 0}</span></div>`;
+                    html += `</div>`;
+                }
+
+                html += '<h3>Полный ответ API:</h3>';
+                html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                showError('taskDetailsResult', error);
+            }
+        }
+
+        async function getUserChannels() {
+            const resultDiv = document.getElementById('channelsResult');
+            showLoading('channelsResult');
+
+            try {
+                const response = await fetch(`${getApiUrl()}/channels`, {
+                    headers: {
+                        'Authorization': 'Bearer test-admin-token-12345'
+                    }
+                });
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.message || 'Ошибка загрузки');
+
+                if (!data || data.length === 0) {
+                    resultDiv.innerHTML = '<div class="warning-box">📭 У вас нет добавленных каналов</div>';
+                    return;
+                }
+
+                let html = '<div class="success-box"><strong>✅ Найдено каналов: ' + data.length + '</strong></div>';
+                html += '<div class="grid">';
+                data.forEach(channel => {
+                    html += `
+                        <div class="data-card">
+                            <h3>📢 ${channel.name || 'Канал'}</h3>
+                            <div class="data-item">
+                                <span class="data-label">Channel ID:</span>
+                                <span class="data-value">
+                                    ${channel._id}
+                                    <button class="copy-btn" onclick="copyToClipboard('${channel._id}')">Копировать</button>
+                                </span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Платформа:</span>
+                                <span class="data-value">${channel.platform || '-'}</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Подписчики:</span>
+                                <span class="data-value">${channel.subscribers || 0}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                showError('channelsResult', error);
+            }
+        }
+
+        // Автозагрузка при открытии страницы
+        window.addEventListener('load', () => {
+            console.log('Страница загружена. Можете начинать получать данные!');
+        });
+    </script>
+</body>
+</html>
+

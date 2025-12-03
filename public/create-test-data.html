@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Test Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 { color: #333; }
+        h2 { color: #555; margin-top: 30px; }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .success { background: #28a745; }
+        .success:hover { background: #218838; }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .success-box { border-left: 4px solid #28a745; }
+        .error-box { border-left: 4px solid #dc3545; }
+        .info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .data-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        .data-card h3 {
+            margin-top: 0;
+            font-size: 16px;
+        }
+        .copy-btn {
+            background: #28a745;
+            padding: 5px 15px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Create Test Data</h1>
+        
+        <div class="info">
+            <strong>🔐 Token:</strong> <code>Bearer test-admin-token-12345</code><br>
+            <strong>📍 API:</strong> <code>http://localhost:8000/api</code>
+        </div>
+
+        <h2>Быстрое создание тестовых данных</h2>
+        <div class="grid">
+            <button onclick="createBrand('Fashion Brand', 'fashion')">👔 Fashion Brand</button>
+            <button onclick="createBrand('Tech Gadgets', 'gadgets')">📱 Tech Gadgets</button>
+            <button onclick="createBrand('Food Delivery', 'food')">🍔 Food Delivery</button>
+            <button onclick="createBrand('Travel Agency', 'travel')">✈️ Travel Agency</button>
+        </div>
+
+        <h2>Создать задачу для бренда</h2>
+        <div>
+            <input type="text" id="brandIdInput" placeholder="Brand ID" style="padding: 10px; width: 300px; margin-right: 10px;">
+            <button onclick="createTask()">📋 Создать задачу</button>
+        </div>
+
+        <h2>Сгенерировать всё сразу</h2>
+        <button class="success" onclick="generateAll()">🚀 Создать всё (4 бренда + 8 задач)</button>
+        <button onclick="showAllData()">📊 Показать все данные</button>
+        <button onclick="clearResults()">🗑️ Очистить</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+        const TOKEN = 'Bearer test-admin-token-12345';
+
+        function showResult(html, isError = false) {
+            const resultDiv = document.getElementById('result');
+            const className = isError ? 'error-box' : 'success-box';
+            resultDiv.innerHTML = `<div class="result ${className}">${html}</div>`;
+        }
+
+        function clearResults() {
+            document.getElementById('result').innerHTML = '';
+        }
+
+        async function createBrand(title, theme) {
+            const body = {
+                title: title,
+                description: `Test ${theme} brand for API testing`,
+                long_description: `Detailed description for ${title}`,
+                location: 'moscow',
+                theme: theme,
+                image: 'https://via.placeholder.com/400x300',
+                platform: 'Telegram',
+                promoted: true,
+                status: 'active'
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/brands`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': TOKEN,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(`✅ Brand created!
+Brand ID: ${data._id}
+Title: ${data.title}
+
+JSON Response:
+${JSON.stringify(data, null, 2)}`);
+                    document.getElementById('brandIdInput').value = data._id;
+                } else {
+                    showResult(`❌ Error creating brand:
+${JSON.stringify(data, null, 2)}`, true);
+                }
+            } catch (error) {
+                showResult(`❌ Network error: ${error.message}`, true);
+            }
+        }
+
+        async function createTask() {
+            const brandId = document.getElementById('brandIdInput').value;
+            if (!brandId) {
+                alert('Enter Brand ID first!');
+                return;
+            }
+
+            const body = {
+                brand: brandId,
+                title: 'Test Marketing Campaign ' + Date.now(),
+                description: 'Complete this test campaign by following all steps',
+                briefing: '# Campaign Brief\n\n## Objective\nTest the task submission flow\n\n## Requirements\n- Fill out form\n- Upload files\n- Submit links',
+                subscribers: 1000,
+                reward: Math.floor(Math.random() * 500) + 300,
+                reward_total: 5000,
+                deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                rules: [
+                    { text: 'Complete all steps in order' },
+                    { text: 'Provide accurate information' },
+                    { text: 'Submit within deadline' }
+                ],
+                steps: [
+                    {
+                        step_number: 1,
+                        title: 'Personal Information',
+                        description: 'Fill out your basic information',
+                        type: 'form',
+                        required: true,
+                        fields: [
+                            { name: 'firstName', type: 'text', label: 'First Name', required: true },
+                            { name: 'email', type: 'email', label: 'Email', required: true }
+                        ]
+                    },
+                    {
+                        step_number: 2,
+                        title: 'Upload Content',
+                        description: 'Upload your content',
+                        type: 'file_upload',
+                        required: true,
+                        fields: [
+                            { name: 'contentFile', type: 'file', label: 'File', required: true }
+                        ]
+                    },
+                    {
+                        step_number: 3,
+                        title: 'Submit Links',
+                        description: 'Provide links',
+                        type: 'link',
+                        required: true,
+                        fields: [
+                            { name: 'postUrl', type: 'url', label: 'Post URL', required: true }
+                        ]
+                    }
+                ],
+                status: 'active'
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/tasks`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': TOKEN,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(`✅ Task created!
+Task ID: ${data._id}
+Title: ${data.title}
+Brand: ${data.brand}
+Reward: ${data.reward}
+
+JSON Response:
+${JSON.stringify(data, null, 2)}`);
+                } else {
+                    showResult(`❌ Error creating task:
+${JSON.stringify(data, null, 2)}`, true);
+                }
+            } catch (error) {
+                showResult(`❌ Network error: ${error.message}`, true);
+            }
+        }
+
+        async function generateAll() {
+            showResult('⏳ Creating brands and tasks... Please wait...');
+            
+            const brands = [
+                { title: 'Fashion Brand', theme: 'fashion' },
+                { title: 'Tech Gadgets Co', theme: 'gadgets' },
+                { title: 'Food Delivery Plus', theme: 'food' },
+                { title: 'Travel Adventures', theme: 'travel' }
+            ];
+
+            let results = '=== GENERATED DATA ===\n\n';
+            let brandIds = [];
+
+            // Create brands
+            for (const brand of brands) {
+                const response = await fetch(`${API_URL}/brands`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': TOKEN,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        title: brand.title,
+                        description: `Test ${brand.theme} brand`,
+                        long_description: `Long description for ${brand.title}`,
+                        location: 'moscow',
+                        theme: brand.theme,
+                        image: 'https://via.placeholder.com/400x300',
+                        platform: 'Telegram',
+                        promoted: true,
+                        status: 'active'
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    brandIds.push(data._id);
+                    results += `✅ Brand: ${brand.title}\n   ID: ${data._id}\n\n`;
+                }
+            }
+
+            // Create tasks for each brand
+            for (const brandId of brandIds) {
+                for (let i = 1; i <= 2; i++) {
+                    const response = await fetch(`${API_URL}/tasks`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': TOKEN,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            brand: brandId,
+                            title: `Test Campaign ${i} - ${Date.now()}`,
+                            description: `Test campaign ${i} description`,
+                            briefing: '# Brief\nTest task',
+                            subscribers: 1000,
+                            reward: 400 + i * 100,
+                            reward_total: 5000,
+                            deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                            rules: [
+                                { text: 'Complete all steps' },
+                                { text: 'Be accurate' }
+                            ],
+                            steps: [
+                                {
+                                    step_number: 1,
+                                    title: 'Form',
+                                    description: 'Fill form',
+                                    type: 'form',
+                                    required: true,
+                                    fields: [
+                                        { name: 'name', type: 'text', label: 'Name', required: true }
+                                    ]
+                                }
+                            ],
+                            status: 'active'
+                        })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        results += `  📋 Task ${i}: ${data.title}\n     ID: ${data._id}\n`;
+                    }
+                }
+                results += '\n';
+            }
+
+            showResult(results);
+            setTimeout(showAllData, 1000);
+        }
+
+        async function showAllData() {
+            try {
+                const brands = await fetch(`${API_URL}/brands`, {
+                    headers: { 'Authorization': TOKEN }
+                }).then(r => r.json());
+
+                let html = '<h3>📊 All Test Data</h3>';
+                
+                for (const brand of brands) {
+                    const tasks = await fetch(`${API_URL}/tasks/brand/${brand._id}`, {
+                        headers: { 'Authorization': TOKEN }
+                    }).then(r => r.json());
+
+                    html += `<div class="data-card">
+                        <h3>🏢 ${brand.title}</h3>
+                        <div>Brand ID: <code>${brand._id}</code></div>
+                        <div>Tasks: ${tasks.length}</div>`;
+                    
+                    tasks.forEach(task => {
+                        html += `<div style="margin-top: 10px; padding: 10px; background: white; border-radius: 4px;">
+                            <strong>📋 ${task.title}</strong><br>
+                            Task ID: <code>${task._id}</code><br>
+                            Reward: ${task.reward} ₽
+                        </div>`;
+                    });
+                    
+                    html += '</div>';
+                }
+
+                showResult(html);
+            } catch (error) {
+                showResult(`❌ Error: ${error.message}`, true);
+            }
+        }
+    </script>
+</body>
+</html>
+

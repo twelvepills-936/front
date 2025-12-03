@@ -143,6 +143,9 @@ export const Brand: FC = () => {
           <img
             alt="campaign-image"
             className={s.campaing_image}
+            onError={(e) => {
+              e.currentTarget.src = TestIcon
+            }}
             src={brand.image || TestIcon}
             style={{ objectFit: 'contain' }}
           />

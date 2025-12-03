@@ -24,10 +24,10 @@ if (import.meta.env.DEV) {
     } catch (e) {
       const initDataRaw = new URLSearchParams([
         ['user', JSON.stringify({
-          id: 99281932,
-          first_name: 'Andrew',
-          last_name: 'Rogue',
-          username: 'rogue',
+          id: 99281933,
+          first_name: 'Test',
+          last_name: 'User',
+          username: 'testuser',
           language_code: 'en',
           is_premium: true,
           allows_write_to_pm: true,

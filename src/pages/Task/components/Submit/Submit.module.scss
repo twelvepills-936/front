@@ -290,3 +290,94 @@
     }
   }
 }
+.notStarted {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px;
+  background-color: $BG_COLOR;
+  border-radius: 12px;
+}
+
+.notStartedTitle {
+  font-family: 'TT Norms Pro';
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--tg-theme-text-color);
+  margin: 0;
+}
+
+.notStartedDescription {
+  font-family: 'TT Norms Pro';
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--tg-theme-hint-color);
+  margin: 0;
+}
+
+.stepsPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.stepsLabel {
+  font-family: 'TT Norms Pro';
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tg-theme-text-color);
+  text-transform: uppercase;
+}
+
+.stepPreviewItem {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  background-color: var(--tg-theme-secondary-bg-color);
+  border-radius: 8px;
+  align-items: center;
+}
+
+.stepNumber {
+  font-family: 'TT Norms Pro';
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tg-theme-link-color);
+  min-width: 50px;
+}
+
+.stepTitle {
+  font-family: 'TT Norms Pro';
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--tg-theme-text-color);
+}
+
+.startButton {
+  width: 100%;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $BUTTON_COLOR;
+  color: $BUTTON_TEXT_COLOR;
+  font-size: 17px;
+  font-weight: 590;
+  font-family: 'TT Norms Pro';
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  
+  &:hover {
+    opacity: 0.9;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+

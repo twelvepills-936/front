@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 { color: #333; }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success { border-left: 4px solid #28a745; }
+        .error { border-left: 4px solid #dc3545; }
+        .info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Quick API Test</h1>
+        
+        <div class="info">
+            <strong>🔐 Токен:</strong> <code>Bearer test-admin-token-12345</code><br>
+            <strong>📍 API:</strong> <code>http://localhost:8000/api</code><br>
+            <strong>👤 User ID:</strong> <code>99281932</code>
+        </div>
+
+        <h2>Известные данные:</h2>
+        <div class="info">
+            <strong>Brand ID:</strong> <code id="brandId">692afc885952b6263b30b1b3</code><br>
+            <strong>Task ID:</strong> <code id="taskId">692afc885952b6263b30b1b5</code><br>
+            <strong>Channel ID (test):</strong> <code id="channelId">507f1f77bcf86cd799439011</code>
+        </div>
+
+        <h2>Быстрые тесты:</h2>
+        <button onclick="testBrands()">1. 🏢 Получить бренды</button>
+        <button onclick="testTasks()">2. 📋 Получить задачи</button>
+        <button onclick="testTaskDetails()">3. 📝 Детали задачи</button>
+        <button onclick="testSubmitStep()">4. 🚀 Submit Step 1</button>
+        <button onclick="testUserTasks()">5. 👤 Мои задачи</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+        const TOKEN = 'Bearer test-admin-token-12345';
+        const BRAND_ID = '692afc885952b6263b30b1b3';
+        const TASK_ID = '692afc885952b6263b30b1b5';
+        const CHANNEL_ID = '507f1f77bcf86cd799439011';
+        const USER_ID = '99281932';
+
+        function showResult(title, data, isError = false) {
+            const resultDiv = document.getElementById('result');
+            const className = isError ? 'error' : 'success';
+            resultDiv.innerHTML = `
+                <div class="result ${className}">
+                    <strong>${title}</strong><br><br>
+                    ${typeof data === 'object' ? JSON.stringify(data, null, 2) : data}
+                </div>
+            `;
+        }
+
+        function showLoading() {
+            document.getElementById('result').innerHTML = '<div class="result">⏳ Загрузка...</div>';
+        }
+
+        async function testBrands() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_URL}/brands`, {
+                    headers: { 'Authorization': TOKEN }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('✅ Успех! Бренды получены:', data);
+                } else {
+                    showResult('❌ Ошибка:', data, true);
+                }
+            } catch (error) {
+                showResult('❌ Ошибка сети:', error.message, true);
+            }
+        }
+
+        async function testTasks() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_URL}/tasks/brand/${BRAND_ID}`, {
+                    headers: { 'Authorization': TOKEN }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('✅ Успех! Задачи получены:', data);
+                } else {
+                    showResult('❌ Ошибка:', data, true);
+                }
+            } catch (error) {
+                showResult('❌ Ошибка сети:', error.message, true);
+            }
+        }
+
+        async function testTaskDetails() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_URL}/tasks/${TASK_ID}`, {
+                    headers: { 'Authorization': TOKEN }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('✅ Успех! Детали задачи:', data);
+                } else {
+                    showResult('❌ Ошибка:', data, true);
+                }
+            } catch (error) {
+                showResult('❌ Ошибка сети:', error.message, true);
+            }
+        }
+
+        async function testSubmitStep() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_URL}/tasks/${TASK_ID}/steps/1?userId=${USER_ID}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': TOKEN,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        channelId: CHANNEL_ID
+                    })
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('✅ Успех! Шаг отправлен:', data);
+                } else {
+                    showResult('❌ Ошибка:', data, true);
+                }
+            } catch (error) {
+                showResult('❌ Ошибка сети:', error.message, true);
+            }
+        }
+
+        async function testUserTasks() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_URL}/tasks/user/list`, {
+                    headers: { 'Authorization': TOKEN }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('✅ Успех! Мои задачи:', data);
+                } else {
+                    showResult('❌ Ошибка:', data, true);
+                }
+            } catch (error) {
+                showResult('❌ Ошибка сети:', error.message, true);
+            }
+        }
+
+        // Автоматический тест при загрузке
+        window.addEventListener('load', () => {
+            console.log('Страница загружена. Токен:', TOKEN);
+            console.log('Нажмите кнопки для тестирования API');
+        });
+    </script>
+</body>
+</html>
+

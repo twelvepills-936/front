@@ -74,6 +74,9 @@ export const CampaignCard: FC<ICampaign> = (props) => {
           <img
             alt="icon"
             height={48}
+            onError={(e) => {
+              e.currentTarget.src = TestIcon
+            }}
             src={image || TestIcon}
             style={{ objectFit: 'contain' }}
             width={48}
@@ -88,7 +91,7 @@ export const CampaignCard: FC<ICampaign> = (props) => {
           </div>
         )}
         {platforms.map((platform) => (
-          <div className={s.info_item}>{platform}</div>
+          <div key={platform} className={s.info_item}>{platform}</div>
         ))}
       </div>
       <div className={s.footer_block}>

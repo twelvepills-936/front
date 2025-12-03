@@ -27,6 +27,7 @@ export const Step1: FC<Step1Props> = (props) => {
   const { channels, onCreate } = props
 
   const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const { t } = useTranslation(TASK_NAMESPACE)
 
@@ -42,7 +43,12 @@ export const Step1: FC<Step1Props> = (props) => {
       mutationFn: ({ stepNumber, data }: { stepNumber: number; data: any }) =>
         submitStep(taskId!, stepNumber, data),
       onSuccess: () => {
+        setErrorMessage(null)
         onCreate()
+      },
+      onError: (error: any) => {
+        const errorMsg = error?.response?.data?.message || error?.message || 'Failed to submit step'
+        setErrorMessage(errorMsg)
       },
     }
   )
@@ -68,6 +74,13 @@ export const Step1: FC<Step1Props> = (props) => {
     <div className={s.step_content}>
       <h2 className={s.title}>{t('step1.title')}</h2>
       <p className={s.sub_title}>{t('step1.description')}</p>
+      
+      {errorMessage && (
+        <div className={s.error_message}>
+          ⚠️ {errorMessage}
+        </div>
+      )}
+      
       <div className={s.projects}>
         {channels.map((channel) => (
           <ProjectSelect
