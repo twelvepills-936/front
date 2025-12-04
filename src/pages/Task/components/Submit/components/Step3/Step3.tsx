@@ -20,7 +20,7 @@ interface Step3Props {
 }
 
 export const Step3: FC<Step3Props> = (props) => {
-  const { proposalId, erid, deadline, onPublish } = props
+  const { erid, deadline, onPublish } = props
 
   const { t } = useTranslation(TASK_NAMESPACE)
   const { id: taskId } = useParams()

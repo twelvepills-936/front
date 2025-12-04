@@ -7,6 +7,7 @@ enum TasksApiRoutes {
   GetTask = '/tasks/:id',
   GetUserTasks = '/tasks/user/list',
   SubmitStep = '/tasks/:id/steps/:stepNumber',
+  CancelStep = '/tasks/:id/steps/:stepNumber',
 }
 
 const { initData } = retrieveLaunchParams()

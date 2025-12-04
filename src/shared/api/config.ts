@@ -1,4 +1,4 @@
-import axios, { AxiosRequestConfig } from 'axios'
+import axios from 'axios'
 import { getAuthHeaders } from '../utils/auth'
 
 export const $api = axios.create({

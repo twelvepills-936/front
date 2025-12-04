@@ -5,14 +5,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { Submit } from '@/pages/Task/components/Submit/Submit'
-import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { getTask } from '@/shared/api/tasks/queries'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Container } from '@/shared/ui/Container/Container'
 import { Loader } from '@/shared/ui/Loader/Loader'
 import { MDDescriptionBlock } from '@/shared/ui/MDDescriptionBlock/MDDescriptionBlock'
-import { NotVerifiedBlock } from '@/shared/ui/NotVerifiedBlock/NotVerifiedBlock'
 import s from './Task.module.scss'
 import Done from '../../shared/assets/icons/checkmark.svg'
 
@@ -21,8 +19,6 @@ export const Task: FC = () => {
   const { t } = useTranslation([TASK_NAMESPACE])
 
   const { id } = useParams()
-
-  const { user } = useUserContext()
 
   const {
     data: taskData,

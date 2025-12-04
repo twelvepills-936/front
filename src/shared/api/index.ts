@@ -6,7 +6,6 @@ import {
   WithdrawParams,
   IProposal,
   UpdateChannelParams,
-  UpdateProposalAttachmentsParams,
   ProposalRes,
 } from './types'
 import { ApiRoutes } from '../constants/api'

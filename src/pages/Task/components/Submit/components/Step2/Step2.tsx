@@ -16,7 +16,7 @@ interface Step2Props {
 }
 
 export const Step2: FC<Step2Props> = (props) => {
-  const { proposalId, deadline, onUpdateAttachments } = props
+  const { deadline, onUpdateAttachments } = props
 
   const { t } = useTranslation(TASK_NAMESPACE)
   const { id: taskId } = useParams()
