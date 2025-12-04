@@ -1,9 +1,8 @@
 import { FC, useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import classNames from 'classnames'
-import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
-import { getChannels, IChannel } from '@/shared/api/channels'
+import { getChannels } from '@/shared/api/channels'
 import { getTask } from '@/shared/api/tasks'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
 import {
@@ -20,11 +19,6 @@ import { StepTabs } from '../StepTabs/StepTabs'
 
 export const SUBMIT_MODAL = 'SUBMIT_MODAL'
 
-const useTranslatedSteps = () => {
-  const { t } = useTranslation(TASK_NAMESPACE)
-  return [t('steps.channel'), t('steps.integration'), t('steps.publication')]
-}
-
 interface SubmitProps {
   onClick?: () => void
   taskId: string
@@ -34,8 +28,6 @@ interface SubmitProps {
 export const Submit: FC<SubmitProps> = (props) => {
   const { taskId } = props
   const { t } = useTranslation(TASK_NAMESPACE)
-
-  const translatedSteps = useTranslatedSteps()
 
   const { data: channels } = useQuery({
     queryKey: ['channels'],
@@ -60,9 +52,18 @@ export const Submit: FC<SubmitProps> = (props) => {
       return 1
     }
 
-    // Use activeStep from submission
-    return task?.submission?.activeStep || 1
-  }, [task?.submission?.status, task?.submission?.activeStep])
+    // Determine current step based on steps_data
+    const stepsData = task?.submission?.steps_data || []
+    const completedSteps = stepsData.filter(s => s.status === 'completed').length
+    
+    // If all steps are completed or in review, return last step
+    if (task?.submission?.status === 'pending_review' || task?.submission?.status === 'completed') {
+      return stepsData.length || 1
+    }
+    
+    // Next step to complete
+    return completedSteps + 1
+  }, [task?.submission?.status, task?.submission?.steps_data])
 
   // Sync local step with currentStep from submission
   useEffect(() => {
@@ -112,7 +113,12 @@ export const Submit: FC<SubmitProps> = (props) => {
             />
           )}
           {taskSubmission?.status === 'pending_review' && (
-            <WaitingStep onCancel={refetchTask} proposalId={taskSubmission?._id} message={t('waitingStep.description')} />
+            <WaitingStep 
+              onCancel={refetchTask} 
+              taskId={taskId}
+              stepNumber={step}
+              message={t('waitingStep.description')} 
+            />
           )}
           {taskSubmission?.status === 'rejected' && (
             <RejectedStep
@@ -120,7 +126,7 @@ export const Submit: FC<SubmitProps> = (props) => {
                 refetchTask()
                 setStep(1)
               }}
-              reason={taskSubmission?.steps_data[step - 1]?.rejection_reason}
+              message={taskSubmission?.steps_data[step - 1]?.rejection_reason || t('rejectedStep.noReason')}
             />
           )}
           {taskSubmission?.status === 'completed' && <ApprovedStep />}
