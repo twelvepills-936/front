@@ -95,14 +95,14 @@ export const Submit: FC<SubmitProps> = (props) => {
           )}
           {step === 2 && (
             <Step2
-              deadline={taskData?.deadline}
+              deadline={taskData?.deadline ? new Date(taskData.deadline) : undefined}
               onUpdateAttachments={refetchTask}
               proposalId={taskSubmission?._id || ''}
             />
           )}
           {step === 3 && (
             <Step3
-              deadline={taskData?.deadline}
+              deadline={taskData?.deadline ? new Date(taskData.deadline) : undefined}
               erid={taskSubmission?.steps_data[1]?.data?.erid}
               onPublish={refetchTask}
               onPreviousStep={handlePreviousStep}
