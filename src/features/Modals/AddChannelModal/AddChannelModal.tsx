@@ -33,7 +33,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const [, setTheme] = useState<Option | null>(null)
   const [location, setLocation] = useState<Option | null>(null)
 
-  const { closeModal, openModal } = useModalQueue()
+  const { closeModal } = useModalQueue()
 
   const { initData } = retrieveLaunchParams()
 

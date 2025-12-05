@@ -53,7 +53,7 @@ export const Wallet = () => {
   const { mutate: createWithdrawalMutate } = useMutation({
     mutationKey: ['createWithdrawal'],
     mutationFn: createWithdrawal,
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       sendMetrikaGoal(MetrikaGoals.WITHDRAW_SUCCESS, {
         amount: variables.amount,
         method: variables.method_type
