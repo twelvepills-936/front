@@ -54,13 +54,18 @@ export const Submit: FC<SubmitProps> = (props) => {
 
     // Determine current step based on steps_data
     const stepsData = task?.submission?.steps_data || []
-    const completedSteps = stepsData.filter(s => s.status === 'completed').length
-    
+    const completedSteps = stepsData.filter(
+      (s) => s.status === 'completed'
+    ).length
+
     // If all steps are completed or in review, return last step
-    if (task?.submission?.status === 'pending_review' || task?.submission?.status === 'completed') {
+    if (
+      task?.submission?.status === 'pending_review' ||
+      task?.submission?.status === 'completed'
+    ) {
       return stepsData.length || 1
     }
-    
+
     // Next step to complete
     return completedSteps + 1
   }, [task?.submission?.status, task?.submission?.steps_data])
@@ -96,37 +101,44 @@ export const Submit: FC<SubmitProps> = (props) => {
           )}
           {step === 2 && (
             <Step2
-              deadline={taskData?.deadline ? new Date(taskData.deadline) : undefined}
+              deadline={
+                taskData?.deadline ? new Date(taskData.deadline) : undefined
+              }
               onUpdateAttachments={refetchTask}
               proposalId={taskSubmission?._id || ''}
             />
           )}
           {step === 3 && (
             <Step3
-              deadline={taskData?.deadline ? new Date(taskData.deadline) : undefined}
+              deadline={
+                taskData?.deadline ? new Date(taskData.deadline) : undefined
+              }
               erid={taskSubmission?.steps_data[1]?.data?.erid}
-              onPublish={refetchTask}
               onPreviousStep={handlePreviousStep}
+              onPublish={refetchTask}
               projectReward={taskData?.reward || 0}
               proposalId={taskSubmission?._id || ''}
               status={taskSubmission?.status || ''}
             />
           )}
           {taskSubmission?.status === 'pending_review' && (
-            <WaitingStep 
-              onCancel={refetchTask} 
-              taskId={taskId}
+            <WaitingStep
+              message={t('waitingStep.description')}
+              onCancel={refetchTask}
               stepNumber={step}
-              message={t('waitingStep.description')} 
+              taskId={taskId}
             />
           )}
           {taskSubmission?.status === 'rejected' && (
             <RejectedStep
+              message={
+                taskSubmission?.steps_data[step - 1]?.rejection_reason ||
+                t('rejectedStep.noReason')
+              }
               onTryAgain={() => {
                 refetchTask()
                 setStep(1)
               }}
-              message={taskSubmission?.steps_data[step - 1]?.rejection_reason || t('rejectedStep.noReason')}
             />
           )}
           {taskSubmission?.status === 'completed' && <ApprovedStep />}
@@ -135,5 +147,3 @@ export const Submit: FC<SubmitProps> = (props) => {
     </div>
   )
 }
-
-

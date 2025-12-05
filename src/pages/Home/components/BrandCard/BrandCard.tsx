@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
+import { retrieveLaunchParams, popup } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import EnergyIcon from '@/shared/assets/icons/energy.svg'
@@ -43,7 +43,7 @@ export const BrandCard: FC<ICampaign> = (props) => {
 
     if (isMobile && navigator?.share) {
       navigator.share({
-        title: 'Посмотри этот бренд в FaceBase!',
+        title: t('share.shareTitle'),
         url: referralLink,
       })
 
@@ -51,7 +51,10 @@ export const BrandCard: FC<ICampaign> = (props) => {
     }
 
     copyToClipboard(referralLink, () =>
-      alert('Ссылка скопирована в буфер обмена!')
+      popup.open({
+        title: t('share.successTitle'),
+        message: t('share.linkCopied'),
+      })
     )
   }
 

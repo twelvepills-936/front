@@ -56,8 +56,6 @@ export const Brand: FC = () => {
   const handleSaveClick = async () => {
     if (!id) return
 
-    console.log('id', id)
-
     try {
       if (isSaved) {
         unsaveBrandMutation(id)

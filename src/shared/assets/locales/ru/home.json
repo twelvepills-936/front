@@ -30,5 +30,10 @@
     "approved": "ОДОБРЕНО",
     "declined": "ОТКЛОНЕНО"
   },
-  "top_promoted": "ТОП"
+  "top_promoted": "ТОП",
+  "share": {
+    "successTitle": "Успешно!",
+    "linkCopied": "Ссылка скопирована в буфер обмена!",
+    "shareTitle": "Посмотри этот бренд в FaceBase!"
+  }
 }

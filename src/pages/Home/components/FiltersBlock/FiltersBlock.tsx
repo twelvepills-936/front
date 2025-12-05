@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { platforms, projectTypeTabs } from './data'
+import { usePlatforms, useProjectTypeTabs } from './data'
 import s from './FiltersBlock.module.scss'
 
 type FiltersBlockProps = {
@@ -12,6 +12,9 @@ type FiltersBlockProps = {
 export const FiltersBlock: FC<FiltersBlockProps> = (props) => {
   const { projectType, activePlatform, onProjectTypeChange, onPlatformChange } =
     props
+
+  const projectTypeTabs = useProjectTypeTabs()
+  const platforms = usePlatforms()
 
   return (
     <div className={s.wrapper}>

@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next'
 import { RefModal } from '@/features/Modals/RefModal/RefModal'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import animationData from '@/shared/assets/images/lottie/referralLottie.json'
+import { faceBaseLink } from '@/shared/constants'
 import { HOME_NAMESPACE, COMMON_NAMESPACE } from '@/shared/constants/namespaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { useClipboard } from '@/shared/hooks/useClipboard'
@@ -18,8 +19,6 @@ import { Container } from '@/shared/ui/Container/Container'
 import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
-
-const referralRulesLink = 'https://www.face-base.ru/refferal-program'
 
 const BASE_APP_LINK = import.meta.env.VITE_TG_APP_LINK + '?startapp='
 
@@ -68,7 +67,7 @@ export const Referral: FC = () => {
         </Button>
         <a
           className={s.rules_link}
-          href={referralRulesLink}
+          href={faceBaseLink}
           rel="noreferrer"
           target="_blank"
         >

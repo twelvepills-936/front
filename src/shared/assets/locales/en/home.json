@@ -30,5 +30,10 @@
     "approved": "APPROVED",
     "declined": "DECLINED"
   },
-  "top_promoted": "PROMOTED"
+  "top_promoted": "PROMOTED",
+  "share": {
+    "successTitle": "Success!",
+    "linkCopied": "Link copied to clipboard!",
+    "shareTitle": "Check out this brand on FaceBase!"
+  }
 }

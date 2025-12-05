@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { openLink } from '@telegram-apps/sdk-react'
-import { btlLink } from '@/shared/constants'
+import { faceBaseLink } from '@/shared/constants'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Container } from '@/shared/ui/Container/Container'
 import LeaderboardMockImage from '@images/leaderboard_mock_image.png'
@@ -28,7 +28,7 @@ export const Leaderboard: FC = () => {
           <TasksBlock />
           <span
             className={s.leaderboard_info__link}
-            onClick={() => openLink(btlLink)}
+            onClick={() => openLink(faceBaseLink)}
           >
             Правила проведения акции
           </span>
