@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import { themeParams, useSignal } from '@telegram-apps/sdk-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
@@ -17,6 +18,7 @@ import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Tabs } from '@/shared/ui/Tabs/Tabs'
 import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
+import { recolorLottie } from '@/shared/utils/recolorLottie'
 import { Transaction } from './components/Transaction/Transaction'
 import s from './Wallet.module.scss'
 
@@ -48,6 +50,8 @@ export const Wallet = () => {
   })
 
   const { user, wallet, refetchWalletInfo } = useUserContext()
+
+  const textColor = useSignal(themeParams.textColor)
 
   const { mutate: createWithdrawalMutate } = useMutation({
     mutationKey: ['createWithdrawal'],
@@ -124,11 +128,17 @@ export const Wallet = () => {
     openModal(WITHDRAW_MODAL)
   }, [wallet, openModal, t])
 
+  const coloredAnimation = useMemo(() => {
+    if (!textColor) return animationData
+
+    return recolorLottie(animationData, textColor)
+  }, [textColor])
+
   return (
     <div className={s.wrapper}>
       <div className={s.header}>
         <Lottie
-          animationData={animationData}
+          animationData={coloredAnimation}
           autoplay={true}
           loop={true}
           style={{ width: 80, height: 80 }}

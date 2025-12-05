@@ -1,7 +1,8 @@
-import { FC, Fragment } from 'react'
+import { FC, Fragment, useMemo } from 'react'
 import {
   initData as initDataSignal,
   openPopup,
+  themeParams,
   useSignal,
 } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
@@ -17,6 +18,7 @@ import { useClipboard } from '@/shared/hooks/useClipboard'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
 import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
+import { recolorLottie } from '@/shared/utils/recolorLottie'
 import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
 
@@ -31,6 +33,8 @@ export const Referral: FC = () => {
   const { t } = useTranslation([HOME_NAMESPACE, COMMON_NAMESPACE])
 
   const { copyToClipboard } = useClipboard()
+
+  const textColor = useSignal(themeParams.textColor)
 
   const handleCopyClick = () => {
     if (!initData?.id) {
@@ -49,11 +53,17 @@ export const Referral: FC = () => {
     )
   }
 
+  const coloredAnimation = useMemo(() => {
+    if (!textColor) return animationData
+
+    return recolorLottie(animationData, textColor)
+  }, [textColor])
+
   return (
     <div className={s.wrapper}>
       <div className={s.top_block}>
         <Lottie
-          animationData={animationData}
+          animationData={coloredAnimation}
           autoplay={true}
           loop={true}
           style={{ width: 80, height: 80 }}
