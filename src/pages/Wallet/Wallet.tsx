@@ -136,7 +136,7 @@ export const Wallet = () => {
       <div className={s.connect_wrapper}>
         <div className={s.balance}>
           <div className={s.balance_info}>
-            <p className={s.balance_count}> {wallet?.total_earned || 0} ₽</p>
+            <p className={s.balance_count}>{wallet?.total_earned?.toFixed(2) || '0.00'} ₽</p>
             <p className={s.balance_description}>{t('totalEarned')}</p>
           </div>
           <div className={s.balance_info}>
