@@ -7,6 +7,7 @@ import { submitStep } from '@/shared/api/tasks'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import { Button } from '@/shared/ui/Button/Button'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import s from './Step3.module.scss'
 
 interface Step3Props {
@@ -33,6 +34,7 @@ export const Step3: FC<Step3Props> = (props) => {
     mutationFn: (data: any) => submitStep(taskId!, 3, data),
     onSuccess: () => {
       console.log('Step 3 submitted successfully')
+      sendMetrikaGoal(MetrikaGoals.TASK_SUBMIT_MODERATION, { taskId, postUrl })
       setPostUrl('')
       onPublish()
     },

@@ -17,6 +17,7 @@ import { WALLET_NAMESPACE } from '@/shared/constants/namespaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Button } from '@/shared/ui/Button/Button'
 import { Tabs } from '@/shared/ui/Tabs/Tabs'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import { Transaction } from './components/Transaction/Transaction'
 import s from './Wallet.module.scss'
 
@@ -52,7 +53,11 @@ export const Wallet = () => {
   const { mutate: createWithdrawalMutate } = useMutation({
     mutationKey: ['createWithdrawal'],
     mutationFn: createWithdrawal,
-    onSuccess: () => {
+    onSuccess: (data, variables) => {
+      sendMetrikaGoal(MetrikaGoals.WITHDRAW_SUCCESS, {
+        amount: variables.amount,
+        method: variables.method_type
+      })
       alert(t('withdrawalSuccessMessage'))
       refetchWalletInfo()
       closeModal(WITHDRAW_MODAL)
@@ -110,6 +115,7 @@ export const Wallet = () => {
       alert(t('insufficientFunds'))
       return
     }
+    sendMetrikaGoal(MetrikaGoals.WITHDRAW_OPEN, { amount: wallet.balance_available })
     openModal(WITHDRAW_MODAL)
   }, [wallet, openModal, t])
 

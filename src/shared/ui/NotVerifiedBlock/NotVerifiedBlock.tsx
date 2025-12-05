@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import VerifiedIcon from '@/shared/assets/icons/verified.svg'
 import { faceBaseVerificationLink } from '@/shared/constants'
 import { COMMON_NAMESPACE } from '@/shared/constants/namespaces'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import s from './NotVerifiedBlock.module.scss'
 
 type NotVerifiedBlockProps = {
@@ -16,6 +17,7 @@ export const NotVerifiedBlock: FC<NotVerifiedBlockProps> = (props) => {
   const { t } = useTranslation(COMMON_NAMESPACE)
 
   const handleSubmitClick = () => {
+    sendMetrikaGoal(MetrikaGoals.VERIFICATION_CLICK)
     openLink(faceBaseVerificationLink)
   }
 

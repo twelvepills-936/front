@@ -13,6 +13,7 @@ import { platforms, platformURLs } from '@/shared/constants/platforms'
 import { Button } from '@/shared/ui/Button/Button'
 import Modal from '@/shared/ui/Modal'
 import { Select, Option } from '@/shared/ui/Select/Select'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import s from './AddChannelModal.module.scss'
 
 export const ADD_CHANNEL_MODAL = 'ADD_CHANNEL_MODAL'
@@ -32,7 +33,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const [, setTheme] = useState<Option | null>(null)
   const [location, setLocation] = useState<Option | null>(null)
 
-  const { closeModal } = useModalQueue()
+  const { closeModal, openModal } = useModalQueue()
 
   const { initData } = retrieveLaunchParams()
 
@@ -44,6 +45,11 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
     mutationKey: ['addChannel'],
     mutationFn: createChannel,
     onSuccess: () => {
+      sendMetrikaGoal(MetrikaGoals.CHANNEL_ADDED, {
+        platform: platformType?.value,
+        channelName
+      })
+
       alert(t('common.channelSuccessfullyAdded', { ns: COMMON_NAMESPACE }))
 
       onAdd()
@@ -60,6 +66,10 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
       closeModal(ADD_CHANNEL_MODAL)
     },
   })
+
+  const handleOpenModal = () => {
+    sendMetrikaGoal(MetrikaGoals.CHANNEL_ADD_CLICK)
+  }
 
   const addChannelClick = () => {
     if (!initData?.user?.id) {
@@ -89,7 +99,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   }
 
   return (
-    <Modal hapticOnClose={false} name={ADD_CHANNEL_MODAL} withHapticFeedback>
+    <Modal hapticOnClose={false} name={ADD_CHANNEL_MODAL} onOpen={handleOpenModal} withHapticFeedback>
       <div className={s.wrapper}>
         <div className={s.content}>
           <p className={s.title}>

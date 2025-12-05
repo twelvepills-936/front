@@ -16,6 +16,7 @@ import { useBackButton } from '@/shared/hooks/useBackButton'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import { Button } from '@/shared/ui/Button/Button'
 import { Container } from '@/shared/ui/Container/Container'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import { ReferralItem } from './components/ReferralItem/ReferralItem'
 import s from './Referral.module.scss'
 
@@ -39,6 +40,8 @@ export const Referral: FC = () => {
     }
 
     const referralLink = BASE_APP_LINK + btoa(initData.id.toString())
+
+    sendMetrikaGoal(MetrikaGoals.REFERRAL_COPY)
 
     copyToClipboard(referralLink, () =>
       openPopup({

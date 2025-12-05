@@ -9,6 +9,7 @@ import {
   retrieveLaunchParams,
   settingsButton,
 } from '@telegram-apps/sdk-react'
+import { initMetrika } from '@/shared/utils/metrika'
 
 const mobilePlatforms = ['android', 'ios']
 
@@ -51,6 +52,9 @@ export function init(debug: boolean): void {
   // viewport.bindCssVars()
   miniApp.bindCssVars()
   themeParams.bindCssVars()
+
+  // Initialize Yandex.Metrika
+  initMetrika()
 
   // Add Eruda if needed.
   debug &&

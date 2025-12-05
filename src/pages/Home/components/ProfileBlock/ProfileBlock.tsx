@@ -9,6 +9,7 @@ import VerifiedIcon from '@/shared/assets/icons/verified.svg'
 import { faceBaseVerificationLink } from '@/shared/constants'
 import { HOME_NAMESPACE, COMMON_NAMESPACE } from '@/shared/constants/namespaces'
 import { AppRoutes } from '@/shared/constants/routes'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import s from './ProfileBlock.module.scss'
 
 export const ProfileBlock: FC = () => {
@@ -18,6 +19,7 @@ export const ProfileBlock: FC = () => {
   const { user: userInfo } = useUserContext()
 
   const handleNotVerifiedClick = () => {
+    sendMetrikaGoal(MetrikaGoals.VERIFICATION_CLICK)
     popup
       .open({
         title: t('verification.account.title', { ns: COMMON_NAMESPACE }),
@@ -31,7 +33,12 @@ export const ProfileBlock: FC = () => {
           },
         ],
       })
-      .then((result) => result !== null && openLink(faceBaseVerificationLink))
+      .then((result) => {
+        if (result !== null) {
+          sendMetrikaGoal(MetrikaGoals.VERIFICATION_CLICK)
+          openLink(faceBaseVerificationLink)
+        }
+      })
   }
 
   return (

@@ -1,4 +1,4 @@
-import { Dispatch, FC, PropsWithChildren, SetStateAction, useMemo } from 'react'
+import { Dispatch, FC, PropsWithChildren, SetStateAction, useEffect, useMemo } from 'react'
 import classNames from 'classnames'
 import { AnimatePresence, MotionStyle, motion } from 'framer-motion'
 import { createPortal } from 'react-dom'
@@ -13,6 +13,7 @@ interface ModalProps {
   withHapticFeedback?: boolean
   name?: string
   hapticOnClose?: boolean
+  onOpen?: () => void
 }
 
 const container = document.getElementById('modal')
@@ -20,16 +21,24 @@ const container = document.getElementById('modal')
 export const Modal: FC<PropsWithChildren<ModalProps>> = (props) => {
   const { modalsQueue, closeModal } = useModalQueue()
 
-  const { name, children, isOpen, setOpen, css, modalClass } = props
+  const { name, children, isOpen, setOpen, css, modalClass, onOpen } = props
 
   const activeModal = useMemo(() => modalsQueue[0], [modalsQueue])
+  
+  const isModalOpen = (activeModal?.name === name && activeModal?.opened) || isOpen
+
+  useEffect(() => {
+    if (isModalOpen && onOpen) {
+      onOpen()
+    }
+  }, [isModalOpen, onOpen])
 
   if (!container) return null
 
   return createPortal(
     <>
       <AnimatePresence>
-        {((activeModal?.name === name && activeModal?.opened) || isOpen) && (
+        {isModalOpen && (
           <motion.div
             animate={{ opacity: 1 }}
             className={s.overlay}
@@ -41,7 +50,7 @@ export const Modal: FC<PropsWithChildren<ModalProps>> = (props) => {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {((activeModal?.name === name && activeModal?.opened) || isOpen) && (
+        {isModalOpen && (
           <motion.div
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
             className={classNames(s.modal, modalClass)}

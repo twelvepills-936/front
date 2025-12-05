@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '@/shared/constants/routes'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import ChevronIcon from '@images/icons/chevron.svg'
 import MockProjectAvatar from '@images/test-project-icon.webp'
 import s from './TaskCard.module.scss'
@@ -19,10 +20,15 @@ export const TaskCard: FC<TaskCardProps> = (props) => {
 
   const navigate = useNavigate()
 
+  const handleTaskClick = () => {
+    sendMetrikaGoal(MetrikaGoals.TASK_OPEN, { taskId: id, title, platform })
+    navigate(AppRoutes.Task.replace(':id', id.toString()))
+  }
+
   return (
     <div
       className={s.wrapper}
-      onClick={() => navigate(AppRoutes.Task.replace(':id', id.toString()))}
+      onClick={handleTaskClick}
     >
       <div className={s.left_side_wrapper}>
         {image && (

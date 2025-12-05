@@ -1,10 +1,17 @@
-import { FC } from 'react'
+import { FC, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useParams } from 'react-router-dom'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
+import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import s from './ApprovedStep.module.scss'
 
 export const ApprovedStep: FC = () => {
   const { t } = useTranslation(TASK_NAMESPACE)
+  const { id: taskId } = useParams()
+
+  useEffect(() => {
+    sendMetrikaGoal(MetrikaGoals.TASK_COMPLETED, { taskId })
+  }, [taskId])
 
   return (
     <div className={s.wrapper}>
