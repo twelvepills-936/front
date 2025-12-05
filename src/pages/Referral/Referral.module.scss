@@ -2,17 +2,12 @@
 
 .wrapper {
   width: 100%;
-  height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
   padding-bottom: 10px;
-
-  &.full_screen {
-    padding-top: 80px;
-  }
 }
 
 .top_block {

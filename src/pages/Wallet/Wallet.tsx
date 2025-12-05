@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'framer-motion'
-import { viewport } from '@telegram-apps/sdk-react'
 import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -56,7 +55,7 @@ export const Wallet = () => {
     onSuccess: (_data, variables) => {
       sendMetrikaGoal(MetrikaGoals.WITHDRAW_SUCCESS, {
         amount: variables.amount,
-        method: variables.method_type
+        method: variables.method_type,
       })
       alert(t('withdrawalSuccessMessage'))
       refetchWalletInfo()
@@ -81,7 +80,7 @@ export const Wallet = () => {
       alert('Недостаточно данных для вывода средств')
       return
     }
-    
+
     // Validate based on withdrawal method
     if (activeTab.value === 'crypto_wallet') {
       if (!address) {
@@ -89,12 +88,16 @@ export const Wallet = () => {
         return
       }
     } else {
-      if (!bankAccountInfo.inn || !bankAccountInfo.bank || !bankAccountInfo.accountNumber) {
+      if (
+        !bankAccountInfo.inn ||
+        !bankAccountInfo.bank ||
+        !bankAccountInfo.accountNumber
+      ) {
         alert('Пожалуйста, заполните все банковские реквизиты')
         return
       }
     }
-    
+
     createWithdrawalMutate({
       userId: user._id,
       method_type: activeTab.value as TabValue,
@@ -115,14 +118,14 @@ export const Wallet = () => {
       alert(t('insufficientFunds'))
       return
     }
-    sendMetrikaGoal(MetrikaGoals.WITHDRAW_OPEN, { amount: wallet.balance_available })
+    sendMetrikaGoal(MetrikaGoals.WITHDRAW_OPEN, {
+      amount: wallet.balance_available,
+    })
     openModal(WITHDRAW_MODAL)
   }, [wallet, openModal, t])
 
   return (
-    <div
-      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
-    >
+    <div className={s.wrapper}>
       <div className={s.header}>
         <Lottie
           animationData={animationData}
@@ -136,11 +139,15 @@ export const Wallet = () => {
       <div className={s.connect_wrapper}>
         <div className={s.balance}>
           <div className={s.balance_info}>
-            <p className={s.balance_count}>{wallet?.total_earned?.toFixed(2) || '0.00'} ₽</p>
+            <p className={s.balance_count}>
+              {wallet?.total_earned?.toFixed(2) || '0.00'} ₽
+            </p>
             <p className={s.balance_description}>{t('totalEarned')}</p>
           </div>
           <div className={s.balance_info}>
-            <p className={s.balance_count}>{wallet?.balance?.toFixed(2) || '0.00'} ₽</p>
+            <p className={s.balance_count}>
+              {wallet?.balance?.toFixed(2) || '0.00'} ₽
+            </p>
             <p className={s.balance_description}>{t('totalBalance')}</p>
           </div>
         </div>
@@ -148,11 +155,7 @@ export const Wallet = () => {
         <div className={s.wallet}>
           <p className={s.wallet_header}>Выберите способ вывода</p>
           <div className={s.wallet_content}>
-            <Tabs
-              activeTab={activeTab}
-              onChange={setActiveTab}
-              tabs={tabs}
-            />
+            <Tabs activeTab={activeTab} onChange={setActiveTab} tabs={tabs} />
           </div>
           <AnimatePresence>
             {activeTab.value === 'crypto_wallet' ? (
@@ -254,4 +257,3 @@ export const Wallet = () => {
     </div>
   )
 }
-

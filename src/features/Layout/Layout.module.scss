@@ -1,0 +1,7 @@
+@import '@scss/variables';
+
+.wrapper {
+  &.full_screen {
+    padding-top: 80px;
+  }
+}

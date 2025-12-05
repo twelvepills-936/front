@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { popup, useLaunchParams } from '@telegram-apps/sdk-react'
+import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import EnergyIcon from '@/shared/assets/icons/energy.svg'
@@ -11,9 +11,9 @@ import { HOME_NAMESPACE } from '@/shared/constants/namespaces'
 import { AppRoutes } from '@/shared/constants/routes'
 import { useClipboard } from '@/shared/hooks/useClipboard'
 import { ICampaign } from '@/shared/models/campaign'
-import s from './CampaignCard.module.scss'
+import s from './BrandCard.module.scss'
 
-export const CampaignCard: FC<ICampaign> = (props) => {
+export const BrandCard: FC<ICampaign> = (props) => {
   const {
     description,
     title,
@@ -29,23 +29,21 @@ export const CampaignCard: FC<ICampaign> = (props) => {
 
   const { t } = useTranslation(HOME_NAMESPACE)
 
-  const launchParams = useLaunchParams()
+  const { platform } = retrieveLaunchParams()
 
   const { copyToClipboard } = useClipboard()
 
-  const handleCopyReferralLinkClick = () => {
-    const decodedShareCode = btoa(`projectId|${id}`)
+  const handleShareClick = () => {
+    const isMobile = platform === 'ios' || platform === 'android'
+
+    const decodedShareCode = btoa(`brandId|${id}`)
 
     const referralLink =
       import.meta.env.VITE_TG_APP_LINK + `?startapp=${decodedShareCode}`
 
-    const isMobile =
-      launchParams?.platform === 'ios' || launchParams?.platform === 'android'
-
     if (isMobile && navigator?.share) {
       navigator.share({
-        title: 'FaceBase Referral!',
-        text: t('referralLink'),
+        title: 'Посмотри этот бренд в FaceBase!',
         url: referralLink,
       })
 
@@ -53,10 +51,7 @@ export const CampaignCard: FC<ICampaign> = (props) => {
     }
 
     copyToClipboard(referralLink, () =>
-      popup.open({
-        title: 'Success!',
-        message: t('successCopy'),
-      })
+      alert('Ссылка скопирована в буфер обмена!')
     )
   }
 
@@ -91,7 +86,9 @@ export const CampaignCard: FC<ICampaign> = (props) => {
           </div>
         )}
         {platforms.map((platform) => (
-          <div key={platform} className={s.info_item}>{platform}</div>
+          <div key={platform} className={s.info_item}>
+            {platform}
+          </div>
         ))}
       </div>
       <div className={s.footer_block}>
@@ -101,7 +98,7 @@ export const CampaignCard: FC<ICampaign> = (props) => {
             onClick={(e) => {
               e.stopPropagation()
 
-              handleCopyReferralLinkClick()
+              handleShareClick()
             }}
           >
             <Share />

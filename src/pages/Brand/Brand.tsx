@@ -1,7 +1,6 @@
 import { FC, useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
-import cx from 'classnames'
+import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { useParams } from 'react-router-dom'
 import { getBrand, saveBrand, unsaveBrand } from '@/shared/api/brands/queries'
 import { getBrandTasks } from '@/shared/api/tasks/queries'
@@ -97,9 +96,7 @@ export const Brand: FC = () => {
 
   if (isBrandLoading || isTasksLoading) {
     return (
-      <div
-        className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}
-      >
+      <div className={s.wrapper}>
         <Container>
           <div style={{ textAlign: 'center', padding: '20px' }}>
             Загрузка...
@@ -111,9 +108,7 @@ export const Brand: FC = () => {
 
   if (!brand) {
     return (
-      <div
-        className={cx(s.wrapper, { [s.full_screen]: viewport.isFullscreen() })}
-      >
+      <div className={s.wrapper}>
         <Container>
           <div style={{ textAlign: 'center', padding: '20px' }}>
             Бренд не найден
@@ -124,11 +119,7 @@ export const Brand: FC = () => {
   }
 
   return (
-    <div
-      className={cx(s.wrapper, {
-        [s.full_screen]: viewport.isFullscreen(),
-      })}
-    >
+    <div className={s.wrapper}>
       <Container>
         <div className={s.top_block}>
           <div className={s.header_actions}>

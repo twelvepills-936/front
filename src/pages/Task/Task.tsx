@@ -1,6 +1,5 @@
 import { FC } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { viewport } from '@telegram-apps/sdk-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
@@ -31,9 +30,7 @@ export const Task: FC = () => {
   })
 
   return (
-    <div
-      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
-    >
+    <div className={s.wrapper}>
       <AnimatePresence>
         {isTaskDataLoading && (
           <motion.div

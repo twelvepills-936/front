@@ -1,9 +1,9 @@
 import { FC, useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { retrieveLaunchParams, viewport } from '@telegram-apps/sdk-react'
 import { useNavigate } from 'react-router-dom'
-import { CampaignCard } from '@/pages/Home/components/CampaignCard/CampaignCard'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
-import { getBrands, IBrand } from '@/shared/api/brands'
+import { getBrands } from '@/shared/api/brands'
 import { AppRoutes } from '@/shared/constants/routes'
 import { Container } from '@/shared/ui/Container/Container'
 import {
@@ -12,6 +12,7 @@ import {
   ProfileBlock,
   StoriesBlock,
   projectTypeTabs,
+  BrandCard,
 } from './components'
 import s from './Home.module.scss'
 import 'swiper/css'
@@ -24,32 +25,19 @@ export const Home: FC = () => {
   )
 
   const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null)
-  const [brands, setBrands] = useState<IBrand[]>([])
-  const [loading, setLoading] = useState(true)
 
   const { startParam } = retrieveLaunchParams()
 
   const { isStartParamNavigateDone, updateStartParamNavigateDone } =
     useUserContext()
 
-  // Загрузка брендов
-  useEffect(() => {
-    loadBrands()
-  }, [selectedPlatform])
-
-  const loadBrands = async () => {
-    try {
-      setLoading(true)
-      const response = await getBrands({
+  const { data: brands, isLoading: isBrandsLoading } = useQuery({
+    queryKey: ['brands'],
+    queryFn: () =>
+      getBrands({
         platform: selectedPlatform || undefined,
-      })
-      setBrands(response.data)
-    } catch (error) {
-      console.error('Error loading brands:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
+      }),
+  })
 
   useEffect(() => {
     if (startParam && !isStartParamNavigateDone) {
@@ -90,17 +78,17 @@ export const Home: FC = () => {
 
       <Container>
         <div className={s.projects_wrapper} style={{ paddingTop: 20 }}>
-          {loading ? (
+          {isBrandsLoading ? (
             <div style={{ textAlign: 'center', padding: '20px' }}>
               Загрузка...
             </div>
-          ) : brands.length === 0 ? (
+          ) : brands?.data?.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '20px' }}>
               Бренды не найдены
             </div>
           ) : (
-            brands.map((brand) => (
-              <CampaignCard
+            brands?.data?.map((brand) => (
+              <BrandCard
                 key={brand._id}
                 description={brand.description}
                 id={brand._id}

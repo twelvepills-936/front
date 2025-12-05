@@ -1,5 +1,5 @@
 import { FC, useState, useCallback } from 'react'
-import { viewport, openLink } from '@telegram-apps/sdk-react'
+import { openLink } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/features/LanguagesSwitcher/LanguagesSwitcher'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
@@ -50,9 +50,7 @@ export const Settings: FC = () => {
   ) as Array<[SettingKey, boolean]>
 
   return (
-    <div
-      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
-    >
+    <div className={s.wrapper}>
       <Container>
         <div className={s.title_box}>
           <span className={s.title}>{t('title')}</span>

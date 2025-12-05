@@ -1,16 +1,10 @@
 @import '@scss/variables';
 
 .wrapper {
-  overflow-y: auto;
   background-color: $BG_SECONDARY_COLOR;
   color: $TEXT_COLOR;
   font-family: 'TT Norms Pro';
-  height: 100vh;
   position: relative;
-
-  &.full_screen {
-    padding-top: 80px;
-  }
 }
 
 .activity_block {

@@ -1,7 +1,5 @@
 import { useCallback, useMemo } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { viewport } from '@telegram-apps/sdk-react'
-import cx from 'classnames'
 import { useTranslation } from 'react-i18next'
 import {
   ADD_CHANNEL_MODAL,
@@ -64,11 +62,7 @@ export const Channels = () => {
 
   return (
     <Container>
-      <div
-        className={cx(s.wrapper, {
-          [s.full_screen]: viewport.isFullscreen(),
-        })}
-      >
+      <div className={s.wrapper}>
         <h1 className={s.title}>{t('title')}</h1>
 
         <div className={s.channels_wrapper}>

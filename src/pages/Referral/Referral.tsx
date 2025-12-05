@@ -3,7 +3,6 @@ import {
   initData as initDataSignal,
   openPopup,
   useSignal,
-  viewport,
 } from '@telegram-apps/sdk-react'
 import dayjs from 'dayjs'
 import Lottie from 'lottie-react'
@@ -52,9 +51,7 @@ export const Referral: FC = () => {
   }
 
   return (
-    <div
-      className={`${s.wrapper} ${viewport.isFullscreen() ? s.full_screen : ''}`}
-    >
+    <div className={s.wrapper}>
       <div className={s.top_block}>
         <Lottie
           animationData={animationData}
