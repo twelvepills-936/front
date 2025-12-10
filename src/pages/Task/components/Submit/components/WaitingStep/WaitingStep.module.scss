@@ -16,6 +16,7 @@
   font-weight: 700;
   font-size: 24px;
   color: $TEXT_COLOR;
+  font-family: 'TT Norms Pro';
 }
 
 .description {
@@ -35,8 +36,24 @@
   border-radius: 9px;
   padding: 5px 12px;
   width: max-content;
+  position: relative;
+  z-index: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:active:not(:disabled) {
+    opacity: 0.8;
+    transform: scale(0.98);
+  }
 
   &:disabled {
     opacity: 0.5;
+    cursor: not-allowed;
   }
 }

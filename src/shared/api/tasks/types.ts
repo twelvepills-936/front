@@ -31,7 +31,7 @@ export interface ITask {
 
 export interface IStepData {
   step_number: number
-  status: 'pending' | 'completed' | 'rejected'
+  status: 'pending' | 'in_review' | 'completed' | 'rejected'
   data: any
   submitted_at?: string
   reviewed_at?: string

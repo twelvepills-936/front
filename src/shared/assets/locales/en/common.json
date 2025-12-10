@@ -45,7 +45,17 @@
     "explore": "Explore",
     "submitted": "Submitted",
     "all": "All",
-    "saved": "Saved"
+    "saved": "Saved",
+    "modal": {
+      "title": "Invite friends",
+      "subtitle": "To earn 5% for each task completion",
+      "copyLink": "Copy link",
+      "usersInvited": "{{count}} users invited",
+      "usersInvited_one": "{{count}} user invited",
+      "usersInvited_other": "{{count}} users invited",
+      "linkCopiedTitle": "Referral link copied!",
+      "linkCopiedMessage": "Referral link was copied to your clipboard."
+    }
   },
   "project": {
     "selectChannel": "Select channel",

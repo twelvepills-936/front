@@ -92,6 +92,8 @@ export interface IUser {
   verified: boolean
   saved_projects: IProject[]
   __v: number
+  xp?: number // User's experience points (rating). Should default to 0 for new users
+  place?: number // User's place in leaderboard. Should default to 1 or calculated based on XP
 }
 
 export interface ITransaction {

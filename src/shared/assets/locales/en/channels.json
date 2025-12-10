@@ -27,7 +27,11 @@
   "addChannelModal": {
     "title": "New Channel",
     "socialNetwork": "Social Network",
-    "login": "Login"
-  }
+    "login": "Login",
+    "link": "Channel Link",
+    "linkPlaceholder": "https://t.me/channel or @channel",
+    "linkRequired": "Please enter a channel link"
+  },
+  "noChannels": "You don't have any channels yet"
 }
 

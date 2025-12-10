@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { themeParams, useSignal } from '@telegram-apps/sdk-react'
-import { AnimatePresence, motion } from 'framer-motion'
 import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -16,13 +15,12 @@ import animationData from '@/shared/assets/images/lottie/walletLottie.json'
 import { WALLET_NAMESPACE } from '@/shared/constants/namespaces'
 import { useBackButton } from '@/shared/hooks/useBackButton'
 import { Button } from '@/shared/ui/Button/Button'
-import { Tabs } from '@/shared/ui/Tabs/Tabs'
 import { sendMetrikaGoal, MetrikaGoals } from '@/shared/utils/metrika'
 import { recolorLottie } from '@/shared/utils/recolorLottie'
 import { Transaction } from './components/Transaction/Transaction'
 import s from './Wallet.module.scss'
 
-export type TabValue = 'crypto_wallet' | 'bank_account'
+export type TabValue = 'bank_account'
 
 export type BankAccountInfo = {
   inn: string
@@ -34,15 +32,8 @@ export const Wallet = () => {
   useBackButton()
   const { t } = useTranslation([WALLET_NAMESPACE])
 
-  const tabs = [
-    { label: t('tabs.cryptoWallet'), value: 'crypto_wallet' },
-    { label: t('tabs.bankAccount'), value: 'bank_account' },
-  ]
-  const [activeTab, setActiveTab] = useState(tabs[0])
-
   const { closeModal, openModal } = useModalQueue()
 
-  const [address, setAddress] = useState('')
   const [bankAccountInfo, setBankAccountInfo] = useState<BankAccountInfo>({
     inn: '',
     bank: '',
@@ -67,10 +58,6 @@ export const Wallet = () => {
     },
   })
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setAddress(event.target.value)
-  }
-
   const handleWithdrawInfoChange =
     (field: string) => (event: React.ChangeEvent<HTMLInputElement>) => {
       setBankAccountInfo((prevState) => ({
@@ -85,31 +72,20 @@ export const Wallet = () => {
       return
     }
 
-    // Validate based on withdrawal method
-    if (activeTab.value === 'crypto_wallet') {
-      if (!address) {
-        alert('Пожалуйста, введите адрес кошелька')
-        return
-      }
-    } else {
-      if (
-        !bankAccountInfo.inn ||
-        !bankAccountInfo.bank ||
-        !bankAccountInfo.accountNumber
-      ) {
-        alert('Пожалуйста, заполните все банковские реквизиты')
-        return
-      }
+    if (
+      !bankAccountInfo.inn ||
+      !bankAccountInfo.bank ||
+      !bankAccountInfo.accountNumber
+    ) {
+      alert('Пожалуйста, заполните все банковские реквизиты')
+      return
     }
 
     createWithdrawalMutate({
       userId: user._id,
-      method_type: activeTab.value as TabValue,
+      method_type: 'bank_account',
       amount: wallet.balance_available,
-      details:
-        activeTab.value === 'crypto_wallet'
-          ? address
-          : JSON.stringify(bankAccountInfo),
+      details: JSON.stringify(bankAccountInfo),
     })
   }
 
@@ -163,69 +139,32 @@ export const Wallet = () => {
         </div>
 
         <div className={s.wallet}>
-          <p className={s.wallet_header}>Выберите способ вывода</p>
-          <div className={s.wallet_content}>
-            <Tabs activeTab={activeTab} onChange={setActiveTab} tabs={tabs} />
+          <div className={s.wallet_form}>
+            <p className={s.wallet_title}>1. ИНН</p>
+            <input
+              className={s.input}
+              onChange={handleWithdrawInfoChange('inn')}
+              placeholder="Введите ИНН"
+              type="text"
+              value={bankAccountInfo.inn}
+            />
+            <p className={s.wallet_title}>2. Банк</p>
+            <input
+              className={s.input}
+              onChange={handleWithdrawInfoChange('bank')}
+              placeholder="Введите название банка"
+              type="text"
+              value={bankAccountInfo.bank}
+            />
+            <p className={s.wallet_title}>3. Номер счета</p>
+            <input
+              className={s.input}
+              onChange={handleWithdrawInfoChange('accountNumber')}
+              placeholder="Введите номер счета"
+              type="text"
+              value={bankAccountInfo.accountNumber}
+            />
           </div>
-          <AnimatePresence>
-            {activeTab.value === 'crypto_wallet' ? (
-              <motion.div
-                key="all_task"
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                initial={{ opacity: 0, x: 50 }}
-                layout
-                transition={{ duration: 0.2 }}
-              >
-                <div className={s.wallet_form}>
-                  <p className={s.wallet_title}>Введите ваш ₽ TRC-20 адрес</p>
-                  <input
-                    className={s.input}
-                    onChange={handleInputChange}
-                    placeholder="Введите адрес"
-                    type="text"
-                    value={address}
-                  />
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="completed"
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 50 }}
-                initial={{ opacity: 0, x: 50 }}
-                layout
-                transition={{ duration: 0.2 }}
-              >
-                <div className={s.wallet_form}>
-                  <p className={s.wallet_title}>1. ИНН</p>
-                  <input
-                    className={s.input}
-                    onChange={handleWithdrawInfoChange('inn')}
-                    placeholder="Введите ИНН"
-                    type="text"
-                    value={bankAccountInfo.inn}
-                  />
-                  <p className={s.wallet_title}>2. Банк</p>
-                  <input
-                    className={s.input}
-                    onChange={handleWithdrawInfoChange('bank')}
-                    placeholder="Введите название банка"
-                    type="text"
-                    value={bankAccountInfo.bank}
-                  />
-                  <p className={s.wallet_title}>3. Номер счета</p>
-                  <input
-                    className={s.input}
-                    onChange={handleWithdrawInfoChange('accountNumber')}
-                    placeholder="Введите номер счета"
-                    type="text"
-                    value={bankAccountInfo.accountNumber}
-                  />
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
       <div className={s.container}>
@@ -256,13 +195,9 @@ export const Wallet = () => {
 
       <WithdrawModal
         amount={wallet?.balance_available || 0}
-        details={
-          activeTab.value === 'crypto_wallet'
-            ? address
-            : JSON.stringify(bankAccountInfo)
-        }
+        details={JSON.stringify(bankAccountInfo)}
         onClick={handleWithdrawClick}
-        type={activeTab.value as TabValue}
+        type="bank_account"
       />
     </div>
   )

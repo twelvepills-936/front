@@ -50,12 +50,15 @@
       align-items: center;
       justify-content: space-between;
       padding: 11px 16px;
+      gap: 12px;
 
       .title_item {
         font-family: 'TT Norms Pro';
         color: var(--tg-theme-text-color);
         font-size: 17px;
         font-weight: 300;
+        flex-shrink: 0;
+        min-width: fit-content;
       }
 
       .login {
@@ -102,9 +105,12 @@
   font-size: 17px;
   font-weight: 300;
   text-align: right;
-  max-width: 200px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
 
   &::placeholder {
     color: var(--tg-theme-hint-color);
+    text-align: right;
   }
 }

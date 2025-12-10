@@ -3,7 +3,7 @@ import classNames from 'classnames'
 import s from './ProjectSelect.module.scss'
 
 type ProjectSelectProps = {
-  avatar: string
+  avatar?: string
   projectName: string
   platform: string
   selected: boolean
@@ -19,7 +19,9 @@ export const ProjectSelect: FC<ProjectSelectProps> = (props) => {
       className={classNames(s.card, { [s.selected]: selected })}
       onClick={onClick}
     >
-      <img alt={`${projectName} avatar`} className={s.avatar} src={avatar} />
+      {avatar && (
+        <img alt={`${projectName} avatar`} className={s.avatar} src={avatar} />
+      )}
       <div className={s.info}>
         <h3 className={s.projectName}>{projectName}</h3>
         <p className={s.projectType}>{platform}</p>

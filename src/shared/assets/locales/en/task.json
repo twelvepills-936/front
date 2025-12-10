@@ -46,7 +46,7 @@
                          "reason":  "Reason:",
                          "tryAgain":  "Try again"
                      },
-    "waitingStep": { "title": "Checking ...", "cancel": "Cancel", "cancelling": "Cancelling...", "description": "Your submission is under review" },
+    "waitingStep": { "title": "Checking ...", "cancel": "Cancel", "cancelling": "Cancelling...", "description": "Your submission is under review", "channelModeration": "Under manager review. Please wait" },
     "selectChannel":  "Select channel",
     "selectAttachments":  "Select attachments",
     "sendResponse":  "Send response",

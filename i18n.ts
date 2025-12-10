@@ -25,12 +25,24 @@ import {
   CHANNELS_NAMESPACE,
 } from './src/shared/constants/namespaces'
 // eslint-disable-next-line import/no-named-as-default-member
+// Get saved language from localStorage or default to Russian
+const getInitialLanguage = () => {
+  if (typeof window !== 'undefined') {
+    const savedLang = localStorage.getItem('language')
+    if (savedLang === 'ru' || savedLang === 'en') {
+      return savedLang
+    }
+  }
+  return 'ru' // Default to Russian
+}
+
 i18n
   // .use(LanguageDetector)
   .use(initReactI18next)
   .init({
+    lng: getInitialLanguage(),
     fallbackLng: 'ru',
-    debug: true,
+    debug: false, // Disable debug to reduce console spam
     resources: {
       en: {
         [HOME_NAMESPACE]: EnHome,

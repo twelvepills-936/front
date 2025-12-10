@@ -30,6 +30,16 @@ export const getProject = async (id: string) => {
   return data
 }
 
+/**
+ * Check and register user if not already registered.
+ * 
+ * IMPORTANT: On backend, when creating a new user, ensure xp/rating is set to 0 by default.
+ * Example (MongoDB/Mongoose):
+ *   const newUser = new User({ ...userData, xp: 0, rating: 0 });
+ * 
+ * Example (SQL):
+ *   INSERT INTO users (..., xp, rating) VALUES (..., 0, 0);
+ */
 export const checkUserRegistration = async () => {
   const { data } = await $api.get(ApiRoutes.CheckUserRegistration)
   localStorage.setItem('isRegistered', 'true')

@@ -1,7 +1,6 @@
 import { FC, useCallback, useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router-dom'
 import {
   ADD_CHANNEL_MODAL,
   AddChannelModal,
@@ -10,7 +9,6 @@ import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvid
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import { IChannel } from '@/shared/api/channels'
 import { submitStep } from '@/shared/api/tasks'
-import TestAvatar from '@/shared/assets/images/test-avatar.png'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
 import { ProjectSelect } from '@/shared/ui/ProjectSelect/ProjectSelect'
@@ -21,32 +19,56 @@ interface Step1Props {
   onCreate: () => void
   isTryedAgain: boolean
   proposalId?: string
+  taskId: string
+  stepNumber: number
 }
 
 export const Step1: FC<Step1Props> = (props) => {
-  const { channels, onCreate } = props
+  const { channels, onCreate, taskId } = props
 
   const [selectedChannel, setSelectedChannel] = useState<IChannel | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const { t } = useTranslation(TASK_NAMESPACE)
 
-  const { id: taskId } = useParams()
-
   const { user } = useUserContext()
+  const queryClient = useQueryClient()
 
   const { openModal } = useModalQueue()
 
   const { mutate: submitStepMutate, isPending: isSubmittingStep } = useMutation(
     {
       mutationKey: ['submitStep'],
-      mutationFn: ({ stepNumber, data }: { stepNumber: number; data: any }) =>
-        submitStep(taskId!, stepNumber, data),
-      onSuccess: () => {
+      mutationFn: ({ stepNumber, data }: { stepNumber: number; data: any }) => {
+        console.log('Step1: Submitting step', { taskId, stepNumber, data })
+        if (!taskId) {
+          throw new Error('Task ID is required')
+        }
+        return submitStep(taskId, stepNumber, data)
+      },
+      onSuccess: async (response) => {
+        console.log('Step1: Step submitted successfully', {
+          response,
+          stepsData: response?.steps_data,
+          step1Status: response?.steps_data?.[0]?.status,
+        })
         setErrorMessage(null)
+        
+        // Invalidate and refetch task data to get updated status
+        queryClient.invalidateQueries({ queryKey: ['task', taskId] })
+        
+        // Call onCreate to trigger refetch
         onCreate()
+        
+        // Force refetch after a short delay to ensure data is updated
+        setTimeout(() => {
+          console.log('Step1: Force refetching task data')
+          queryClient.refetchQueries({ queryKey: ['task', taskId] })
+          onCreate()
+        }, 500)
       },
       onError: (error: any) => {
+        console.error('Step1: Error submitting step', error)
         const errorMsg = error?.response?.data?.message || error?.message || 'Failed to submit step'
         setErrorMessage(errorMsg)
       },
@@ -58,17 +80,55 @@ export const Step1: FC<Step1Props> = (props) => {
   }
 
   const handleCreateProposal = useCallback(() => {
-    if (!selectedChannel || !user || !taskId) {
+    console.log('Step1: ====== handleCreateProposal CALLED ======', {
+      selectedChannel: selectedChannel?._id,
+      selectedChannelFull: selectedChannel,
+      hasUser: !!user,
+      user: user,
+      taskId,
+      isSubmittingStep,
+    })
+
+    if (!selectedChannel) {
+      console.warn('Step1: No channel selected')
+      setErrorMessage('Пожалуйста, выберите канал')
       return
     }
 
-    submitStepMutate({
+    if (!user) {
+      console.warn('Step1: No user')
+      setErrorMessage('Пользователь не авторизован')
+      return
+    }
+
+    if (!taskId) {
+      console.warn('Step1: No taskId')
+      setErrorMessage('ID задачи не найден')
+      return
+    }
+
+    console.log('Step1: All checks passed, calling submitStepMutate', {
       stepNumber: 1,
-      data: {
-        channelId: selectedChannel?._id,
-      },
+      channelId: selectedChannel._id,
+      channelUrl: selectedChannel.url,
     })
-  }, [selectedChannel, user, taskId, submitStepMutate])
+
+    try {
+      submitStepMutate({
+        stepNumber: 1,
+        data: {
+          channelId: selectedChannel._id,
+          channelUrl: selectedChannel.url, // Include channel URL for admin panel
+          channelName: selectedChannel.name, // Include channel name for admin panel
+          channelPlatform: selectedChannel.platform, // Include platform for admin panel
+        },
+      })
+      console.log('Step1: submitStepMutate called successfully')
+    } catch (error) {
+      console.error('Step1: Error calling submitStepMutate', error)
+      setErrorMessage('Ошибка при отправке запроса')
+    }
+  }, [selectedChannel, user, taskId, submitStepMutate, isSubmittingStep])
 
   return (
     <div className={s.step_content}>
@@ -85,7 +145,6 @@ export const Step1: FC<Step1Props> = (props) => {
         {channels.map((channel) => (
           <ProjectSelect
             key={channel._id}
-            avatar={TestAvatar}
             onClick={() => setSelectedChannel(channel)}
             platform={channel.platform}
             projectName={channel.name}
@@ -102,7 +161,10 @@ export const Step1: FC<Step1Props> = (props) => {
           <Button
             className={s.send_btn}
             isLoading={isSubmittingStep}
-            onClick={handleCreateProposal}
+            onClick={() => {
+              console.log('Step1: Button clicked!', { selectedChannel, user, taskId })
+              handleCreateProposal()
+            }}
           >
             {t('step1.selectChannelButton')}
           </Button>

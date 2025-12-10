@@ -9,6 +9,7 @@
   "transaction": "Транзакция",
   "transactions": "Транзакции",
   "noTransactionsMessage": "Пока нет транзакций, выполните задания, чтобы начать зарабатывать",
+  "insufficientFunds": "В кошельке недостаточно средств",
   "withdrawMessageLine1": "Вывод вознаграждений осуществляется",
   "withdrawMessageLine2": "через поддержку @facebasesupport",
   "withdrawalSuccessMessage": "Ваш запрос на вывод средств был успешно принят. Среднее время получения средств составляет от 1 до 24 часов.",
@@ -26,6 +27,7 @@
     "title": "Получить вознаграждение",
     "cryptoSubtitle": "на адрес ₽ TRC-20",
     "receiveButton": "Получить",
+    "fillBankDetails": "Заполните банковские реквизиты",
     "bankAccount": {
       "inn": "ИНН",
       "bank": "Банк",

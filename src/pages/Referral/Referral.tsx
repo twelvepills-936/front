@@ -9,6 +9,7 @@ import dayjs from 'dayjs'
 import Lottie from 'lottie-react'
 import { useTranslation } from 'react-i18next'
 import { RefModal } from '@/features/Modals/RefModal/RefModal'
+import { useModalQueue } from '@/providers/ModalsQueueProvider/ModalsQueueProvider'
 import { useUserContext } from '@/providers/UserProvider/UserProvider'
 import animationData from '@/shared/assets/images/lottie/referralLottie.json'
 import { faceBaseLink } from '@/shared/constants'
@@ -27,6 +28,7 @@ const BASE_APP_LINK = import.meta.env.VITE_TG_APP_LINK + '?startapp='
 export const Referral: FC = () => {
   useBackButton()
   const { user } = useUserContext()
+  const { modalsQueue, closeModal } = useModalQueue()
 
   const initData = useSignal(initDataSignal.user)
 
@@ -36,21 +38,56 @@ export const Referral: FC = () => {
 
   const textColor = useSignal(themeParams.textColor)
 
-  const handleCopyClick = () => {
+  const handleCopyClick = async () => {
     if (!initData?.id) {
       return
     }
 
-    const referralLink = BASE_APP_LINK + btoa(initData.id.toString())
+    // Format: referralId|userId for consistency with other startParam formats
+    const referralLink = BASE_APP_LINK + btoa(`referralId|${initData.id.toString()}`)
 
     sendMetrikaGoal(MetrikaGoals.REFERRAL_COPY)
 
-    copyToClipboard(referralLink, () =>
+    // Close all open modals first to avoid "popup already opened" error
+    modalsQueue.forEach((modal) => {
+      if (modal.opened) {
+        closeModal(modal.name, 0)
+      }
+    })
+
+    // Wait a bit for modals to close
+    await new Promise(resolve => setTimeout(resolve, 200))
+
+    try {
+      // Copy to clipboard first
+      await navigator.clipboard.writeText(referralLink)
+      
+      // Wait a bit to ensure clipboard operation is complete
+      await new Promise(resolve => setTimeout(resolve, 100))
+      
+      // Then show popup
       openPopup({
-        title: 'Referral link copied!',
-        message: 'Referral link was copied to your clipboard.',
+        title: t('referral.modal.linkCopiedTitle', { ns: COMMON_NAMESPACE }),
+        message: t('referral.modal.linkCopiedMessage', { ns: COMMON_NAMESPACE }),
       })
-    )
+    } catch (error) {
+      // Fallback: use copyToClipboard hook if clipboard API fails
+      copyToClipboard(referralLink, () => {
+        // Use setTimeout to ensure any open modals are closed first
+        setTimeout(() => {
+          try {
+            openPopup({
+              title: t('referral.modal.linkCopiedTitle', { ns: COMMON_NAMESPACE }),
+              message: t('referral.modal.linkCopiedMessage', { ns: COMMON_NAMESPACE }),
+            })
+          } catch (popupError) {
+            console.error('Failed to open popup:', popupError)
+            // Fallback to alert if popup fails
+            alert(t('referral.modal.linkCopiedMessage', { ns: COMMON_NAMESPACE }))
+          }
+        }, 300)
+      })
+    }
   }
 
   const coloredAnimation = useMemo(() => {

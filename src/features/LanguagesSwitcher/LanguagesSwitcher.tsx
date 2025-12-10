@@ -31,11 +31,28 @@ export const LanguageSwitcher = () => {
   }
 
   useEffect(() => {
+    // Check localStorage first
+    const savedLang = localStorage.getItem(LANGUAGE_NAME)
+    if (savedLang && accepted.includes(savedLang)) {
+      if (i18n.language !== savedLang) {
+        i18n.changeLanguage(savedLang)
+      }
+      setLang(savedLang)
+      return
+    }
+
+    // Then check current i18n language
     let lng = i18n.language ?? ''
     lng = lng.split('-')[0]
     lng = lng.split('_')[0]
 
-    if (!accepted.includes(lng)) lng = 'en'
+    // Default to Russian instead of English
+    if (!accepted.includes(lng)) {
+      lng = 'ru'
+      if (i18n.language !== 'ru') {
+        i18n.changeLanguage('ru')
+      }
+    }
 
     setLang(lng)
   }, [i18n.language])

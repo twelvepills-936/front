@@ -1,4 +1,4 @@
-import { FC, useState } from 'react'
+import { FC, useMemo, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react'
 import { useTranslation } from 'react-i18next'
@@ -26,8 +26,7 @@ interface AddChannelModalProps {
 export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
   const { onClick, onAdd } = props
 
-  const [channelName, setChannelName] = useState<string>('')
-  const [, setLinkValue] = useState<string>('')
+  const [channelLink, setChannelLink] = useState<string>('')
   const [platformType, setPlatformType] = useState<Option | null>(platforms[0])
   const [type, setType] = useState<string>('Personal blog')
   const [, setTheme] = useState<Option | null>(null)
@@ -47,7 +46,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
     onSuccess: () => {
       sendMetrikaGoal(MetrikaGoals.CHANNEL_ADDED, {
         platform: platformType?.value,
-        channelName
+        channelLink
       })
 
       alert(t('common.channelSuccessfullyAdded', { ns: COMMON_NAMESPACE }))
@@ -56,8 +55,7 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
 
       queryClient.invalidateQueries({ queryKey: ['channels'] })
 
-      setChannelName('')
-      setLinkValue('')
+      setChannelLink('')
       setPlatformType(platforms[0])
       setType('Personal blog')
       setTheme(null)
@@ -76,13 +74,29 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
       return
     }
 
-    const url =
-      platformURLs[platformType?.value as keyof typeof platformURLs] +
-      channelName
+    if (!channelLink.trim()) {
+      alert(t('addChannelModal.linkRequired', { ns: CHANNELS_NAMESPACE }))
+      return
+    }
+
+    // Extract channel name from URL if possible, otherwise use the link
+    const extractChannelName = (link: string): string => {
+      try {
+        const url = new URL(link)
+        const pathname = url.pathname.replace(/^\//, '').replace(/\/$/, '')
+        return pathname || link
+      } catch {
+        // If it's not a valid URL, try to extract from common patterns
+        const match = link.match(/(?:https?:\/\/)?(?:www\.)?[^\/]+\/([^\/\?]+)/)
+        return match ? match[1] : link
+      }
+    }
+
+    const channelName = extractChannelName(channelLink)
 
     addChannelMutate({
       name: channelName,
-      url,
+      url: channelLink.trim(),
       platform: platformType?.value || '',
       type,
       interests: ['all'],
@@ -97,6 +111,25 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
     onClick?.()
     closeModal(ADD_CHANNEL_MODAL)
   }
+
+  // Get placeholder based on selected platform
+  const linkPlaceholder = useMemo(() => {
+    const platform = platformType?.value as keyof typeof platformURLs
+    if (!platform || !platformURLs[platform]) {
+      return t('addChannelModal.linkPlaceholder', { ns: CHANNELS_NAMESPACE })
+    }
+
+    const baseUrl = platformURLs[platform]
+    const examples: Record<string, string> = {
+      telegram: 'https://t.me/channelname',
+      vk: 'https://vk.com/username',
+      tiktok: 'https://www.tiktok.com/@username',
+      youtube: 'https://www.youtube.com/@channelname',
+      instagram: 'https://www.instagram.com/username',
+    }
+
+    return examples[platform] || baseUrl + 'username'
+  }, [platformType, t])
 
   return (
     <Modal hapticOnClose={false} name={ADD_CHANNEL_MODAL} onOpen={handleOpenModal} withHapticFeedback>
@@ -113,7 +146,10 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
                 {t('addChannelModal.socialNetwork', { ns: CHANNELS_NAMESPACE })}
               </span>
               <Select
-                onChange={(value) => setPlatformType(value)}
+                onChange={(value) => {
+                  setPlatformType(value)
+                  setChannelLink('') // Clear link when platform changes
+                }}
                 options={platforms}
                 placeholder={t('common.platform', { ns: COMMON_NAMESPACE })}
                 value={platformType}
@@ -124,13 +160,14 @@ export const AddChannelModal: FC<AddChannelModalProps> = (props) => {
 
             <div className={s.type_item}>
               <span className={s.title_item}>
-                {t('addChannelModal.login', { ns: CHANNELS_NAMESPACE })}
+                {t('addChannelModal.link', { ns: CHANNELS_NAMESPACE })}
               </span>
               <input
                 className={s.form_input}
-                onChange={(evt) => setChannelName(evt.target.value)}
-                placeholder={t('common.name', { ns: COMMON_NAMESPACE })}
-                value={channelName}
+                onChange={(evt) => setChannelLink(evt.target.value)}
+                placeholder={linkPlaceholder}
+                value={channelLink}
+                type="url"
               />
             </div>
           </div>

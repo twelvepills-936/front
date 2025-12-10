@@ -7,19 +7,13 @@ import { rejected_statuses } from '../Submit/constants'
 type StepTabsProps = {
   currentStep: number
   steps: ITaskStep[]
-  setCurrentStep: (step: number) => void
   status: string
 }
 
 export const StepTabs: FC<StepTabsProps> = (props) => {
-  const { currentStep, steps, status, setCurrentStep } = props
+  const { currentStep, steps, status } = props
 
   const isRejectedStatus = rejected_statuses.includes(status)
-
-  const handleTabClick = (stepNumber: number) => {
-    // Allow switching between steps
-    setCurrentStep(stepNumber)
-  }
 
   return (
     <div className={s.tabsWrapper}>
@@ -38,8 +32,7 @@ export const StepTabs: FC<StepTabsProps> = (props) => {
               [s.error]: isCurrent && isRejectedStatus,
               [s.success]: isCompleted || status === 'approved',
             })}
-            onClick={() => handleTabClick(stepNumber)}
-            style={{ cursor: 'pointer' }}
+            style={{ cursor: 'default' }}
           >
             {stepNumber}. {title}
           </div>

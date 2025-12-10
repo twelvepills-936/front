@@ -1,9 +1,8 @@
 import { ChangeEvent, FC, useCallback, useRef, useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router-dom'
-import { submitStep } from '@/shared/api/tasks'
+import { cancelStep, submitStep } from '@/shared/api/tasks'
 import CrossIcon from '@/shared/assets/icons/cross.svg'
 import { TASK_NAMESPACE } from '@/shared/constants/namespaces'
 import { Button } from '@/shared/ui/Button/Button'
@@ -13,23 +12,65 @@ interface Step2Props {
   proposalId: string
   deadline?: Date
   onUpdateAttachments: () => void
+  taskId: string
+  stepNumber: number
 }
 
 export const Step2: FC<Step2Props> = (props) => {
-  const { deadline, onUpdateAttachments } = props
+  const { deadline, onUpdateAttachments, taskId, stepNumber, proposalId } = props
 
   const { t } = useTranslation(TASK_NAMESPACE)
-  const { id: taskId } = useParams()
+  const queryClient = useQueryClient()
 
   const [typedAttachmentsText, setTypedAttachmentsText] = useState<string>('')
   const [uploadedAttachments, setUploadedAttachments] = useState<File[]>([])
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
+  // Cancel step mutation
+  const { mutate: cancelStepMutation, isPending: isCancellingStep } = useMutation({
+    mutationKey: ['cancelStep', taskId, stepNumber],
+    mutationFn: async () => {
+      console.log('Step2: Cancelling step', { taskId, stepNumber })
+      return await cancelStep(taskId, stepNumber)
+    },
+    onSuccess: async (response) => {
+      console.log('Step2: Step cancelled successfully', { response })
+      queryClient.invalidateQueries({ queryKey: ['task', taskId] })
+      setTimeout(() => {
+        queryClient.refetchQueries({ queryKey: ['task', taskId] })
+      }, 200)
+      onUpdateAttachments()
+    },
+    onError: (error: any) => {
+      console.error('Step2: Failed to cancel step', error)
+      const errorMessage = error.response?.data?.message || 
+                          error.response?.data?.error || 
+                          error.message || 
+                          'Неизвестная ошибка'
+      alert(`Ошибка при отмене: ${errorMessage}`)
+    },
+  })
+
+  const handleCancel = () => {
+    if (!taskId || !stepNumber) {
+      alert('Недостаточно данных для отмены')
+      return
+    }
+    if (window.confirm('Вы уверены, что хотите отменить этот шаг?')) {
+      cancelStepMutation()
+    }
+  }
+
   const { mutate: submitStepMutation, isPending: isUpdatingAttachments } =
     useMutation({
       mutationKey: ['submitStep', taskId, 2],
-      mutationFn: (data: FormData | any) => submitStep(taskId!, 2, data),
+      mutationFn: (data: FormData | any) => {
+        if (!taskId) {
+          throw new Error('Task ID is required')
+        }
+        return submitStep(taskId, 2, data)
+      },
       onSuccess: (data) => {
         console.log('Attachments uploaded successfully:', data)
         // Clear form after successful submission
@@ -149,6 +190,29 @@ export const Step2: FC<Step2Props> = (props) => {
           </span>
         )}
       </div>
+      {proposalId && (
+        <div style={{ marginTop: '10px' }}>
+          <button
+            disabled={isCancellingStep}
+            onClick={handleCancel}
+            type="button"
+            style={{
+              border: 'none',
+              outline: 'none',
+              background: '#ff4444',
+              cursor: 'pointer',
+              fontSize: '17px',
+              fontWeight: 590,
+              color: '#fff',
+              borderRadius: '9px',
+              padding: '5px 12px',
+              width: 'max-content',
+            }}
+          >
+            {isCancellingStep ? 'Отмена...' : 'Отменить шаг'}
+          </button>
+        </div>
+      )}
     </div>
   )
 }

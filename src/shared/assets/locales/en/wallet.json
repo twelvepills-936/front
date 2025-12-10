@@ -9,6 +9,7 @@
   "transaction": "Transaction",
   "transactions": "Transactions",
   "noTransactionsMessage": "No transactions yet, complete tasks to start earning",
+  "insufficientFunds": "Insufficient funds in wallet",
   "withdrawMessageLine1": "Withdrawal of rewards is carried out",
   "withdrawMessageLine2": "through support @facebasesupport",
   "withdrawalSuccessMessage": "Your withdrawal request has been successfully accepted. The average time to receive funds is from 1 to 24 hours.",
@@ -26,6 +27,7 @@
     "title": "Receive your rewards",
     "cryptoSubtitle": "on ₽ TRC-20 address",
     "receiveButton": "Receive",
+    "fillBankDetails": "Fill in bank details",
     "bankAccount": {
       "inn": "INN",
       "bank": "Bank",
